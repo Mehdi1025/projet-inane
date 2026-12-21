@@ -1,0 +1,10 @@
+package com.recrutement.notification;
+
+public enum TypeNotification {
+	CANDIDATURE_RECUE,
+	CANDIDATURE_ACCEPTEE,
+	CANDIDATURE_REFUSEE,
+	ENTRETIEN_PLANIFIE,
+	ENTRETIEN_MODIFIE,
+	TEST_A_PASSER
+}
