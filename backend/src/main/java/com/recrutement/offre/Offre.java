@@ -12,6 +12,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -44,7 +45,7 @@ public class Offre extends BaseEntity {
 
 	@JdbcTypeCode(SqlTypes.ARRAY)
 	@Column(columnDefinition = "text[]")
-	private String[] competences;
+	private List<String> competences;
 
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false, length = 20)
