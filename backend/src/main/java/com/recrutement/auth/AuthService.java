@@ -70,11 +70,11 @@ public class AuthService {
 			throw identifiantsInvalides();
 		}
 		Utilisateur utilisateur = utilisateurOpt.get();
-		if (!utilisateur.isActif()) {
-			throw new ForbiddenActionException("Compte désactivé.");
-		}
 		if (!passwordEncoder.matches(request.motDePasse(), utilisateur.getMotDePasseHash())) {
 			throw identifiantsInvalides();
+		}
+		if (!utilisateur.isActif()) {
+			throw new ForbiddenActionException("Compte désactivé.");
 		}
 		return tokenEtProfil(utilisateur);
 	}
