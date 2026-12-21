@@ -7,11 +7,22 @@ En local sans base, on se limite à `./mvnw.cmd -q verify` avec le profil `test`
 
 - [ ] Démarrage de l’API avec `.env` renseigné (`DB_URL` Session pooler port **5432**, `sslmode=require`).
 - [ ] Flyway applique `V1__schema_initial.sql` dans le schéma `app` sans erreur.
-- [ ] Hibernate `ddl-auto=validate` : alignement entités ↔ tables (colonnes, types `text[]`, `jsonb`, contraintes `CHECK`, uniques).
+- [ ] Hibernate `ddl-auto=validate` : alignement entités ↔ tables (colonnes, contraintes `CHECK`, uniques).
+- [ ] **Types PostgreSQL spécifiques** (lecture/écriture réelle) :
+  - `offre.competences` (`text[]`) ↔ `List<String>` + `@JdbcTypeCode(SqlTypes.ARRAY)` sur `Offre`.
+  - `analyse_cv.competences` / `experiences` / `formations` (`jsonb`) ↔ champs annotés `@JdbcTypeCode(SqlTypes.JSON)` sur `AnalyseCv` (payload JSON sérialisé en `String` ou structure équivalente).
 - [ ] Contrainte d’unicité e-mail (`lower(email)`) et anti-doublon candidature `(offre_id, candidat_id)`.
 - [ ] Règles `ON DELETE` (CASCADE documents/étapes/réponses ; RESTRICT ailleurs) via tests manuels ou scripts SQL.
 - [ ] Pool Hikari (max 3) stable avec plusieurs postes de dev sur la même instance.
 
+## Phase 3 — Authentification & comptes
+
+- [ ] Comptes de démo créés au démarrage profil `dev` si `DEMO_PASSWORD` est défini.
+- [ ] Connexion refusée pour `actif = false` (test manuel ou intégration).
+- [ ] Flux mot de passe oublié : enregistrement du jeton en base, expiration 1 h, usage unique.
+- [ ] Réinitialisation mot de passe met à jour `mot_de_passe_hash` et marque le jeton utilisé.
+- [ ] Unicité e-mail à l’inscription et à la création RH (contrainte + API).
+
 ## Phases suivantes (à compléter)
 
-_Les entrées des phases 3 et 4 seront ajoutées à la validation de chaque phase._
+_Phase 4 — services communs : à ajouter à la validation._
