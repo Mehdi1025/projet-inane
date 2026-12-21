@@ -1,0 +1,130 @@
+import { useAuthStore } from '@/stores/auth'
+import type { Role } from '@/types'
+import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
+
+declare module 'vue-router' {
+  interface RouteMeta {
+    public?: boolean
+    roles?: Role[]
+  }
+}
+
+const routes: RouteRecordRaw[] = [
+  {
+    path: '/',
+    component: () => import('@/layouts/PublicLayout.vue'),
+    children: [
+      {
+        path: '',
+        name: 'offres',
+        component: () => import('@/views/public/OffresView.vue'),
+        meta: { public: true },
+      },
+      {
+        path: 'offres/:id',
+        name: 'offre-detail',
+        component: () => import('@/views/public/OffreDetailView.vue'),
+        props: true,
+        meta: { public: true },
+      },
+      {
+        path: 'connexion',
+        name: 'connexion',
+        component: () => import('@/views/public/ConnexionView.vue'),
+        meta: { public: true },
+      },
+      {
+        path: 'inscription',
+        name: 'inscription',
+        component: () => import('@/views/public/InscriptionView.vue'),
+        meta: { public: true },
+      },
+    ],
+  },
+  {
+    path: '/candidat',
+    component: () => import('@/layouts/CandidatLayout.vue'),
+    meta: { roles: ['CANDIDAT'] },
+    children: [
+      {
+        path: 'mes-candidatures',
+        name: 'mes-candidatures',
+        component: () => import('@/views/candidat/MesCandidaturesView.vue'),
+      },
+      {
+        path: 'onboarding',
+        name: 'onboarding-candidat',
+        component: () => import('@/views/candidat/OnboardingView.vue'),
+      },
+    ],
+  },
+  {
+    path: '/recruteur',
+    component: () => import('@/layouts/RecruteurLayout.vue'),
+    meta: { roles: ['RECRUTEUR'] },
+    children: [
+      {
+        path: 'candidatures',
+        name: 'candidatures-recruteur',
+        component: () => import('@/views/recruteur/CandidaturesView.vue'),
+      },
+      {
+        path: 'entretiens',
+        name: 'entretiens',
+        component: () => import('@/views/recruteur/EntretiensView.vue'),
+      },
+      {
+        path: 'tests',
+        name: 'tests',
+        component: () => import('@/views/recruteur/TestsView.vue'),
+      },
+    ],
+  },
+  {
+    path: '/rh',
+    component: () => import('@/layouts/RhLayout.vue'),
+    meta: { roles: ['RH'] },
+    children: [
+      {
+        path: 'tableau-de-bord',
+        name: 'tableau-de-bord',
+        component: () => import('@/views/rh/TableauDeBordView.vue'),
+      },
+      {
+        path: 'utilisateurs',
+        name: 'utilisateurs',
+        component: () => import('@/views/rh/UtilisateursView.vue'),
+      },
+      {
+        path: 'onboardings',
+        name: 'onboardings-rh',
+        component: () => import('@/views/rh/OnboardingsView.vue'),
+      },
+    ],
+  },
+]
+
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes,
+})
+
+router.beforeEach((to) => {
+  const auth = useAuthStore()
+  if (to.meta.public) {
+    return true
+  }
+
+  if (!auth.estConnecte) {
+    return { name: 'connexion', query: { redirect: to.fullPath } }
+  }
+
+  const rolesRequis = to.matched.flatMap((record) => record.meta.roles ?? [])
+  if (rolesRequis.length > 0 && auth.utilisateur && !rolesRequis.includes(auth.utilisateur.role)) {
+    return { name: 'offres' }
+  }
+
+  return true
+})
+
+export default router
