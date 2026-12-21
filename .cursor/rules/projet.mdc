@@ -1,14 +1,46 @@
 ---
-description: Stack et conventions du projet Recrutement & Onboarding
+description: Stack, architecture et conventions — Recrutement & Onboarding
 alwaysApply: true
 ---
 
-# Projet Recrutement & Onboarding
+# Recrutement & Onboarding
 
-- Monorepo : `backend/` (Java 21, Spring Boot 4, Maven), `frontend/` (Vue 3, Vite, TypeScript).
-- Organisation back-end **package-by-feature** sous `com.recrutement.<module>`.
-- API préfixée `/api` ; pas de logique métier dans les contrôleurs ; entités JPA jamais exposées (DTO uniquement).
-- Schéma PostgreSQL `app` ; migrations Flyway uniquement (`ddl-auto: validate`).
-- Sécurité JWT HS256 (resource server), secrets dans `.env` jamais commités.
-- Fichiers uploadés jamais servis en statique ; contrôle d'accès dans les contrôleurs métier.
-- Langue domaine et UI : français ; noms SQL/Java sans accents.
+## Stack
+
+- Monorepo : `backend/` (Java **21**, Spring Boot **4**, Maven Wrapper), `frontend/` (Vue **3**, Vite, TypeScript, Node **22**).
+- Base : PostgreSQL sur **Supabase**, schéma **`app`**, migrations **Flyway** uniquement (`spring.jpa.hibernate.ddl-auto: validate`).
+- Sécurité : **JWT HS256** (OAuth2 resource server), BCrypt, secrets dans **`.env`** (jamais commités). `JWT_SECRET` ≥ 32 caractères.
+- Front : PrimeVue 4 (Aura), Pinia, Vue Router, Axios ; proxy dev `/api` → `localhost:8080`.
+
+## Organisation back-end
+
+- **Package-by-feature** : `com.recrutement.<module>` (`offre`, `candidature`, `entretien`, `onboarding`, `evaluation`, `statistique`, `ia`, `notification`, `auth`, `utilisateur`, `stockage`, `common`, `config`).
+- Routes API préfixées **`/api`**.
+- **Contrôleur → Service → Repository** : pas de logique métier dans les contrôleurs.
+- **Entités JPA jamais exposées** : toujours des **DTO** + Swagger/OpenAPI comme contrat.
+- Nouveau module : **DTO + Swagger d’abord**, implémentation ensuite.
+- Schéma : nouveau fichier `V<n>__description.sql` ; **ne jamais** modifier une migration déjà sur `main` ni éditer Supabase à la main.
+
+## Fichiers et événements
+
+- Tous les fichiers utilisateur via **`FileStorageService`** (`stockage/`) : vérification PDF `%PDF`, max 5 Mo.
+- **Aucun** dossier upload servi en statique ; contrôle d’accès côté serveur dans les contrôleurs/services métier.
+- Effets de bord inter-modules : publier des records dans **`common/event/`** (`ApplicationEventPublisher`) ; listeners dans `notification/` (ou autre module) avec `@TransactionalEventListener(AFTER_COMMIT)` + `@Async`.
+
+## Git
+
+- Branches : `feature/<ID>-<sujet>` ; **pas de push direct sur `main`**.
+- Commits : `type(module): message` (`feat`, `fix`, `refactor`, `docs`, `test`).
+
+## Front-end
+
+- API dans `frontend/src/api/` ; auth dans `stores/auth.ts` (token + utilisateur en localStorage).
+- Vues par rôle sous `views/public`, `views/candidat`, `views/recruteur`, `views/rh`.
+
+## Langue
+
+- UI et métier en **français** ; identifiants code/SQL **sans accents**.
+
+## Documentation
+
+- `README.md`, `docs/architecture.md`, `docs/conventions.md`, `docs/schema-bdd.md`, `docs/etat-du-projet.md`, `docs/a-verifier-avec-bdd.md`.
