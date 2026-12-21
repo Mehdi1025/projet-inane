@@ -1,0 +1,49 @@
+spring:
+  config:
+    import: optional:file:../.env[.properties], optional:file:.env[.properties]
+  profiles:
+    active: dev
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 3
+      minimum-idle: 1
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: app
+  flyway:
+    schemas: app
+    default-schema: app
+    create-schemas: true
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 12MB
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-minutes: 120
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+  stockage:
+    dossier: ${STORAGE_PATH:./uploads}
+  ia:
+    api-key: ${AI_API_KEY:}
+
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+
+---
+spring:
+  config:
+    activate:
+      on-profile: dev

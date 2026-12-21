@@ -1,0 +1,14 @@
+---
+description: Stack et conventions du projet Recrutement & Onboarding
+alwaysApply: true
+---
+
+# Projet Recrutement & Onboarding
+
+- Monorepo : `backend/` (Java 21, Spring Boot 4, Maven), `frontend/` (Vue 3, Vite, TypeScript).
+- Organisation back-end **package-by-feature** sous `com.recrutement.<module>`.
+- API préfixée `/api` ; pas de logique métier dans les contrôleurs ; entités JPA jamais exposées (DTO uniquement).
+- Schéma PostgreSQL `app` ; migrations Flyway uniquement (`ddl-auto: validate`).
+- Sécurité JWT HS256 (resource server), secrets dans `.env` jamais commités.
+- Fichiers uploadés jamais servis en statique ; contrôle d'accès dans les contrôleurs métier.
+- Langue domaine et UI : français ; noms SQL/Java sans accents.

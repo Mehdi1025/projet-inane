@@ -1,0 +1,24 @@
+.env
+.env.*
+!.env.example
+
+uploads/
+
+# Back-end
+backend/target/
+backend/uploads/
+
+# Front-end
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
