@@ -89,6 +89,34 @@ class AuthControllerWebMvcTest {
 	}
 
 	@Test
+	void compteDesactive401SiMauvaisMotDePasseEt403SiMotDePasseCorrect() throws Exception {
+		Utilisateur inactif = new Utilisateur();
+		inactif.setId(UUID.randomUUID());
+		inactif.setEmail("inactif@demo.fr");
+		inactif.setMotDePasseHash(passwordEncoder.encode("bonMotDePasse"));
+		inactif.setActif(false);
+		inactif.setRole(Role.CANDIDAT);
+
+		when(utilisateurRepository.findByEmailIgnoreCase("inactif@demo.fr")).thenReturn(Optional.of(inactif));
+
+		mockMvc.perform(post("/api/auth/connexion")
+						.contentType(APPLICATION_JSON)
+						.content(objectMapper.writeValueAsString(
+								new ConnexionRequest("inactif@demo.fr", "mauvais"))))
+				.andExpect(status().isUnauthorized())
+				.andExpect(jsonPath("$.code").value("UNAUTHORIZED"))
+				.andExpect(jsonPath("$.message").value(AuthService.MESSAGE_IDENTIFIANTS_INVALIDES));
+
+		mockMvc.perform(post("/api/auth/connexion")
+						.contentType(APPLICATION_JSON)
+						.content(objectMapper.writeValueAsString(
+								new ConnexionRequest("inactif@demo.fr", "bonMotDePasse"))))
+				.andExpect(status().isForbidden())
+				.andExpect(jsonPath("$.code").value("FORBIDDEN"))
+				.andExpect(jsonPath("$.message").value("Compte désactivé."));
+	}
+
+	@Test
 	void connexionRetourneUnToken() throws Exception {
 		when(jwtTokenService.generer(any(Utilisateur.class))).thenReturn("jeton-test");
 		UUID id = UUID.randomUUID();
