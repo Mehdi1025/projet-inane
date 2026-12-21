@@ -20,6 +20,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 @Slf4j
@@ -36,7 +37,7 @@ public class NotificationEvenementService {
 	@Value("${app.frontend-url}")
 	private String frontendUrl;
 
-	@Transactional
+	@Transactional(propagation = Propagation.REQUIRES_NEW)
 	public void candidatureDeposee(CandidatureDeposeeEvent event) {
 		candidatureRepository
 				.findById(event.candidatureId())
@@ -56,7 +57,7 @@ public class NotificationEvenementService {
 								event.candidatureId()));
 	}
 
-	@Transactional
+	@Transactional(propagation = Propagation.REQUIRES_NEW)
 	public void candidatureStatutChange(CandidatureStatutChangeEvent event) {
 		if (event.nouveauStatut() != StatutCandidature.ACCEPTEE && event.nouveauStatut() != StatutCandidature.REJETEE) {
 			return;
@@ -70,7 +71,7 @@ public class NotificationEvenementService {
 								event.candidatureId()));
 	}
 
-	@Transactional
+	@Transactional(propagation = Propagation.REQUIRES_NEW)
 	public void entretienPlanifie(EntretienPlanifieEvent event) {
 		entretienRepository
 				.findById(event.entretienId())
@@ -81,7 +82,7 @@ public class NotificationEvenementService {
 								event.entretienId()));
 	}
 
-	@Transactional
+	@Transactional(propagation = Propagation.REQUIRES_NEW)
 	public void testEnvoye(TestEnvoyeEvent event) {
 		passageTestRepository
 				.findById(event.passageId())

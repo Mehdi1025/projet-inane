@@ -3,6 +3,7 @@ package com.recrutement.notification;
 import com.recrutement.utilisateur.Utilisateur;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
@@ -12,7 +13,7 @@ public class NotificationDispatchService {
 	private final NotificationRepository notificationRepository;
 	private final EmailNotificationService emailNotificationService;
 
-	@Transactional
+	@Transactional(propagation = Propagation.REQUIRES_NEW)
 	public void envoyer(
 			Utilisateur destinataire,
 			TypeNotification type,
