@@ -75,10 +75,10 @@ En attendant :
 
 | Document | Contenu |
 |----------|---------|
-| [docs/architecture.md](docs/architecture.md) | Vue d’ensemble, schéma Mermaid, modules et responsables |
+| [docs/architecture.md](docs/architecture.md) | Vue d’ensemble, schéma Mermaid, modules Mahdi M1–M12 |
 | [docs/conventions.md](docs/conventions.md) | Git, commits, Flyway, API, événements |
 | [docs/schema-bdd.md](docs/schema-bdd.md) | Schéma PostgreSQL (`app`) |
-| [docs/etat-du-projet.md](docs/etat-du-projet.md) | Socle prêt / reste à faire par module |
+| [docs/etat-du-projet.md](docs/etat-du-projet.md) | **Suivi Mahdi M1–M12** (planning, dépendances, statut) |
 | [docs/a-verifier-avec-bdd.md](docs/a-verifier-avec-bdd.md) | Tests à faire quand Supabase est disponible |
 
 ## Commandes utiles

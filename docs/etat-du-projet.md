@@ -1,20 +1,35 @@
-# État du projet — tâches Mahdi
+# État du projet — tâches Mahdi (M1 à M12)
 
-Suivi des livrables portés par **Mahdi** (socle technique, IA, notifications, infra).
+Ce dépôt documente **uniquement le périmètre Mahdi** (socle back-end, base, notifications, IA, mise en ligne).  
+Les tâches des autres membres (Alaa **A1–A9**, Mohamed **F1–F12**, Amira **AM1–AM14**) figurent dans le livrable équipe *Répartition des tâches et planning* ; elles ne sont pas suivies ici.
 
-| ID | Tâche | Statut |
-|----|--------|--------|
-| **M1** | Initialisation | **Fait** |
-| **M2** | Projet Supabase + connexion | À faire |
-| **M3** | Schéma Flyway + JPA | **Fait** |
-| **M4** | Auth JWT + utilisateurs RH | **Fait** |
-| **M5** | Services communs | **Fait** |
-| **M6** | Notifications | À faire |
-| **M7** | Extraction des CV | À faire |
-| **M8** | Score de correspondance | À faire |
-| **M9** | Recommandation d'offres | À faire |
-| **M10** | Assistant d'amélioration du profil | À faire |
-| **M11** | Mise en ligne + comptes de démo | À faire |
-| **M12** | Relecture et conventions | **En continu** |
+Référence planning : semaines **S1–S7**, règle IA (clé serveur, score mots-clés sans LLM).
 
-Validation base réelle : [a-verifier-avec-bdd.md](a-verifier-avec-bdd.md).
+| ID | Tâche (libellé planning) | Dépend de | Sem. | Débloque (indicatif) | Statut | Branche / note |
+|----|---------------------------|-----------|------|----------------------|--------|----------------|
+| **M1** | Initialiser le back-end Spring (Java 21, Maven Wrapper), dépôt Git, packages, branches/commits, README, `.env.example` | — | S1 | Toute l’équipe | **Fait** | Socle monorepo ; Spring Boot **4** (cible projet) |
+| **M2** | Projet Supabase, invitations, JDBC Session pooler **5432**, Flyway opérationnel sur l’instance partagée | M1 | S1 | Alaa (A*) | **À faire** | Schéma prêt côté code ; instance équipe non branchée — voir [README](../README.md) |
+| **M3** | Schéma BDD : entités JPA, migration **V1**, statuts, doc schéma pour l’équipe | M2 | S1 | Alaa, Mohamed | **Fait** | [schema-bdd.md](schema-bdd.md), `V1__schema_initial.sql` |
+| **M4** | Spring Security + JWT : inscription candidat, connexion, MDP oublié, rôles, comptes internes RH, CORS | M3 | S2 | Alaa, Mohamed | **Fait** | `auth/`, `utilisateur/` |
+| **M5** | Services communs : PDF 5 Mo, stockage sécurisé, `@Async`, événements métier, `ApiError`, Swagger | M3 | S2 | Alaa | **Fait** | `stockage/`, `common/event/` |
+| **M6** | Notifications : listeners sur événements, e-mails (JavaMailSender / Mailtrap), notifications in-app + API | M5, A2*, AM6* | S3–S4 | Mohamed (F10) | **Fait** (code) | `feature/M6-notifications` ; validation BDD/SMTP → [a-verifier-avec-bdd.md](a-verifier-avec-bdd.md) |
+| **M7** | Extraction CV : PDFBox + structuration LLM en tâche de fond | M5, AM5*, A2* | S3–S4 | M8, M10 | **À faire** | `ia/` |
+| **M8** | Score correspondance candidat/offre (mots-clés puis LLM, cache) | M7, AM1* | S4–S5 | Mohamed (F10) | **À faire** | `ia/` |
+| **M9** | Recommandation d’offres au candidat | M8 | S5 | Mohamed (F10) | **À faire** | `ia/` |
+| **M10** | Assistant amélioration profil / lettre de motivation | M7 | S5 | Mohamed (F10) | **À faire** | `ia/` |
+| **M11** | Mise en ligne, comptes démo par rôle, export BDD avant soutenance | Socle back complet | S6 | Amira (AM13) | **Partiel** | Comptes démo profil `dev` ; déploiement prod à faire |
+| **M12** | Relire et fusionner les PR, dossier de conception, point technique hebdo | — | Continu | — | **En cours** | [conventions.md](conventions.md), [architecture.md](architecture.md) |
+
+\* Dépendances **métier équipe** : le code M6 est livrable sans base réelle ; en production, les événements supposent les modules Alaa (ex. candidatures **A2**) et la config e-mail (**AM6**).
+
+## Synthèse rapide
+
+| Zone | Fait | Reste |
+|------|------|--------|
+| Socle M1, M3–M5 | OK (tests `verify` sans JDBC) | M2 instance Supabase équipe |
+| Notifications M6 | Back + tests mocks | E2E avec A2 + Mailtrap sur vraie base |
+| IA M7–M10 | — | Modules `ia/` |
+| Infra M11 | Démo locale | Hébergement, export soutenance |
+| Qualité M12 | Docs socle | Tenue continue |
+
+Validation avec PostgreSQL réel : checklist [a-verifier-avec-bdd.md](a-verifier-avec-bdd.md).
