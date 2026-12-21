@@ -33,6 +33,8 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 public class AuthService {
 
+	public static final String MESSAGE_IDENTIFIANTS_INVALIDES = "Identifiants invalides.";
+
 	private final UtilisateurRepository utilisateurRepository;
 	private final JetonReinitialisationRepository jetonReinitialisationRepository;
 	private final PasswordEncoder passwordEncoder;
@@ -63,16 +65,22 @@ public class AuthService {
 	@Transactional(readOnly = true)
 	public AuthResponse connecter(ConnexionRequest request) {
 		String email = normaliserEmail(request.email());
-		Utilisateur utilisateur = utilisateurRepository
-				.findByEmailIgnoreCase(email)
-				.orElseThrow(() -> new BadCredentialsException("Identifiants invalides."));
+		var utilisateurOpt = utilisateurRepository.findByEmailIgnoreCase(email);
+		if (utilisateurOpt.isEmpty()) {
+			throw identifiantsInvalides();
+		}
+		Utilisateur utilisateur = utilisateurOpt.get();
 		if (!utilisateur.isActif()) {
 			throw new ForbiddenActionException("Compte désactivé.");
 		}
 		if (!passwordEncoder.matches(request.motDePasse(), utilisateur.getMotDePasseHash())) {
-			throw new BadCredentialsException("Identifiants invalides.");
+			throw identifiantsInvalides();
 		}
 		return tokenEtProfil(utilisateur);
+	}
+
+	private static BadCredentialsException identifiantsInvalides() {
+		return new BadCredentialsException(MESSAGE_IDENTIFIANTS_INVALIDES);
 	}
 
 	@Transactional(readOnly = true)

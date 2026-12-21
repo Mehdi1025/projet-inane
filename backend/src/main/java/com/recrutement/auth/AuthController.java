@@ -40,7 +40,7 @@ public class AuthController {
 	}
 
 	@PostMapping("/mot-de-passe-oublie")
-	@ResponseStatus(HttpStatus.NO_CONTENT)
+	@ResponseStatus(HttpStatus.OK)
 	public void motDePasseOublie(@Valid @RequestBody MotDePasseOublieRequest request) {
 		authService.motDePasseOublie(request);
 	}

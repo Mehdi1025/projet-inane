@@ -10,8 +10,12 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+
 import com.recrutement.auth.dto.ConnexionRequest;
 import com.recrutement.auth.dto.InscriptionRequest;
+import com.recrutement.auth.dto.MotDePasseOublieRequest;
 import com.recrutement.common.exception.GlobalExceptionHandler;
 import com.recrutement.common.security.CurrentUser;
 import com.recrutement.config.JwtAuthenticationConfig;
@@ -24,6 +28,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.Optional;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
+import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
@@ -106,6 +111,73 @@ class AuthControllerWebMvcTest {
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.token").isNotEmpty())
 				.andExpect(jsonPath("$.utilisateur.id").value(id.toString()));
+	}
+
+	@Test
+	void connexionEmailInconnuEtMauvaisMotDePasseMemeReponse() throws Exception {
+		UUID id = UUID.randomUUID();
+		Utilisateur utilisateur = new Utilisateur();
+		utilisateur.setId(id);
+		utilisateur.setEmail("existant@demo.fr");
+		utilisateur.setMotDePasseHash(passwordEncoder.encode("bonMotDePasse"));
+		utilisateur.setActif(true);
+		utilisateur.setRole(Role.CANDIDAT);
+
+		when(utilisateurRepository.findByEmailIgnoreCase("inconnu@demo.fr")).thenReturn(Optional.empty());
+		when(utilisateurRepository.findByEmailIgnoreCase("existant@demo.fr")).thenReturn(Optional.of(utilisateur));
+
+		MvcResult inconnu = mockMvc.perform(post("/api/auth/connexion")
+						.contentType(APPLICATION_JSON)
+						.content(objectMapper.writeValueAsString(
+								new ConnexionRequest("inconnu@demo.fr", "nimporte"))))
+				.andExpect(status().isUnauthorized())
+				.andExpect(jsonPath("$.code").value("UNAUTHORIZED"))
+				.andExpect(jsonPath("$.message").value(AuthService.MESSAGE_IDENTIFIANTS_INVALIDES))
+				.andReturn();
+
+		MvcResult mauvaisMotDePasse = mockMvc.perform(post("/api/auth/connexion")
+						.contentType(APPLICATION_JSON)
+						.content(objectMapper.writeValueAsString(
+								new ConnexionRequest("existant@demo.fr", "mauvais"))))
+				.andExpect(status().isUnauthorized())
+				.andExpect(jsonPath("$.code").value("UNAUTHORIZED"))
+				.andExpect(jsonPath("$.message").value(AuthService.MESSAGE_IDENTIFIANTS_INVALIDES))
+				.andReturn();
+
+		var reponseInconnue = objectMapper.readTree(inconnu.getResponse().getContentAsString());
+		var reponseMauvais = objectMapper.readTree(mauvaisMotDePasse.getResponse().getContentAsString());
+		org.assertj.core.api.Assertions.assertThat(reponseMauvais.get("code").asText())
+				.isEqualTo(reponseInconnue.get("code").asText());
+		org.assertj.core.api.Assertions.assertThat(reponseMauvais.get("message").asText())
+				.isEqualTo(reponseInconnue.get("message").asText());
+	}
+
+	@Test
+	void motDePasseOublieRetourne200MemeSiEmailInconnu() throws Exception {
+		when(utilisateurRepository.findByEmailIgnoreCase("inconnu@demo.fr")).thenReturn(Optional.empty());
+
+		mockMvc.perform(post("/api/auth/mot-de-passe-oublie")
+						.contentType(APPLICATION_JSON)
+						.content(objectMapper.writeValueAsString(new MotDePasseOublieRequest("inconnu@demo.fr"))))
+				.andExpect(status().isOk());
+
+		verify(jetonReinitialisationRepository, never()).save(any());
+	}
+
+	@Test
+	void motDePasseOublieRetourne200SiEmailConnu() throws Exception {
+		Utilisateur utilisateur = new Utilisateur();
+		utilisateur.setId(UUID.randomUUID());
+		utilisateur.setEmail("connu@demo.fr");
+		when(utilisateurRepository.findByEmailIgnoreCase("connu@demo.fr")).thenReturn(Optional.of(utilisateur));
+		when(jetonReinitialisationRepository.save(any())).thenAnswer(inv -> inv.getArgument(0));
+
+		mockMvc.perform(post("/api/auth/mot-de-passe-oublie")
+						.contentType(APPLICATION_JSON)
+						.content(objectMapper.writeValueAsString(new MotDePasseOublieRequest("connu@demo.fr"))))
+				.andExpect(status().isOk());
+
+		verify(jetonReinitialisationRepository).save(any());
 	}
 
 	@Test

@@ -10,6 +10,7 @@ import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -36,7 +37,22 @@ public class GlobalExceptionHandler {
 
 	@ExceptionHandler(BadCredentialsException.class)
 	ResponseEntity<ApiError> badCredentials(BadCredentialsException ex) {
-		return build(HttpStatus.UNAUTHORIZED, "UNAUTHORIZED", ex.getMessage(), List.of());
+		String message = ex.getMessage() != null ? ex.getMessage() : "Non autorisé.";
+		return build(HttpStatus.UNAUTHORIZED, "UNAUTHORIZED", message, List.of());
+	}
+
+	@ExceptionHandler(FichierInvalideException.class)
+	ResponseEntity<ApiError> fichierInvalide(FichierInvalideException ex) {
+		return build(HttpStatus.BAD_REQUEST, "FICHIER_INVALIDE", ex.getMessage(), List.of());
+	}
+
+	@ExceptionHandler(MaxUploadSizeExceededException.class)
+	ResponseEntity<ApiError> fichierTropVolumineux(MaxUploadSizeExceededException ex) {
+		return build(
+				HttpStatus.PAYLOAD_TOO_LARGE,
+				"PAYLOAD_TOO_LARGE",
+				"Le fichier dépasse la taille maximale autorisée.",
+				List.of());
 	}
 
 	@ExceptionHandler(MethodArgumentNotValidException.class)
@@ -45,6 +61,15 @@ public class GlobalExceptionHandler {
 				.map(GlobalExceptionHandler::formaterErreurChamp)
 				.toList();
 		return build(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", "Données invalides.", details);
+	}
+
+	@ExceptionHandler(Exception.class)
+	ResponseEntity<ApiError> erreurInterne(Exception ex) {
+		return build(
+				HttpStatus.INTERNAL_SERVER_ERROR,
+				"INTERNAL_ERROR",
+				"Une erreur interne est survenue.",
+				List.of());
 	}
 
 	private static String formaterErreurChamp(FieldError erreur) {
