@@ -16,6 +16,7 @@ En local sans base, on se limite à `./mvnw.cmd -q verify` avec le profil `test`
 - [ ] Pool Hikari (max 3) stable avec plusieurs postes de dev sur la même instance.
 
 ## Phase 3 — Authentification & comptes
+<<<<<<< HEAD
 
 - [ ] Comptes de démo créés au démarrage profil `dev` si `DEMO_PASSWORD` est défini.
 - [ ] Connexion refusée pour `actif = false` (test manuel ou intégration).
@@ -32,3 +33,16 @@ En local sans base, on se limite à `./mvnw.cmd -q verify` avec le profil `test`
 ## Phases suivantes (à compléter)
 
 _Phase 5 — front-end._
+=======
+
+- [ ] Comptes de démo créés au démarrage profil `dev` si `DEMO_PASSWORD` est défini.
+- [ ] Connexion refusée pour `actif = false` **après** mot de passe correct ; mauvais mot de passe = même réponse qu’e-mail inconnu.
+- [ ] Flux mot de passe oublié : jeton en base, expiration 1 h, usage unique.
+- [ ] `POST /api/auth/mot-de-passe-oublie` retourne **200** que l’e-mail existe ou non.
+
+## Phase 4 — Services communs
+
+- [ ] `FileStorageService` : écriture/lecture réelle sous `STORAGE_PATH`.
+- [ ] Upload multipart > 5 Mo → **413** (`MaxUploadSizeExceededException`).
+- [ ] Événement métier publié en transaction → listener exécuté après commit.
+>>>>>>> docs/M12-conventions
