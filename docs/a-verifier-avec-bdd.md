@@ -28,4 +28,13 @@ En local sans base, on se limite à `./mvnw.cmd -q verify` avec le profil `test`
 
 - [ ] `FileStorageService` : fichiers réellement écrits sous `STORAGE_PATH/<categorie>/`, lecture via `Resource`.
 - [ ] Rejet des uploads multipart > 5 Mo au niveau Spring (`413` — `MaxUploadSizeExceededException` + handler).
-- [ ] Publication d’un événement métier en transaction : listener notification exécuté après commit (`@TransactionalEventListener` + `@Async`).
+- [ ] Publication d’un événement métier en transaction : listener notification exécuté après commit (`@TransactionalEventListener(AFTER_COMMIT)` + `@Async`), persistance en **nouvelle** transaction (`NotificationEvenementService` et `NotificationDispatchService.envoyer` avec `@Transactional(propagation = REQUIRES_NEW)`).
+
+## Phase 5 — Notifications (M6)
+
+- [ ] Déposer une candidature (module **A2**) : notification `CANDIDATURE_RECUE` pour le recruteur de l’offre + e-mail Mailtrap.
+- [ ] Passage statut acceptée / refusée : notification candidat + e-mail.
+- [ ] Planification ou modification d’entretien : candidat + participants.
+- [ ] Envoi d’un test : notification candidat.
+- [ ] API connectée : pagination, compteur non lues, marquer lue / tout lire ; impossible d’accéder à la notification d’un autre utilisateur.
+- [ ] Échec SMTP : action métier déjà commitée, erreur seulement dans les logs.

@@ -39,22 +39,37 @@ flowchart LR
 - **Back** : monolithe modulaire `com.recrutement.*`, stateless, migrations Flyway.
 - **Fichiers** : disque local sous `STORAGE_PATH` ; accès contrôlé via l’API (jamais de static mapping).
 
-## Tâches Mahdi (périmètre technique)
+## Tâches Mahdi (M1 à M12 uniquement)
 
-| ID | Tâche | Statut | Rappel architecture |
-|----|--------|--------|------------------------|
-| **M1** | Initialisation | Fait | Monorepo, Spring Boot 4, `/api`, `.env`, doc de base |
-| **M2** | Projet Supabase + connexion | À faire | Instance partagée, JDBC Session pooler (port 5432), `.env` équipe |
-| **M3** | Schéma Flyway + JPA | Fait | Schéma `app`, `V1__schema_initial.sql`, entités alignées |
-| **M4** | Auth JWT + utilisateurs RH | Fait | Resource server HS256, `auth/`, `utilisateur/` |
-| **M5** | Services communs | Fait | `ApiError`, `FileStorageService`, async, `common/event/` |
-| **M6** | Notifications | À faire | `notification/` — e-mail SMTP + in-app, listeners après commit |
-| **M7** | Extraction des CV | À faire | `ia/` — `analyse_cv`, PDF + API IA |
-| **M8** | Score de correspondance | À faire | `ia/` — `score_correspondance` |
-| **M9** | Recommandation d'offres | À faire | `ia/` — logique de recommandation |
-| **M10** | Assistant d'amélioration du profil | À faire | `ia/` — suggestions profil candidat |
-| **M11** | Mise en ligne + comptes de démo | À faire | Déploiement, `DEMO_PASSWORD`, profil `dev` / prod |
-| **M12** | Relecture et conventions | En continu | Conventions, architecture, revues, [conventions.md](conventions.md) |
+Suivi détaillé (dépendances, semaines, statut) : [etat-du-projet.md](etat-du-projet.md).
+
+| ID | Module / composant | Statut |
+|----|----------------------|--------|
+| **M1** | Monorepo, Spring Boot 4, `/api`, racine `.env` | Fait |
+| **M2** | Supabase partagée + Flyway sur l’instance | À faire |
+| **M3** | Schéma `app`, Flyway `V1`, entités JPA | Fait |
+| **M4** | `auth/`, `utilisateur/` — JWT HS256, rôles | Fait |
+| **M5** | `stockage/`, `common/` — fichiers, async, événements, OpenAPI | Fait |
+| **M6** | `notification/` — `TransactionalEventListener(AFTER_COMMIT)` + `@Async`, persistance `REQUIRES_NEW`, Thymeleaf + `MAIL_*`, API `/api/notifications` | Fait (code) |
+| **M7–M10** | `ia/` — analyse CV, scores, recommandations, assistant | À faire |
+| **M11** | Déploiement, `DEMO_PASSWORD`, export BDD | Partiel (démo locale) |
+| **M12** | Docs, conventions, revues | En cours |
+
+Flux notifications (M6) :
+
+```mermaid
+sequenceDiagram
+  participant S as Service métier (ex. candidature)
+  participant B as Transaction métier
+  participant E as common/event
+  participant L as NotificationEvenementListener
+  participant N as notification/
+
+  S->>B: commit
+  B->>E: publish
+  B-->>B: AFTER_COMMIT
+  L->>N: REQUIRES_NEW save + e-mail @Async
+```
 
 ## Références
 

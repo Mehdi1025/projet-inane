@@ -43,4 +43,4 @@ alwaysApply: true
 
 ## Documentation
 
-- `README.md`, `docs/architecture.md`, `docs/conventions.md`, `docs/schema-bdd.md`, `docs/etat-du-projet.md`, `docs/a-verifier-avec-bdd.md`.
+- `README.md`, `docs/architecture.md`, `docs/conventions.md`, `docs/schema-bdd.md`, `docs/etat-du-projet.md` (**suivi Mahdi M1–M12 uniquement**), `docs/a-verifier-avec-bdd.md`.
