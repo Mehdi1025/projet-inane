@@ -1,33 +1,95 @@
 # Recrutement & Onboarding
 
-Monorepo — API Spring Boot 4 + front Vue 3 (en cours d'initialisation).
+Monorepo pour la gestion du recrutement et de l'onboarding (équipe de 4 étudiants).  
+**Back-end** : Java 21, Spring Boot 4, PostgreSQL (Supabase). **Front** : Vue 3, Vite, TypeScript, PrimeVue 4.
 
 ## Prérequis
 
-- Java 21
-- Node.js 22 LTS (voir `.nvmrc` à la phase front-end)
-- PostgreSQL sur Supabase (chaîne JDBC Session pooler, port **5432**)
+| Outil | Version |
+|-------|---------|
+| Java | **21** |
+| Node.js | **22** LTS (fichier `.nvmrc` à la racine) |
+| Git | récent |
 
-## Démarrage rapide (back-end)
+Maven est fourni via le wrapper (`backend/mvnw.cmd`). Aucun Docker requis pour le développement local.
 
-1. Cloner le dépôt.
-2. Copier `.env.example` vers `.env` à la racine et renseigner les variables.
-3. Lancer l'API :
+## Démarrage en 5 étapes
 
-```bash
+1. **Cloner** le dépôt et ouvrir la racine du monorepo.
+
+2. **Copier** `.env.example` vers `.env` à la **racine** du projet (à côté de `backend/` et `frontend/`).
+
+3. **Renseigner** au minimum dans `.env` :
+   - `JWT_SECRET` — au moins **32 caractères** aléatoires (obligatoire pour démarrer l’API)
+   - `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` — JDBC Supabase **Session pooler**, port **5432** (voir commentaires dans `.env.example`)
+   - `DEMO_PASSWORD` — mot de passe des comptes de démo (profil `dev`, optionnel mais pratique)
+
+4. **Lancer l’API** :
+
+```powershell
 cd backend
-./mvnw spring-boot:run
+.\mvnw.cmd spring-boot:run
 ```
 
-## URLs utiles (une fois l'API démarrée)
+5. **Lancer le front** (autre terminal) :
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Le front appelle l’API via le proxy Vite (`/api` → `http://localhost:8080`).
+
+## URLs utiles
 
 | Ressource | URL |
 |-----------|-----|
-| Santé | http://localhost:8080/api/health |
+| Application (dev) | http://localhost:5173 |
+| Santé API | http://localhost:8080/api/health |
 | Swagger UI | http://localhost:8080/swagger-ui.html |
+| OpenAPI JSON | http://localhost:8080/v3/api-docs |
+
+## Comptes de démo (profil `dev`)
+
+Créés au démarrage si `DEMO_PASSWORD` est défini dans `.env` :
+
+| E-mail | Rôle |
+|--------|------|
+| `rh@demo.fr` | RH |
+| `recruteur@demo.fr` | RECRUTEUR |
+| `candidat@demo.fr` | CANDIDAT |
+
+Mot de passe : valeur de `DEMO_PASSWORD`.
+
+## Base Supabase
+
+Le schéma Flyway `V1` et les entités JPA sont prêts, mais **l’équipe n’a pas encore branché une instance Supabase partagée** pour le développement au jour le jour. Sans `DB_*` valides, le démarrage de l’API échouera sur la datasource.
+
+En attendant :
+
+- les tests back-end passent sans base : `cd backend` puis `.\mvnw.cmd -q verify` (profil `test`) ;
+- la checklist de validation sur vraie base est dans **[docs/a-verifier-avec-bdd.md](docs/a-verifier-avec-bdd.md)**.
 
 ## Documentation
 
-- [architecture.md](docs/architecture.md)
-- [conventions.md](docs/conventions.md)
-- [schema-bdd.md](docs/schema-bdd.md) (schéma Flyway — phase 2)
+| Document | Contenu |
+|----------|---------|
+| [docs/architecture.md](docs/architecture.md) | Vue d’ensemble, schéma Mermaid, modules et responsables |
+| [docs/conventions.md](docs/conventions.md) | Git, commits, Flyway, API, événements |
+| [docs/schema-bdd.md](docs/schema-bdd.md) | Schéma PostgreSQL (`app`) |
+| [docs/etat-du-projet.md](docs/etat-du-projet.md) | Socle prêt / reste à faire par module |
+| [docs/a-verifier-avec-bdd.md](docs/a-verifier-avec-bdd.md) | Tests à faire quand Supabase est disponible |
+
+## Commandes utiles
+
+```powershell
+# Back-end — compilation et tests (sans base)
+cd backend
+.\mvnw.cmd -q verify
+
+# Front — build et lint
+cd frontend
+npm run build
+npm run lint
+```
