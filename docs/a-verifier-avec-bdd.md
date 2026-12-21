@@ -23,6 +23,12 @@ En local sans base, on se limite à `./mvnw.cmd -q verify` avec le profil `test`
 - [ ] Réinitialisation mot de passe met à jour `mot_de_passe_hash` et marque le jeton utilisé.
 - [ ] Unicité e-mail à l’inscription et à la création RH (contrainte + API).
 
+## Phase 4 — Services communs
+
+- [ ] `FileStorageService` : fichiers réellement écrits sous `STORAGE_PATH/<categorie>/`, lecture via `Resource`.
+- [ ] Rejet des uploads multipart > 5 Mo au niveau Spring (`413` + handler).
+- [ ] Publication d’un événement métier en transaction : listener notification exécuté après commit (`@TransactionalEventListener` + `@Async`).
+
 ## Phases suivantes (à compléter)
 
-_Phase 4 — services communs : à ajouter à la validation._
+_Phase 5 — front-end._
