@@ -46,7 +46,7 @@ Suivi détaillé (dépendances, semaines, statut) : [etat-du-projet.md](etat-du-
 | ID | Module / composant | Statut |
 |----|----------------------|--------|
 | **M1** | Monorepo, Spring Boot 4, `/api`, racine `.env` | Fait |
-| **M2** | Supabase partagée + Flyway sur l’instance | À faire |
+| **M2** | Supabase partagée + Flyway sur l’instance | Fait |
 | **M3** | Schéma `app`, Flyway `V1`, entités JPA | Fait |
 | **M4** | `auth/`, `utilisateur/` — JWT HS256, rôles | Fait |
 | **M5** | `stockage/`, `common/` — fichiers, async, événements, OpenAPI | Fait |
