@@ -8,6 +8,7 @@ import javax.crypto.spec.SecretKeySpec;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
@@ -18,14 +19,14 @@ public class JwtConfig {
 
 	@Bean
 	JwtDecoder jwtDecoder(@Value("${app.jwt.secret}") String secret) {
-		SecretKey key = secretKey(secret);
-		return NimbusJwtDecoder.withSecretKey(key).build();
+		SecretKey secretKey = secretKey(secret);
+		return NimbusJwtDecoder.withSecretKey(secretKey).macAlgorithm(MacAlgorithm.HS256).build();
 	}
 
 	@Bean
 	JwtEncoder jwtEncoder(@Value("${app.jwt.secret}") String secret) {
-		SecretKey key = secretKey(secret);
-		return new NimbusJwtEncoder(new ImmutableSecret<SecurityContext>(key));
+		SecretKey secretKey = secretKey(secret);
+		return new NimbusJwtEncoder(new ImmutableSecret<SecurityContext>(secretKey));
 	}
 
 	private static SecretKey secretKey(String secret) {

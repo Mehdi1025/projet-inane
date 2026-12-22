@@ -5,9 +5,9 @@ En local sans base, on se limite à `./mvnw.cmd -q verify` avec le profil `test`
 
 ## Phase 2 — Schéma & JPA
 
-- [ ] Démarrage de l’API avec `.env` renseigné (`DB_URL` Session pooler port **5432**, `sslmode=require`).
-- [ ] Flyway applique `V1__schema_initial.sql` dans le schéma `app` sans erreur.
-- [ ] Hibernate `ddl-auto=validate` : alignement entités ↔ tables (colonnes, contraintes `CHECK`, uniques).
+- [x] Démarrage de l’API avec `.env` renseigné (`DB_URL` Session pooler port **5432**, `sslmode=require`).
+- [x] Flyway applique `V1__schema_initial.sql` dans le schéma `app` sans erreur.
+- [x] Hibernate `ddl-auto=validate` : alignement entités ↔ tables (colonnes, contraintes `CHECK`, uniques) au démarrage.
 - [ ] **Types PostgreSQL spécifiques** (lecture/écriture réelle) :
   - `offre.competences` (`text[]`) ↔ `List<String>` + `@JdbcTypeCode(SqlTypes.ARRAY)` sur `Offre`.
   - `analyse_cv.competences` / `experiences` / `formations` (`jsonb`) ↔ champs annotés `@JdbcTypeCode(SqlTypes.JSON)` sur `AnalyseCv` (payload JSON sérialisé en `String` ou structure équivalente).
@@ -17,11 +17,12 @@ En local sans base, on se limite à `./mvnw.cmd -q verify` avec le profil `test`
 
 ## Phase 3 — Authentification & comptes
 
-- [ ] Comptes de démo créés au démarrage profil `dev` si `DEMO_PASSWORD` est défini.
+- [x] Comptes de démo créés au démarrage profil `dev` si `DEMO_PASSWORD` est défini.
+- [x] Connexion JWT HS256 : `POST /api/auth/connexion` → **200** + token, puis `GET /api/auth/moi` → **200** pour `rh@demo.fr`, `recruteur@demo.fr`, `candidat@demo.fr`.
 - [ ] Connexion refusée pour `actif = false` **après** mot de passe correct ; mauvais mot de passe = même réponse qu’e-mail inconnu.
 - [ ] Flux mot de passe oublié : enregistrement du jeton en base, expiration 1 h, usage unique.
 - [ ] Réinitialisation mot de passe met à jour `mot_de_passe_hash` et marque le jeton utilisé.
-- [ ] `POST /api/auth/mot-de-passe-oublie` retourne **200** que l’e-mail existe ou non.
+- [x] `POST /api/auth/mot-de-passe-oublie` retourne **200** que l’e-mail existe ou non.
 - [ ] Unicité e-mail à l’inscription et à la création RH (contrainte + API).
 
 ## Phase 4 — Services communs

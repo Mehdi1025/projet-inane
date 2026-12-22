@@ -8,7 +8,7 @@ Référence planning : semaines **S1–S7**, règle IA (clé serveur, score mots
 | ID | Tâche (libellé planning) | Dépend de | Sem. | Débloque (indicatif) | Statut | Branche / note |
 |----|---------------------------|-----------|------|----------------------|--------|----------------|
 | **M1** | Initialiser le back-end Spring (Java 21, Maven Wrapper), dépôt Git, packages, branches/commits, README, `.env.example` | — | S1 | Toute l’équipe | **Fait** | Socle monorepo ; Spring Boot **4** (cible projet) |
-| **M2** | Projet Supabase, invitations, JDBC Session pooler **5432**, Flyway opérationnel sur l’instance partagée | M1 | S1 | Alaa (A*) | **À faire** | Schéma prêt côté code ; instance équipe non branchée — voir [README](../README.md) |
+| **M2** | Projet Supabase, invitations, JDBC Session pooler **5432**, Flyway opérationnel sur l’instance partagée | M1 | S1 | Alaa (A*) | **Fait** | Projet `jyjzcsjtzhrlddvzvmkg` (eu-west-2) ; validation → [a-verifier-avec-bdd.md](a-verifier-avec-bdd.md) |
 | **M3** | Schéma BDD : entités JPA, migration **V1**, statuts, doc schéma pour l’équipe | M2 | S1 | Alaa, Mohamed | **Fait** | [schema-bdd.md](schema-bdd.md), `V1__schema_initial.sql` |
 | **M4** | Spring Security + JWT : inscription candidat, connexion, MDP oublié, rôles, comptes internes RH, CORS | M3 | S2 | Alaa, Mohamed | **Fait** | `auth/`, `utilisateur/` |
 | **M5** | Services communs : PDF 5 Mo, stockage sécurisé, `@Async`, événements métier, `ApiError`, Swagger | M3 | S2 | Alaa | **Fait** | `stockage/`, `common/event/` |
@@ -26,7 +26,7 @@ Référence planning : semaines **S1–S7**, règle IA (clé serveur, score mots
 
 | Zone | Fait | Reste |
 |------|------|--------|
-| Socle M1, M3–M5 | OK (tests `verify` sans JDBC) | M2 instance Supabase équipe |
+| Socle M1–M5, M2 | OK + Supabase branchée | Invitations équipe Supabase si pas encore fait |
 | Notifications M6 | Back + tests mocks | E2E avec A2 + Mailtrap sur vraie base |
 | IA M7–M10 | — | Modules `ia/` |
 | Infra M11 | Démo locale | Hébergement, export soutenance |
