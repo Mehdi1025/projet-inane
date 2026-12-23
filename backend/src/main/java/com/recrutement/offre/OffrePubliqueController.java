@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springdoc.core.annotations.ParameterObject;
 
 /** Offres publiées, visibles sans connexion (route publique dans SecurityConfig). */
 @RestController
@@ -26,7 +27,7 @@ public class OffrePubliqueController {
 			@RequestParam(required = false) String lieu,
 			@RequestParam(required = false) TypeContrat typeContrat,
 			@RequestParam(required = false) String motCle,
-			@PageableDefault(size = 10, sort = "publieeLe", direction = Sort.Direction.DESC) Pageable pageable) {
+			@ParameterObject @PageableDefault(size = 10, sort = "publieeLe", direction = Sort.Direction.DESC) Pageable pageable) {
 		return offreService.rechercherPubliques(lieu, typeContrat, motCle, pageable);
 	}
 
