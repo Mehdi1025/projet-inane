@@ -1,0 +1,19 @@
+{
+  "competences": [
+    { "libelle": "JavaScript", "synonymes": ["JS", "ECMAScript"] },
+    { "libelle": "TypeScript", "synonymes": ["TS"] },
+    { "libelle": "Java", "synonymes": [] },
+    { "libelle": "Python", "synonymes": ["Py"] },
+    { "libelle": "Spring Boot", "synonymes": ["Spring", "SpringBoot"] },
+    { "libelle": "Vue.js", "synonymes": ["Vue", "Vue3"] },
+    { "libelle": "Angular", "synonymes": [] },
+    { "libelle": "SQL", "synonymes": ["Structured Query Language"] },
+    { "libelle": "PostgreSQL", "synonymes": ["Postgres", "PG"] },
+    { "libelle": "Docker", "synonymes": [] },
+    { "libelle": "Kubernetes", "synonymes": ["K8s", "K8S"] },
+    { "libelle": "Git", "synonymes": ["GitHub", "GitLab"] },
+    { "libelle": "Agile", "synonymes": ["Scrum", "Kanban"] },
+    { "libelle": "Linux", "synonymes": ["GNU/Linux"] },
+    { "libelle": "Amazon Web Services", "synonymes": ["AWS", "Amazon AWS"] }
+  ]
+}
