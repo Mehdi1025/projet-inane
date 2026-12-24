@@ -24,6 +24,14 @@ public record PassageResponse(
 		Integer scoreManuel,
 		BigDecimal scoreTotal) {
 
+	/** Vue candidat : les scores restent cachés (décision du recruteur). */
+	public static PassageResponse pourCandidat(PassageTest p) {
+		PassageResponse r = depuis(p);
+		return new PassageResponse(r.id(), r.testId(), r.testTitre(), r.dureeMinutes(), r.candidatureId(),
+				r.candidatNom(), r.offreTitre(), r.dateLimite(), r.debutLe(), r.finPrevue(), r.finLe(), r.statut(),
+				null, null, null);
+	}
+
 	public static PassageResponse depuis(PassageTest p) {
 		var candidature = p.getCandidature();
 		return new PassageResponse(

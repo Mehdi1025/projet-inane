@@ -116,7 +116,7 @@ public class CandidatureService {
 				.orElseThrow(() -> new NotFoundException("Offre introuvable."));
 		verifierGestionnaire(offre);
 		return candidatureRepository.findByOffreIdOrderByCreatedAtDesc(offreId).stream()
-				.map(CandidatureResponse::depuis)
+				.map(c -> CandidatureResponse.avecScore(c, candidatureRepository.scoreMoyenTests(c.getId())))
 				.toList();
 	}
 
@@ -137,7 +137,11 @@ public class CandidatureService {
 	public CandidatureResponse obtenir(UUID id) {
 		Candidature candidature = charger(id);
 		verifierLecture(candidature);
-		return CandidatureResponse.depuis(candidature);
+		// Le score des tests est réservé au recruteur et à la RH (A7).
+		if (Role.CANDIDAT.name().equals(currentUser.role())) {
+			return CandidatureResponse.depuis(candidature);
+		}
+		return CandidatureResponse.avecScore(candidature, candidatureRepository.scoreMoyenTests(id));
 	}
 
 	@Transactional(readOnly = true)

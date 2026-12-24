@@ -44,6 +44,7 @@ public class PassageTestService {
 	private final ChoixQuestionRepository choixRepository;
 	private final ReponseRepository reponseRepository;
 	private final CandidatureRepository candidatureRepository;
+	private final CorrectionService correctionService;
 	private final ApplicationEventPublisher eventPublisher;
 	private final CurrentUser currentUser;
 
@@ -96,7 +97,7 @@ public class PassageTestService {
 	public List<PassageResponse> mesTests() {
 		return passageRepository.findByCandidatureCandidatIdOrderByCreatedAtDesc(currentUser.id()).stream()
 				.peek(this::mettreAJourExpiration)
-				.map(PassageResponse::depuis)
+				.map(PassageResponse::pourCandidat)
 				.toList();
 	}
 
@@ -144,7 +145,10 @@ public class PassageTestService {
 
 		passage.setStatut(StatutPassageTest.TERMINE);
 		passage.setFinLe(Instant.now());
-		return PassageResponse.depuis(passage);
+		reponseRepository.flush();
+		// A7 : correction automatique des QCM dès la remise de la copie.
+		correctionService.corrigerAutomatiquement(passage);
+		return PassageResponse.pourCandidat(passage);
 	}
 
 	// ----- Outils internes -----
