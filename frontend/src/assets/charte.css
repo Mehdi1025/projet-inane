@@ -1,0 +1,50 @@
+/* Charte graphique Passerelle (livrable L3, Mohamed).
+   Jetons et classes partagés par les pages publiques. */
+:root {
+  color-scheme: light dark;
+  --nuit: #0a3f45;
+  --petrole: #0b5c63;
+  --or: #f2b632;
+  --brique: #a93a24;
+  --fond: light-dark(#ffffff, #0c1f22);
+  --brume: light-dark(#f2f6f5, #112b2f);
+  --surface: light-dark(#ffffff, #16363a);
+  --texte: light-dark(#10262b, #e8f1f0);
+  --texte-doux: light-dark(#4a6166, #a9c2c1);
+  --trait: light-dark(#d3dedc, #2a4a4e);
+  --lien: light-dark(#0b5c63, #7fd0d2);
+  --teinte: light-dark(#dcedec, #1d4448);
+  --titre: 'Bricolage Grotesque', Figtree, system-ui, sans-serif;
+  --rayon: 10px;
+}
+
+body { overflow-x: clip; }
+.charte { background: var(--fond); color: var(--texte); font: 16px/1.55 Figtree, system-ui, sans-serif; }
+.charte :is(h1, h2, h3) { font-family: var(--titre); font-weight: 650; letter-spacing: -0.015em; line-height: 1.08; margin: 0; text-wrap: balance; }
+
+.charte h2 { font-size: clamp(30px, 4vw, 46px); }
+.charte a { color: var(--lien); }
+.charte :focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+
+.conteneur { max-width: 1240px; margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
+
+/* Boutons de la charte, utilisables sur <a>, <RouterLink> et <button> */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 22px; border-radius: var(--rayon); border: 1px solid transparent;
+  font: 600 16px Figtree, sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: filter 0.15s, background-color 0.15s;
+}
+.btn:hover { filter: brightness(0.94); }
+.charte .btn-or { background: var(--or); color: #2b1e00; }
+.charte .btn-clair { background: #fff; color: var(--petrole); }
+.charte .btn-contour { background: transparent; color: #fff; border-color: #6fa3a7; }
+.charte .btn-contour:hover { background: #165158; }
+
+.visuellement-cache {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
