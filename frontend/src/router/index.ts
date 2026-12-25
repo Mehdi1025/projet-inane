@@ -6,6 +6,8 @@ declare module 'vue-router' {
   interface RouteMeta {
     public?: boolean
     roles?: Role[]
+    /** La page gère elle-même l'en-tête (page d'accueil). */
+    pleinePage?: boolean
   }
 }
 
@@ -16,6 +18,12 @@ const routes: RouteRecordRaw[] = [
     children: [
       {
         path: '',
+        name: 'accueil',
+        component: () => import('@/views/public/AccueilView.vue'),
+        meta: { public: true, pleinePage: true },
+      },
+      {
+        path: 'offres',
         name: 'offres',
         component: () => import('@/views/public/OffresView.vue'),
         meta: { public: true },
@@ -107,6 +115,12 @@ const routes: RouteRecordRaw[] = [
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
+  // Les liens #parcours, #offres… défilent jusqu'à la section.
+  scrollBehavior(to, _from, saved) {
+    if (saved) return saved
+    if (to.hash) return { el: to.hash, top: 16, behavior: 'smooth' }
+    return { top: 0 }
+  },
 })
 
 router.beforeEach((to) => {
@@ -121,7 +135,7 @@ router.beforeEach((to) => {
 
   const rolesRequis = to.matched.flatMap((record) => record.meta.roles ?? [])
   if (rolesRequis.length > 0 && auth.utilisateur && !rolesRequis.includes(auth.utilisateur.role)) {
-    return { name: 'offres' }
+    return { name: 'accueil' }
   }
 
   return true
