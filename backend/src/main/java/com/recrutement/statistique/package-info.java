@@ -1,5 +1,4 @@
-// TODO statistiques — à implémenter par Alaa
 /**
- * Module statistiques.
+ * Module statistiques (A8) : tableau de bord du recrutement et de l'onboarding.
  */
 package com.recrutement.statistique;
