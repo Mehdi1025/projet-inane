@@ -26,6 +26,11 @@ class QuestionControllerWebMvcTest {
 	@MockitoBean private QuestionService questionService;
 
 	@Test
+	void sansJetonLaBanqueDeQuestionsEstRefusee() throws Exception {
+		mockMvc.perform(get("/api/questions")).andExpect(status().isUnauthorized());
+	}
+
+	@Test
 	void unCandidatNePeutPasVoirLaBanqueDeQuestions() throws Exception {
 		mockMvc.perform(get("/api/questions").with(Jetons.role("CANDIDAT"))).andExpect(status().isForbidden());
 	}
