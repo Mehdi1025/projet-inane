@@ -1,0 +1,164 @@
+[
+  {
+    "refAm4": "01",
+    "titre": "Développeur front-end Vue.js",
+    "description": "Participer au développement d’interfaces web modernes, intégrer les maquettes et améliorer l’expérience utilisateur.",
+    "lieu": "Paris",
+    "typeContrat": "CDI",
+    "salaireMin": 34000,
+    "salaireMax": 40000,
+    "competences": [
+      "Vue.js",
+      "JavaScript",
+      "TypeScript",
+      "HTML",
+      "CSS",
+      "Git"
+    ]
+  },
+  {
+    "refAm4": "02",
+    "titre": "Développeur back-end Java",
+    "description": "Développer et maintenir des API REST, gérer les échanges avec la base de données et assurer la sécurité des applications.",
+    "lieu": "Lyon",
+    "typeContrat": "CDI",
+    "salaireMin": 38000,
+    "salaireMax": 46000,
+    "competences": [
+      "Java",
+      "Spring Boot",
+      "PostgreSQL",
+      "REST",
+      "Maven",
+      "Git"
+    ]
+  },
+  {
+    "refAm4": "03",
+    "titre": "Développeur full-stack junior",
+    "description": "Participer à la conception d’applications web, développer de nouvelles fonctionnalités et corriger les anomalies.",
+    "lieu": "Lille",
+    "typeContrat": "CDD",
+    "salaireMin": 30000,
+    "salaireMax": 35000,
+    "competences": [
+      "JavaScript",
+      "Vue.js",
+      "Java",
+      "SQL",
+      "Git"
+    ]
+  },
+  {
+    "refAm4": "04",
+    "titre": "Data Analyst",
+    "description": "Analyser les données de l’entreprise, construire des tableaux de bord et produire des rapports pour accompagner les décisions.",
+    "lieu": "Bordeaux",
+    "typeContrat": "CDI",
+    "salaireMin": 36000,
+    "salaireMax": 44000,
+    "competences": [
+      "Python",
+      "SQL",
+      "Excel",
+      "Power BI",
+      "statistiques"
+    ]
+  },
+  {
+    "refAm4": "05",
+    "titre": "Ingénieur cybersécurité",
+    "description": "Identifier les vulnérabilités, surveiller les incidents de sécurité et participer à la protection du système informatique.",
+    "lieu": "Toulouse",
+    "typeContrat": "CDI",
+    "salaireMin": 42000,
+    "salaireMax": 52000,
+    "competences": [
+      "Linux",
+      "réseaux",
+      "Python",
+      "SIEM",
+      "sécurité informatique"
+    ]
+  },
+  {
+    "refAm4": "06",
+    "titre": "Designer UX/UI",
+    "description": "Concevoir des maquettes d’interfaces, réaliser des prototypes interactifs et participer aux tests utilisateurs.",
+    "lieu": "Nantes",
+    "typeContrat": "STAGE",
+    "salaireMin": 10800,
+    "salaireMax": 10800,
+    "competences": [
+      "Figma",
+      "prototypage",
+      "design system",
+      "UX research",
+      "créativité"
+    ]
+  },
+  {
+    "refAm4": "07",
+    "titre": "Chargé de recrutement",
+    "description": "Rédiger les annonces, sélectionner les candidatures, organiser les entretiens et accompagner les managers dans leurs recrutements.",
+    "lieu": "Paris",
+    "typeContrat": "CDI",
+    "salaireMin": 30000,
+    "salaireMax": 37000,
+    "competences": [
+      "Sourcing",
+      "recrutement",
+      "communication",
+      "entretiens",
+      "ATS"
+    ]
+  },
+  {
+    "refAm4": "08",
+    "titre": "Assistant ressources humaines",
+    "description": "Participer à la gestion administrative du personnel, préparer les dossiers des nouveaux salariés et suivre leur intégration.",
+    "lieu": "Strasbourg",
+    "typeContrat": "ALTERNANCE",
+    "salaireMin": null,
+    "salaireMax": null,
+    "competences": [
+      "Excel",
+      "Word",
+      "administration RH",
+      "organisation",
+      "confidentialité"
+    ]
+  },
+  {
+    "refAm4": "09",
+    "titre": "Chef de projet informatique",
+    "description": "Coordonner les équipes techniques, suivre les délais et les budgets, organiser les réunions et assurer la livraison des projets.",
+    "lieu": "Rennes",
+    "typeContrat": "CDI",
+    "salaireMin": 45000,
+    "salaireMax": 55000,
+    "competences": [
+      "Agile",
+      "Scrum",
+      "Jira",
+      "gestion de projet",
+      "communication"
+    ]
+  },
+  {
+    "refAm4": "10",
+    "titre": "Technicien support informatique",
+    "description": "Assister les utilisateurs, diagnostiquer les incidents informatiques et assurer l’installation et la maintenance des équipements.",
+    "lieu": "Marseille",
+    "typeContrat": "CDD",
+    "salaireMin": 25000,
+    "salaireMax": 29000,
+    "competences": [
+      "Windows",
+      "Linux",
+      "réseaux",
+      "Active Directory",
+      "support technique"
+    ]
+  }
+]

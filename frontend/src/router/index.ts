@@ -47,6 +47,24 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/views/public/InscriptionView.vue'),
         meta: { public: true },
       },
+      {
+        path: 'faq',
+        name: 'faq',
+        component: () => import('@/views/public/FaqView.vue'),
+        meta: { public: true },
+      },
+      {
+        path: 'rgpd',
+        name: 'rgpd',
+        component: () => import('@/views/public/RgpdView.vue'),
+        meta: { public: true },
+      },
+      {
+        path: 'mentions-legales',
+        name: 'mentions-legales',
+        component: () => import('@/views/public/MentionsLegalesView.vue'),
+        meta: { public: true },
+      },
     ],
   },
   {
@@ -63,6 +81,17 @@ const routes: RouteRecordRaw[] = [
         path: 'onboarding',
         name: 'onboarding-candidat',
         component: () => import('@/views/candidat/OnboardingView.vue'),
+      },
+      {
+        path: 'tests',
+        name: 'mes-tests',
+        component: () => import('@/views/candidat/MesTestsView.vue'),
+      },
+      {
+        path: 'tests/:id',
+        name: 'passer-test',
+        component: () => import('@/views/candidat/PasserTestView.vue'),
+        props: true,
       },
     ],
   },
@@ -86,6 +115,12 @@ const routes: RouteRecordRaw[] = [
         name: 'tests',
         component: () => import('@/views/recruteur/TestsView.vue'),
       },
+      {
+        path: 'passages/:id/correction',
+        name: 'corriger-passage',
+        component: () => import('@/views/recruteur/CorrectionTestView.vue'),
+        props: true,
+      },
     ],
   },
   {
@@ -107,6 +142,12 @@ const routes: RouteRecordRaw[] = [
         path: 'onboardings',
         name: 'onboardings-rh',
         component: () => import('@/views/rh/OnboardingsView.vue'),
+      },
+      {
+        path: 'passages/:id/correction',
+        name: 'corriger-passage-rh',
+        component: () => import('@/views/recruteur/CorrectionTestView.vue'),
+        props: true,
       },
     ],
   },

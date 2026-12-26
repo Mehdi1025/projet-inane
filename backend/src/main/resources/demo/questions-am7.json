@@ -1,0 +1,722 @@
+[
+  {
+    "refAm7": "Q01",
+    "type": "QCM",
+    "enonce": "Quel langage définit la structure d’une page web ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "CSS",
+        "correct": false
+      },
+      {
+        "libelle": "HTML",
+        "correct": true
+      },
+      {
+        "libelle": "SQL",
+        "correct": false
+      },
+      {
+        "libelle": "Java",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q02",
+    "type": "QCM",
+    "enonce": "Dans Vue 3, quelle directive affiche un élément uniquement si une condition est vraie ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "v-for",
+        "correct": false
+      },
+      {
+        "libelle": "v-bind",
+        "correct": false
+      },
+      {
+        "libelle": "v-on",
+        "correct": false
+      },
+      {
+        "libelle": "v-if",
+        "correct": true
+      }
+    ]
+  },
+  {
+    "refAm7": "Q03",
+    "type": "QCM",
+    "enonce": "Quel outil détecte à la compilation une incompatibilité de types en JavaScript enrichi ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "TypeScript",
+        "correct": true
+      },
+      {
+        "libelle": "Git",
+        "correct": false
+      },
+      {
+        "libelle": "PostgreSQL",
+        "correct": false
+      },
+      {
+        "libelle": "Figma",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q04",
+    "type": "QCM",
+    "enonce": "Quelle méthode HTTP sert normalement à lire une ressource sans la modifier ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "POST",
+        "correct": false
+      },
+      {
+        "libelle": "DELETE",
+        "correct": false
+      },
+      {
+        "libelle": "GET",
+        "correct": true
+      },
+      {
+        "libelle": "PATCH",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q05",
+    "type": "QCM",
+    "enonce": "Dans Spring, quelle annotation permet de définir un contrôleur REST ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "@Entity",
+        "correct": false
+      },
+      {
+        "libelle": "@RestController",
+        "correct": true
+      },
+      {
+        "libelle": "@Test",
+        "correct": false
+      },
+      {
+        "libelle": "@Override",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q06",
+    "type": "QCM",
+    "enonce": "Que garantit une transaction validée avec succès ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "Toutes ses opérations sont appliquées ensemble",
+        "correct": true
+      },
+      {
+        "libelle": "Chaque requête crée un utilisateur",
+        "correct": false
+      },
+      {
+        "libelle": "Aucun index n’est utilisé",
+        "correct": false
+      },
+      {
+        "libelle": "Les mots de passe restent en clair",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q07",
+    "type": "QCM",
+    "enonce": "Quel outil permet de suivre les versions du code source ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "Excel",
+        "correct": false
+      },
+      {
+        "libelle": "Maven",
+        "correct": false
+      },
+      {
+        "libelle": "Power BI",
+        "correct": false
+      },
+      {
+        "libelle": "Git",
+        "correct": true
+      }
+    ]
+  },
+  {
+    "refAm7": "Q08",
+    "type": "QCM",
+    "enonce": "Quel format de données est couramment utilisé pour échanger avec une API web ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "JPEG",
+        "correct": false
+      },
+      {
+        "libelle": "JSON",
+        "correct": true
+      },
+      {
+        "libelle": "MP3",
+        "correct": false
+      },
+      {
+        "libelle": "EXE",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q09",
+    "type": "QCM",
+    "enonce": "Quel code HTTP indique qu’une ressource n’a pas été trouvée ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "404",
+        "correct": true
+      },
+      {
+        "libelle": "200",
+        "correct": false
+      },
+      {
+        "libelle": "201",
+        "correct": false
+      },
+      {
+        "libelle": "302",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q10",
+    "type": "QCM",
+    "enonce": "En SQL, quelle clause filtre les lignes avant regroupement ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "ORDER BY",
+        "correct": false
+      },
+      {
+        "libelle": "GROUP BY",
+        "correct": false
+      },
+      {
+        "libelle": "WHERE",
+        "correct": true
+      },
+      {
+        "libelle": "SELECT",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q11",
+    "type": "QCM",
+    "enonce": "Quel graphique convient pour visualiser une évolution mensuelle ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "Secteurs",
+        "correct": false
+      },
+      {
+        "libelle": "Courbe",
+        "correct": true
+      },
+      {
+        "libelle": "Carte sans données",
+        "correct": false
+      },
+      {
+        "libelle": "Nuage de mots",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q12",
+    "type": "QCM",
+    "enonce": "Quelle mesure résiste mieux que la moyenne à une valeur extrême isolée ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "Maximum",
+        "correct": false
+      },
+      {
+        "libelle": "Somme",
+        "correct": false
+      },
+      {
+        "libelle": "Étendue",
+        "correct": false
+      },
+      {
+        "libelle": "Médiane",
+        "correct": true
+      }
+    ]
+  },
+  {
+    "refAm7": "Q13",
+    "type": "QCM",
+    "enonce": "Quel est l’objectif d’une authentification multifacteur ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "Exiger deux preuves de nature différente",
+        "correct": true
+      },
+      {
+        "libelle": "Réutiliser le même mot de passe",
+        "correct": false
+      },
+      {
+        "libelle": "Supprimer les sauvegardes",
+        "correct": false
+      },
+      {
+        "libelle": "Partager les comptes",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q14",
+    "type": "QCM",
+    "enonce": "Comment limiter les droits d’un compte professionnel ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "Lui donner le rôle administrateur",
+        "correct": false
+      },
+      {
+        "libelle": "Désactiver les journaux",
+        "correct": false
+      },
+      {
+        "libelle": "Appliquer le principe du moindre privilège",
+        "correct": true
+      },
+      {
+        "libelle": "Partager les identifiants",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q15",
+    "type": "QCM",
+    "enonce": "Un e-mail inattendu demande votre mot de passe. Quelle action est adaptée ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "Répondre au message",
+        "correct": false
+      },
+      {
+        "libelle": "Vérifier via un canal connu et signaler le message",
+        "correct": true
+      },
+      {
+        "libelle": "Cliquer sur le lien reçu",
+        "correct": false
+      },
+      {
+        "libelle": "Transférer le mot de passe",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q16",
+    "type": "QCM",
+    "enonce": "À quoi sert un wireframe ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "À compiler du code",
+        "correct": false
+      },
+      {
+        "libelle": "À sauvegarder une base",
+        "correct": false
+      },
+      {
+        "libelle": "À chiffrer un fichier",
+        "correct": false
+      },
+      {
+        "libelle": "À représenter la structure d’une interface",
+        "correct": true
+      }
+    ]
+  },
+  {
+    "refAm7": "Q17",
+    "type": "QCM",
+    "enonce": "Comment vérifier qu’un parcours est compréhensible ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "Observer des utilisateurs réalisant une tâche",
+        "correct": true
+      },
+      {
+        "libelle": "Tester uniquement les couleurs",
+        "correct": false
+      },
+      {
+        "libelle": "Supprimer tous les textes",
+        "correct": false
+      },
+      {
+        "libelle": "Choisir la police au hasard",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q18",
+    "type": "QCM",
+    "enonce": "Quelle pratique aide les personnes utilisant un clavier ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "Enlever le focus visible",
+        "correct": false
+      },
+      {
+        "libelle": "Mettre tous les liens en image",
+        "correct": false
+      },
+      {
+        "libelle": "Prévoir un focus visible sur les éléments interactifs",
+        "correct": true
+      },
+      {
+        "libelle": "Bloquer la touche Tab",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q19",
+    "type": "QCM",
+    "enonce": "Quel élément doit guider la présélection ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "L’âge du candidat",
+        "correct": false
+      },
+      {
+        "libelle": "Les compétences liées aux missions du poste",
+        "correct": true
+      },
+      {
+        "libelle": "Le prénom",
+        "correct": false
+      },
+      {
+        "libelle": "Les loisirs sans rapport avec le poste",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q20",
+    "type": "QCM",
+    "enonce": "Comment rendre les entretiens plus comparables ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "Poser des questions sans lien avec le poste",
+        "correct": false
+      },
+      {
+        "libelle": "Changer les critères après chaque entretien",
+        "correct": false
+      },
+      {
+        "libelle": "Décider avant l’entretien",
+        "correct": false
+      },
+      {
+        "libelle": "Utiliser une grille commune de critères professionnels",
+        "correct": true
+      }
+    ]
+  },
+  {
+    "refAm7": "Q21",
+    "type": "QCM",
+    "enonce": "À quoi sert un ATS ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "À gérer les offres et le suivi des candidatures",
+        "correct": true
+      },
+      {
+        "libelle": "À éditer des images",
+        "correct": false
+      },
+      {
+        "libelle": "À configurer un antivirus",
+        "correct": false
+      },
+      {
+        "libelle": "À effectuer des virements",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q22",
+    "type": "QCM",
+    "enonce": "Quel outil convient à un suivi simple des documents reçus ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "Lecteur audio",
+        "correct": false
+      },
+      {
+        "libelle": "Navigateur sans tableau",
+        "correct": false
+      },
+      {
+        "libelle": "Tableur",
+        "correct": true
+      },
+      {
+        "libelle": "Éditeur d’images",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q23",
+    "type": "QCM",
+    "enonce": "Un dossier salarié contient des informations confidentielles. Que faire ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "Le partager avec toute l’entreprise",
+        "correct": false
+      },
+      {
+        "libelle": "Limiter l’accès aux personnes autorisées",
+        "correct": true
+      },
+      {
+        "libelle": "Le publier en ligne",
+        "correct": false
+      },
+      {
+        "libelle": "Le stocker dans un lien public",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q24",
+    "type": "QCM",
+    "enonce": "Quel est le but d’un parcours d’intégration ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "Retarder l’arrivée",
+        "correct": false
+      },
+      {
+        "libelle": "Remplacer l’entretien",
+        "correct": false
+      },
+      {
+        "libelle": "Supprimer les formations",
+        "correct": false
+      },
+      {
+        "libelle": "Faciliter la prise de poste du nouvel employé",
+        "correct": true
+      }
+    ]
+  },
+  {
+    "refAm7": "Q25",
+    "type": "QCM",
+    "enonce": "Dans Scrum, quel artefact rassemble les travaux à réaliser pour le produit ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "Product Backlog",
+        "correct": true
+      },
+      {
+        "libelle": "CV",
+        "correct": false
+      },
+      {
+        "libelle": "Journal SMTP",
+        "correct": false
+      },
+      {
+        "libelle": "Diagramme réseau",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q26",
+    "type": "QCM",
+    "enonce": "Deux tâches sont dépendantes. La première prend du retard. Que faire ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "Ignorer le retard",
+        "correct": false
+      },
+      {
+        "libelle": "Supprimer le suivi",
+        "correct": false
+      },
+      {
+        "libelle": "Évaluer l’impact et adapter le planning avec l’équipe",
+        "correct": true
+      },
+      {
+        "libelle": "Déclarer la seconde terminée",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q27",
+    "type": "QCM",
+    "enonce": "À quoi sert un critère d’acceptation ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "À attribuer un salaire",
+        "correct": false
+      },
+      {
+        "libelle": "À préciser les conditions pour considérer un travail conforme",
+        "correct": true
+      },
+      {
+        "libelle": "À supprimer les tests",
+        "correct": false
+      },
+      {
+        "libelle": "À remplacer une réunion",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q28",
+    "type": "QCM",
+    "enonce": "Quel premier réflexe aide à diagnostiquer une panne signalée ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "Réinitialiser tous les postes",
+        "correct": false
+      },
+      {
+        "libelle": "Changer le serveur",
+        "correct": false
+      },
+      {
+        "libelle": "Effacer les fichiers",
+        "correct": false
+      },
+      {
+        "libelle": "Recueillir les symptômes et le contexte",
+        "correct": true
+      }
+    ]
+  },
+  {
+    "refAm7": "Q29",
+    "type": "QCM",
+    "enonce": "Quel service associe un nom de domaine à une adresse IP ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "DNS",
+        "correct": true
+      },
+      {
+        "libelle": "SMTP",
+        "correct": false
+      },
+      {
+        "libelle": "USB",
+        "correct": false
+      },
+      {
+        "libelle": "HTML",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q30",
+    "type": "QCM",
+    "enonce": "Après avoir résolu un incident, quelle étape est utile ?",
+    "points": 1,
+    "choix": [
+      {
+        "libelle": "Fermer sans vérifier",
+        "correct": false
+      },
+      {
+        "libelle": "Supprimer tout l’historique",
+        "correct": false
+      },
+      {
+        "libelle": "Vérifier avec l’utilisateur et documenter la solution",
+        "correct": true
+      },
+      {
+        "libelle": "Modifier tous les comptes",
+        "correct": false
+      }
+    ]
+  }
+]

@@ -1,4 +1,11 @@
-import type { Offre, TypeContrat } from '@/types'
+import type { Offre, StatutOffre, TypeContrat } from '@/types'
+
+export const LIBELLES_STATUT_OFFRE: Record<StatutOffre, string> = {
+  BROUILLON: 'Brouillon',
+  PUBLIEE: 'Publiée',
+  CLOTUREE: 'Clôturée',
+  ARCHIVEE: 'Archivée',
+}
 
 export const LIBELLES_CONTRAT: Record<TypeContrat, string> = {
   CDI: 'CDI',
