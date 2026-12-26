@@ -72,6 +72,12 @@ public class CandidatureController {
 		return candidatureService.changerStatut(id, request.statut());
 	}
 
+	@PostMapping("/{id}/score/recalculer")
+	@PreAuthorize("hasAnyRole('RH', 'RECRUTEUR')")
+	public CandidatureResponse recalculerScore(@PathVariable UUID id) {
+		return candidatureService.recalculerScore(id);
+	}
+
 	// ----- Commun (droits vérifiés dans le service) -----
 
 	@GetMapping("/{id}")

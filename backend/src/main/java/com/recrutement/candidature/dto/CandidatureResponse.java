@@ -20,15 +20,17 @@ public record CandidatureResponse(
 		Instant consentementLe,
 		Instant createdAt,
 		Instant updatedAt,
-		BigDecimal scoreTests) {
+		BigDecimal scoreTests,
+		ScoreCvResponse scoreCv) {
 
-	/** Sans score (vue candidat). */
+	/** Sans scores (vue candidat). */
 	public static CandidatureResponse depuis(Candidature c) {
-		return avecScore(c, null);
+		return avecScores(c, null, null);
 	}
 
-	/** Avec la moyenne des tests corrigés, sur 100 (vue recruteur / RH, A7). */
-	public static CandidatureResponse avecScore(Candidature c, BigDecimal scoreTests) {
+	/** Moyenne des tests (A7) et score CV (M8), vue recruteur / RH. */
+	public static CandidatureResponse avecScores(
+			Candidature c, BigDecimal scoreTests, ScoreCvResponse scoreCv) {
 		return new CandidatureResponse(
 				c.getId(),
 				c.getOffre().getId(),
@@ -42,7 +44,8 @@ public record CandidatureResponse(
 				c.getConsentementLe(),
 				c.getCreatedAt(),
 				c.getUpdatedAt(),
-				scoreTests);
+				scoreTests,
+				scoreCv);
 	}
 
 }
