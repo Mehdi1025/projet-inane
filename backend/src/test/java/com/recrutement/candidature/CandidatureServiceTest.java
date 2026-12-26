@@ -6,6 +6,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -16,6 +17,12 @@ import com.recrutement.common.exception.FichierInvalideException;
 import com.recrutement.common.exception.ForbiddenActionException;
 import com.recrutement.common.exception.NotFoundException;
 import com.recrutement.common.security.CurrentUser;
+import com.recrutement.ia.ScoreCorrespondance;
+import com.recrutement.ia.ScoreCorrespondanceRepository;
+import com.recrutement.ia.ScoreMotsClesService;
+import com.recrutement.ia.StatutScore;
+import java.math.BigDecimal;
+import java.util.List;
 import com.recrutement.offre.Offre;
 import com.recrutement.offre.OffreRepository;
 import com.recrutement.offre.StatutOffre;
@@ -47,6 +54,8 @@ class CandidatureServiceTest {
 	@Mock private FileStorageService fileStorageService;
 	@Mock private ApplicationEventPublisher eventPublisher;
 	@Mock private CurrentUser currentUser;
+	@Mock private ScoreCorrespondanceRepository scoreCorrespondanceRepository;
+	@Mock private ScoreMotsClesService scoreMotsClesService;
 	@InjectMocks private CandidatureService candidatureService;
 
 	private Utilisateur recruteur;
@@ -170,6 +179,67 @@ class CandidatureServiceTest {
 		when(candidatureRepository.findById(c.getId())).thenReturn(Optional.of(c));
 
 		assertThat(candidatureService.retirer(c.getId()).statut()).isEqualTo(StatutCandidature.RETIREE);
+	}
+
+	// ----- M8 : score CV -----
+
+	@Test
+	void listerParOffreChargeLesScoresEnUneRequeteEtRemplitScoreCv() {
+		connecter(recruteur);
+		UUID offreId = offrePubliee.getId();
+		Candidature avecScore = Fabrique.candidature(offrePubliee, candidat, StatutCandidature.RECUE);
+		Candidature sansScore =
+				Fabrique.candidature(offrePubliee, Fabrique.utilisateur(Role.CANDIDAT), StatutCandidature.RECUE);
+
+		ScoreCorrespondance score = new ScoreCorrespondance();
+		score.setCandidature(avecScore);
+		score.setScoreMotsCles(80);
+		score.setStatut(StatutScore.CALCULE);
+		score.setCompetencesTrouvees(List.of("Java"));
+		score.setCompetencesManquantes(List.of("Docker"));
+		score.setExplication("Compétences trouvées : Java. Manquantes : Docker.");
+
+		when(scoreCorrespondanceRepository.findByCandidature_Offre_Id(offreId)).thenReturn(List.of(score));
+		when(candidatureRepository.findByOffreIdOrderByCreatedAtDesc(offreId))
+				.thenReturn(List.of(avecScore, sansScore));
+		when(candidatureRepository.scoreMoyenTests(avecScore.getId())).thenReturn(BigDecimal.valueOf(70));
+		when(candidatureRepository.scoreMoyenTests(sansScore.getId())).thenReturn(null);
+
+		var reponses = candidatureService.listerParOffre(offreId);
+
+		assertThat(reponses).hasSize(2);
+		assertThat(reponses.get(0).scoreCv()).isNotNull();
+		assertThat(reponses.get(0).scoreCv().score()).isEqualTo(80);
+		assertThat(reponses.get(0).scoreCv().statut()).isEqualTo(StatutScore.CALCULE);
+		assertThat(reponses.get(0).scoreTests()).isEqualByComparingTo(BigDecimal.valueOf(70));
+		assertThat(reponses.get(1).scoreCv()).isNull();
+		assertThat(reponses.get(1).scoreTests()).isNull();
+
+		verify(scoreCorrespondanceRepository, times(1)).findByCandidature_Offre_Id(offreId);
+		verify(scoreCorrespondanceRepository, never()).findByCandidature_Id(any());
+	}
+
+	@Test
+	void obtenirEnTantQueCandidatNeExposeAucunScore() {
+		Candidature c = Fabrique.candidature(offrePubliee, candidat, StatutCandidature.EN_COURS);
+		when(candidatureRepository.findById(c.getId())).thenReturn(Optional.of(c));
+
+		var reponse = candidatureService.obtenir(c.getId());
+
+		assertThat(reponse.scoreCv()).isNull();
+		assertThat(reponse.scoreTests()).isNull();
+		verify(scoreCorrespondanceRepository, never()).findByCandidature_Id(any());
+	}
+
+	@Test
+	void recalculerScoreParUnRecruteurDuneAutreOffreEstRefuseSansCalcul() {
+		connecter(Fabrique.utilisateur(Role.RECRUTEUR));
+		Candidature c = Fabrique.candidature(offrePubliee, candidat, StatutCandidature.RECUE);
+		when(candidatureRepository.findById(c.getId())).thenReturn(Optional.of(c));
+
+		assertThatThrownBy(() -> candidatureService.recalculerScore(c.getId()))
+				.isInstanceOf(ForbiddenActionException.class);
+		verify(scoreMotsClesService, never()).recalculer(any());
 	}
 
 }
