@@ -1,3 +1,15 @@
+/** Convertit `datetime-local` en ISO pour l'API Java (OffsetDateTime). */
+export function dateHeureLocaleVersApi(valeur: string): string {
+  return new Date(valeur).toISOString()
+}
+
+/** Valeur par défaut pour `datetime-local` (ex. dans 7 jours). */
+export function dateHeureLocaleDefaut(decalageJours = 7): string {
+  const d = new Date(Date.now() + decalageJours * 86_400_000)
+  d.setMinutes(d.getMinutes() - d.getTimezoneOffset())
+  return d.toISOString().slice(0, 16)
+}
+
 /** « Aujourd’hui », « Hier », « Il y a 3 jours »… à partir d'un instant ISO (publieeLe). */
 export function depuis(instantIso: string, maintenant = new Date()): string {
   const instant = new Date(instantIso)

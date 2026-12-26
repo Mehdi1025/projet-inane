@@ -1,6 +1,12 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="fr">
 <body>
-<p th:text="|Bonjour ${prenom}, ${message}|">Message</p>
+  <p th:text="|Bonjour ${prenom},|">Bonjour,</p>
+  <p th:text="${message}">Message</p>
+  <p th:if="${lien != null and !#strings.isEmpty(lien)}">
+    Passer le test :
+    <a th:href="${lien}" th:text="${lien}">Lien</a>
+  </p>
+  <p>Cordialement,<br />L'équipe de recrutement — Passerelle</p>
 </body>
 </html>

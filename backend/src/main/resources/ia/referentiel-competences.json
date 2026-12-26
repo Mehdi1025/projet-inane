@@ -1,19 +1,328 @@
 {
   "competences": [
-    { "libelle": "JavaScript", "synonymes": ["JS", "ECMAScript"] },
-    { "libelle": "TypeScript", "synonymes": ["TS"] },
-    { "libelle": "Java", "synonymes": [] },
-    { "libelle": "Python", "synonymes": ["Py"] },
-    { "libelle": "Spring Boot", "synonymes": ["Spring", "SpringBoot"] },
-    { "libelle": "Vue.js", "synonymes": ["Vue", "Vue3"] },
-    { "libelle": "Angular", "synonymes": [] },
-    { "libelle": "SQL", "synonymes": ["Structured Query Language"] },
-    { "libelle": "PostgreSQL", "synonymes": ["Postgres", "PG"] },
-    { "libelle": "Docker", "synonymes": [] },
-    { "libelle": "Kubernetes", "synonymes": ["K8s", "K8S"] },
-    { "libelle": "Git", "synonymes": ["GitHub", "GitLab"] },
-    { "libelle": "Agile", "synonymes": ["Scrum", "Kanban"] },
-    { "libelle": "Linux", "synonymes": ["GNU/Linux"] },
-    { "libelle": "Amazon Web Services", "synonymes": ["AWS", "Amazon AWS"] }
+    {
+      "libelle": "Active Directory",
+      "synonymes": [
+        "Microsoft Active Directory",
+        "AD"
+      ]
+    },
+    {
+      "libelle": "administration RH",
+      "synonymes": [
+        "administration des ressources humaines",
+        "administration du personnel",
+        "HR administration"
+      ]
+    },
+    {
+      "libelle": "Agile",
+      "synonymes": [
+        "agilité",
+        "méthodes agiles",
+        "méthodologie agile",
+        "Agile methodology"
+      ]
+    },
+    {
+      "libelle": "Amazon Web Services",
+      "synonymes": [
+        "AWS"
+      ]
+    },
+    {
+      "libelle": "Angular",
+      "synonymes": []
+    },
+    {
+      "libelle": "ATS",
+      "synonymes": [
+        "Applicant Tracking System",
+        "logiciel de suivi des candidatures",
+        "système de suivi des candidatures"
+      ]
+    },
+    {
+      "libelle": "communication",
+      "synonymes": [
+        "communication professionnelle",
+        "professional communication"
+      ]
+    },
+    {
+      "libelle": "confidentialité",
+      "synonymes": [
+        "respect de la confidentialité",
+        "confidentiality"
+      ]
+    },
+    {
+      "libelle": "créativité",
+      "synonymes": [
+        "creativity"
+      ]
+    },
+    {
+      "libelle": "CSS",
+      "synonymes": [
+        "Cascading Style Sheets",
+        "feuilles de style en cascade",
+        "CSS3"
+      ]
+    },
+    {
+      "libelle": "design system",
+      "synonymes": [
+        "système de design",
+        "système de conception graphique",
+        "design systems"
+      ]
+    },
+    {
+      "libelle": "Docker",
+      "synonymes": []
+    },
+    {
+      "libelle": "entretiens",
+      "synonymes": [
+        "entretiens de recrutement",
+        "entretiens d'embauche",
+        "job interviews",
+        "recruitment interviews"
+      ]
+    },
+    {
+      "libelle": "Excel",
+      "synonymes": [
+        "Microsoft Excel",
+        "MS Excel"
+      ]
+    },
+    {
+      "libelle": "Figma",
+      "synonymes": [
+        "Figma Design"
+      ]
+    },
+    {
+      "libelle": "gestion de projet",
+      "synonymes": [
+        "management de projet",
+        "pilotage de projet",
+        "project management"
+      ]
+    },
+    {
+      "libelle": "Git",
+      "synonymes": []
+    },
+    {
+      "libelle": "HTML",
+      "synonymes": [
+        "HyperText Markup Language",
+        "HTML5"
+      ]
+    },
+    {
+      "libelle": "Java",
+      "synonymes": [
+        "langage Java",
+        "Java programming"
+      ]
+    },
+    {
+      "libelle": "JavaScript",
+      "synonymes": [
+        "JS",
+        "ECMAScript",
+        "langage JavaScript"
+      ]
+    },
+    {
+      "libelle": "Jira",
+      "synonymes": [
+        "Atlassian Jira",
+        "JIRA"
+      ]
+    },
+    {
+      "libelle": "Kubernetes",
+      "synonymes": [
+        "K8s"
+      ]
+    },
+    {
+      "libelle": "Linux",
+      "synonymes": [
+        "GNU/Linux",
+        "systèmes Linux"
+      ]
+    },
+    {
+      "libelle": "Maven",
+      "synonymes": [
+        "Apache Maven"
+      ]
+    },
+    {
+      "libelle": "organisation",
+      "synonymes": [
+        "sens de l'organisation",
+        "compétences organisationnelles",
+        "organizational skills"
+      ]
+    },
+    {
+      "libelle": "PostgreSQL",
+      "synonymes": [
+        "Postgres",
+        "Postgre SQL"
+      ]
+    },
+    {
+      "libelle": "Power BI",
+      "synonymes": [
+        "Microsoft Power BI",
+        "PowerBI",
+        "MS Power BI"
+      ]
+    },
+    {
+      "libelle": "prototypage",
+      "synonymes": [
+        "prototyping",
+        "création de prototypes"
+      ]
+    },
+    {
+      "libelle": "Python",
+      "synonymes": [
+        "langage Python",
+        "Python programming"
+      ]
+    },
+    {
+      "libelle": "recrutement",
+      "synonymes": [
+        "recruitment",
+        "recruiting"
+      ]
+    },
+    {
+      "libelle": "REST",
+      "synonymes": [
+        "Representational State Transfer",
+        "API REST",
+        "REST API",
+        "RESTful API"
+      ]
+    },
+    {
+      "libelle": "réseaux",
+      "synonymes": [
+        "réseaux informatiques",
+        "computer networking",
+        "computer networks"
+      ]
+    },
+    {
+      "libelle": "Scrum",
+      "synonymes": [
+        "framework Scrum",
+        "méthode Scrum"
+      ]
+    },
+    {
+      "libelle": "SIEM",
+      "synonymes": [
+        "Security Information and Event Management"
+      ]
+    },
+    {
+      "libelle": "Sourcing",
+      "synonymes": [
+        "sourcing de candidats",
+        "candidate sourcing",
+        "talent sourcing"
+      ]
+    },
+    {
+      "libelle": "Spring Boot",
+      "synonymes": [
+        "SpringBoot"
+      ]
+    },
+    {
+      "libelle": "SQL",
+      "synonymes": [
+        "Structured Query Language",
+        "langage SQL"
+      ]
+    },
+    {
+      "libelle": "statistiques",
+      "synonymes": [
+        "analyse statistique",
+        "statistics",
+        "statistical analysis"
+      ]
+    },
+    {
+      "libelle": "support technique",
+      "synonymes": [
+        "assistance technique",
+        "technical support",
+        "support informatique",
+        "IT support"
+      ]
+    },
+    {
+      "libelle": "sécurité informatique",
+      "synonymes": [
+        "cybersécurité",
+        "cybersecurity",
+        "IT security",
+        "sécurité des systèmes informatiques"
+      ]
+    },
+    {
+      "libelle": "TypeScript",
+      "synonymes": [
+        "TS",
+        "langage TypeScript"
+      ]
+    },
+    {
+      "libelle": "UX research",
+      "synonymes": [
+        "recherche utilisateur",
+        "user research",
+        "recherche UX"
+      ]
+    },
+    {
+      "libelle": "Vue.js",
+      "synonymes": [
+        "Vue",
+        "VueJS",
+        "Vue JS",
+        "Vue 3",
+        "Vue 2"
+      ]
+    },
+    {
+      "libelle": "Windows",
+      "synonymes": [
+        "Microsoft Windows",
+        "MS Windows"
+      ]
+    },
+    {
+      "libelle": "Word",
+      "synonymes": [
+        "Microsoft Word",
+        "MS Word"
+      ]
+    }
   ]
 }

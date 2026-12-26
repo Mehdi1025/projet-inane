@@ -53,3 +53,199 @@ export interface Page<T> {
   number: number
   size: number
 }
+
+// --- Candidatures (CandidatureResponse — A2) ---
+
+export type StatutCandidature =
+  | 'RECUE'
+  | 'EN_COURS'
+  | 'ENTRETIEN'
+  | 'ACCEPTEE'
+  | 'REJETEE'
+  | 'RETIREE'
+
+export interface Candidature {
+  id: string
+  offreId: string
+  offreTitre: string
+  candidatId: string
+  candidatNom: string
+  candidatEmail: string
+  statut: StatutCandidature
+  lettreTexte: string | null
+  lettrePdf: boolean
+  consentementLe: string
+  createdAt: string
+  updatedAt: string
+  scoreTests: number | null
+}
+
+// --- Statistiques (A8) ---
+
+export interface TableauDeBord {
+  offres: { total: number; parStatut: Record<StatutOffre, number> }
+  candidatures: {
+    total: number
+    parStatut: Record<StatutCandidature, number>
+    tauxConversion: number
+    tauxRejet: number
+  }
+  onboarding: { enCours: number; termines: number; progressionMoyenne: number }
+  parOffre: {
+    offreId: string
+    titre: string
+    statut: StatutOffre
+    candidatures: number
+    acceptees: number
+    tauxConversion: number
+  }[]
+}
+
+export interface PointEvolution {
+  mois: string
+  candidatures: number
+}
+
+// --- Onboarding (A4) ---
+
+export type StatutDossierOnboarding = 'EN_COURS' | 'TERMINE'
+export type StatutDocumentOnboarding = 'ATTENDU' | 'DEPOSE' | 'VALIDE' | 'REFUSE'
+
+export interface EtapeOnboarding {
+  id: string
+  ordre: number
+  libelle: string
+  description: string
+  terminee: boolean
+  termineeLe: string | null
+}
+
+export interface DocumentOnboarding {
+  id: string
+  libelle: string
+  statut: StatutDocumentOnboarding
+  fichierDepose: boolean
+  commentaireRh: string | null
+  validePar: string | null
+  deposeLe: string | null
+  valideLe: string | null
+}
+
+export interface DossierOnboarding {
+  id: string
+  candidatureId: string
+  poste: string
+  employeId: string
+  employeNom: string
+  employeEmail: string
+  mentorId: string | null
+  mentorNom: string | null
+  dateArrivee: string | null
+  statut: StatutDossierOnboarding
+  progression: number
+  documentsValides: number
+  documentsTotal: number
+  etapes: EtapeOnboarding[]
+  documents: DocumentOnboarding[]
+  createdAt: string
+}
+
+// --- Entretiens (A3) ---
+
+export type StatutEntretien = 'PLANIFIE' | 'TERMINE' | 'ANNULE'
+
+export interface Entretien {
+  id: string
+  candidatureId: string
+  offreId: string
+  offreTitre: string
+  candidatNom: string
+  organisateurId: string
+  organisateurNom: string
+  debut: string
+  fin: string
+  dureeMinutes: number
+  lieu: string | null
+  lienVisio: string | null
+  statut: StatutEntretien
+  participants: string[]
+}
+
+// --- Tests (A5) ---
+
+export interface TestEvaluation {
+  id: string
+  titre: string
+  description: string
+  dureeMinutes: number
+  nombreQuestions: number
+  pointsTotal: number
+  auteurNom: string
+  createdAt: string
+}
+
+export type TypeQuestion = 'QCM' | 'OUVERTE' | 'PERSONNALITE'
+
+export type StatutPassageTest = 'ENVOYE' | 'EN_COURS' | 'TERMINE' | 'EXPIRE'
+
+export interface PassageTest {
+  id: string
+  testId: string
+  testTitre: string
+  dureeMinutes: number
+  candidatureId: string
+  candidatNom: string | null
+  offreTitre: string | null
+  dateLimite: string
+  debutLe: string | null
+  finPrevue: string | null
+  finLe: string | null
+  statut: StatutPassageTest
+  scoreAuto: number | null
+  scoreManuel: number | null
+  scoreTotal: number | null
+}
+
+export interface QuestionBanque {
+  id: string
+  type: TypeQuestion
+  enonce: string
+  points: number
+}
+
+export interface CopieCandidat {
+  passageId: string
+  titre: string
+  description: string
+  dureeMinutes: number
+  debutLe: string
+  finPrevue: string
+  questions: {
+    id: string
+    ordre: number
+    type: TypeQuestion
+    enonce: string
+    points: number
+    choix: { id: string; libelle: string }[]
+  }[]
+}
+
+/** Copie complète recruteur (A7) — correction manuelle des questions ouvertes. */
+export interface QuestionCorrigee {
+  questionId: string
+  ordre: number
+  type: TypeQuestion
+  enonce: string
+  points: number
+  choix: { id: string; libelle: string; correct: boolean; coche: boolean }[]
+  texteCandidat: string | null
+  pointsObtenus: number | null
+}
+
+export interface CopieCorrigee {
+  passage: PassageTest
+  pointsMaxAuto: number
+  pointsMaxManuel: number
+  correctionManuelleTerminee: boolean
+  questions: QuestionCorrigee[]
+}

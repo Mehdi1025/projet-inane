@@ -20,3 +20,9 @@ export async function obtenirOffrePublique(id: string): Promise<Offre> {
   const { data } = await apiClient.get<Offre>(`/offres/publiques/${id}`)
   return data
 }
+
+/** Offres du back-office (RH / recruteur). */
+export async function listerMesOffres(): Promise<Offre[]> {
+  const { data } = await apiClient.get<Offre[]>('/offres')
+  return data
+}
