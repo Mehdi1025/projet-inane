@@ -23,6 +23,7 @@ import com.recrutement.ia.ScoreMotsClesService;
 import com.recrutement.ia.StatutScore;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.UUID;
 import com.recrutement.offre.Offre;
 import com.recrutement.offre.OffreRepository;
 import com.recrutement.offre.StatutOffre;
