@@ -29,7 +29,7 @@ class QuestionsAmiraInitializer implements CommandLineRunner {
 	private final QuestionRepository questionRepository;
 	private final QuestionService questionService;
 	private final UtilisateurRepository utilisateurRepository;
-	private final ObjectMapper objectMapper;
+	private final ObjectMapper objectMapper = new ObjectMapper();
 
 	@Override
 	@Transactional

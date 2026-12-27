@@ -13,8 +13,8 @@ Référence planning : semaines **S1–S7**, règle IA (clé serveur, score mots
 | **M4** | Spring Security + JWT : inscription candidat, connexion, MDP oublié, rôles, comptes internes RH, CORS | M3 | S2 | Alaa, Mohamed | **Fait** | `auth/`, `utilisateur/` |
 | **M5** | Services communs : PDF 5 Mo, stockage sécurisé, `@Async`, événements métier, `ApiError`, Swagger | M3 | S2 | Alaa | **Fait** | `stockage/`, `common/event/` |
 | **M6** | Notifications : listeners sur événements, e-mails (JavaMailSender / Mailtrap), notifications in-app + API | M5, A2*, AM6* | S3–S4 | Mohamed (F10) | **Fait** (code) | `feature/M6-notifications` ; validation BDD/SMTP → [a-verifier-avec-bdd.md](a-verifier-avec-bdd.md) |
-| **M7** | Extraction CV : PDFBox + structuration LLM en tâche de fond | M5, AM5*, A2* | S3–S4 | M8, M10 | **À faire** | `ia/` |
-| **M8** | Score correspondance candidat/offre (mots-clés puis LLM, cache) | M7, AM1* | S4–S5 | Mohamed (F10) | **À faire** | `ia/` |
+| **M7** | Extraction CV : PDFBox + structuration LLM en tâche de fond | M5, AM5*, A2* | S3–S4 | M10 | **À faire** | `ia/` ; colonne `score_ia` prévue avec M7 |
+| **M8** | Score correspondance candidat/offre (mots-clés, API recruteur/RH) | AM1*, A2* | S4–S5 | Mohamed (F10) | **Fait** | `feature/M8-score-visible` — [api-score-cv.md](api-score-cv.md) ; score LLM (`score_ia`) reste lié à M7 |
 | **M9** | Recommandation d’offres au candidat | M8 | S5 | Mohamed (F10) | **À faire** | `ia/` |
 | **M10** | Assistant amélioration profil / lettre de motivation | M7 | S5 | Mohamed (F10) | **À faire** | `ia/` |
 | **M11** | Mise en ligne, comptes démo par rôle, export BDD avant soutenance | Socle back complet | S6 | Amira (AM13) | **Partiel** | Comptes démo profil `dev` ; déploiement prod à faire |
@@ -28,7 +28,7 @@ Référence planning : semaines **S1–S7**, règle IA (clé serveur, score mots
 |------|------|--------|
 | Socle M1–M5, M2 | OK + Supabase branchée | Invitations équipe Supabase si pas encore fait |
 | Notifications M6 | Back + tests mocks | E2E avec A2 + Mailtrap sur vraie base |
-| IA M7–M10 | — | Modules `ia/` |
+| IA M7–M10 | M8 (mots-clés, API) | M7 LLM, M9–M10 |
 | Infra M11 | Démo locale | Hébergement, export soutenance |
 | Qualité M12 | Docs socle | Tenue continue |
 

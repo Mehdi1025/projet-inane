@@ -1,6 +1,10 @@
 package com.recrutement.candidature;
 
 import com.recrutement.candidature.dto.CandidatureResponse;
+import com.recrutement.candidature.dto.ScoreCvResponse;
+import com.recrutement.ia.ScoreCorrespondance;
+import com.recrutement.ia.ScoreCorrespondanceRepository;
+import com.recrutement.ia.ScoreMotsClesService;
 import com.recrutement.common.event.CandidatureDeposeeEvent;
 import com.recrutement.common.event.CandidatureStatutChangeEvent;
 import com.recrutement.common.exception.ConflictException;
@@ -23,6 +27,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.core.io.Resource;
@@ -51,6 +57,8 @@ public class CandidatureService {
 	private final FileStorageService fileStorageService;
 	private final ApplicationEventPublisher eventPublisher;
 	private final CurrentUser currentUser;
+	private final ScoreCorrespondanceRepository scoreCorrespondanceRepository;
+	private final ScoreMotsClesService scoreMotsClesService;
 
 	// ----- Candidat -----
 
@@ -115,9 +123,29 @@ public class CandidatureService {
 		Offre offre = offreRepository.findById(offreId)
 				.orElseThrow(() -> new NotFoundException("Offre introuvable."));
 		verifierGestionnaire(offre);
+		Map<UUID, ScoreCorrespondance> scoresParCandidature =
+				scoreCorrespondanceRepository.findByCandidature_Offre_Id(offreId).stream()
+						.collect(
+								Collectors.toMap(
+										s -> s.getCandidature().getId(), Function.identity()));
 		return candidatureRepository.findByOffreIdOrderByCreatedAtDesc(offreId).stream()
-				.map(c -> CandidatureResponse.avecScore(c, candidatureRepository.scoreMoyenTests(c.getId())))
+				.map(
+						c -> {
+							ScoreCvResponse scoreCv =
+									scoreCvDepuis(scoresParCandidature.get(c.getId()));
+							return CandidatureResponse.avecScores(
+									c,
+									candidatureRepository.scoreMoyenTests(c.getId()),
+									scoreCv);
+						})
 				.toList();
+	}
+
+	public CandidatureResponse recalculerScore(UUID id) {
+		Candidature candidature = charger(id);
+		verifierGestionnaire(candidature.getOffre());
+		scoreMotsClesService.recalculer(id);
+		return obtenir(id);
 	}
 
 	public CandidatureResponse changerStatut(UUID id, StatutCandidature nouveau) {
@@ -141,7 +169,13 @@ public class CandidatureService {
 		if (Role.CANDIDAT.name().equals(currentUser.role())) {
 			return CandidatureResponse.depuis(candidature);
 		}
-		return CandidatureResponse.avecScore(candidature, candidatureRepository.scoreMoyenTests(id));
+		ScoreCvResponse scoreCv =
+				scoreCorrespondanceRepository
+						.findByCandidature_Id(id)
+						.map(ScoreCvResponse::depuis)
+						.orElse(null);
+		return CandidatureResponse.avecScores(
+				candidature, candidatureRepository.scoreMoyenTests(id), scoreCv);
 	}
 
 	@Transactional(readOnly = true)
@@ -169,6 +203,10 @@ public class CandidatureService {
 		// Déclenche les e-mails « acceptée » / « refusée » (M6) et, plus tard, l'onboarding (A4).
 		eventPublisher.publishEvent(new CandidatureStatutChangeEvent(candidature.getId(), ancien, nouveau));
 		return CandidatureResponse.depuis(candidature);
+	}
+
+	private static ScoreCvResponse scoreCvDepuis(ScoreCorrespondance score) {
+		return score != null ? ScoreCvResponse.depuis(score) : null;
 	}
 
 	private Candidature charger(UUID id) {

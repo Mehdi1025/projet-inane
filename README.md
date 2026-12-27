@@ -64,12 +64,9 @@ Mot de passe : valeur de `DEMO_PASSWORD`.
 
 ## Base Supabase
 
-Le schéma Flyway `V1` et les entités JPA sont prêts, mais **l’équipe n’a pas encore branché une instance Supabase partagée** pour le développement au jour le jour. Sans `DB_*` valides, le démarrage de l’API échouera sur la datasource.
+L’instance PostgreSQL partagée (Supabase) est branchée pour le développement : JDBC **Session pooler**, port **5432**, schéma Flyway `app`. Renseigner `DB_URL`, `DB_USERNAME` et `DB_PASSWORD` dans `.env` — **demander les identifiants à Mahdi en message privé** (ne pas les committer).
 
-En attendant :
-
-- les tests back-end passent sans base : `cd backend` puis `.\mvnw.cmd -q verify` (profil `test`) ;
-- la checklist de validation sur vraie base est dans **[docs/a-verifier-avec-bdd.md](docs/a-verifier-avec-bdd.md)**.
+Sans `DB_*` valides, le démarrage de l’API échouera sur la datasource. Les tests back-end passent sans base : `cd backend` puis `.\mvnw.cmd -q verify` (profil `test`). Validation sur vraie base : **[docs/a-verifier-avec-bdd.md](docs/a-verifier-avec-bdd.md)**.
 
 ## Documentation
 

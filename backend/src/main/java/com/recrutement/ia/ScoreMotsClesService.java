@@ -2,6 +2,7 @@ package com.recrutement.ia;
 
 import com.recrutement.candidature.Candidature;
 import com.recrutement.candidature.CandidatureRepository;
+import com.recrutement.common.exception.NotFoundException;
 import com.recrutement.ia.extraction.ExtracteurTexteCv;
 import com.recrutement.ia.referentiel.NormalisationCompetence;
 import com.recrutement.ia.referentiel.ReferentielCompetencesService;
@@ -37,6 +38,15 @@ public class ScoreMotsClesService {
 								candidatureId));
 	}
 
+	@Transactional
+	public void recalculer(UUID candidatureId) {
+		Candidature candidature =
+				candidatureRepository
+						.findById(candidatureId)
+						.orElseThrow(() -> new NotFoundException("Candidature introuvable."));
+		calculerEtEnregistrer(candidature);
+	}
+
 	void calculerEtEnregistrer(Candidature candidature) {
 		List<String> competencesOffre =
 				candidature.getOffre().getCompetences() != null
@@ -51,7 +61,18 @@ public class ScoreMotsClesService {
 						.orElseGet(ScoreCorrespondance::new);
 		score.setCandidature(candidature);
 		score.setScoreMotsCles(resultat.score());
+		score.setStatut(resultat.statut());
 		score.setExplication(resultat.explication());
+		score.setCompetencesTrouvees(
+				new ArrayList<>(
+						resultat.competencesTrouvees() != null
+								? resultat.competencesTrouvees()
+								: List.of()));
+		score.setCompetencesManquantes(
+				new ArrayList<>(
+						resultat.competencesManquantes() != null
+								? resultat.competencesManquantes()
+								: List.of()));
 		scoreCorrespondanceRepository.save(score);
 	}
 
@@ -65,13 +86,27 @@ public class ScoreMotsClesService {
 
 		if (attendues.isEmpty()) {
 			return new ResultatScoreMotsCles(
-					100,
-					"Aucune compétence requise sur l'offre.",
+					null,
+					StatutScore.SANS_COMPETENCES,
+					"Aucune compétence attendue sur l'offre : pas de score.",
 					List.of(),
 					List.of());
 		}
 
 		String texteNormalise = NormalisationCompetence.normaliser(texteCv);
+		if (texteNormalise.isBlank()) {
+			List<String> manquantes =
+					attendues.stream()
+							.map(referentielCompetencesService::libellePourCompetenceOffre)
+							.toList();
+			return new ResultatScoreMotsCles(
+					null,
+					StatutScore.CV_ILLISIBLE,
+					"Le texte du CV n'a pas pu être lu (PDF scanné ou illisible).",
+					List.of(),
+					manquantes);
+		}
+
 		List<String> trouvees = new ArrayList<>();
 		List<String> manquantes = new ArrayList<>();
 
@@ -87,13 +122,11 @@ public class ScoreMotsClesService {
 
 		int score = Math.round(100f * trouvees.size() / attendues.size());
 		String explication = formaterExplication(trouvees, manquantes);
-		return new ResultatScoreMotsCles(score, explication, trouvees, manquantes);
+		return new ResultatScoreMotsCles(
+				score, StatutScore.CALCULE, explication, trouvees, manquantes);
 	}
 
 	private boolean competencePresente(String competenceOffre, String texteCvNormalise) {
-		if (texteCvNormalise.isEmpty()) {
-			return false;
-		}
 		Set<String> termes = referentielCompetencesService.termesRecherche(competenceOffre);
 		return termes.stream().anyMatch(terme -> texteContientTerme(texteCvNormalise, terme));
 	}
@@ -102,12 +135,10 @@ public class ScoreMotsClesService {
 		if (terme == null || terme.isBlank()) {
 			return false;
 		}
-		if (terme.contains(" ")) {
-			return texteCvNormalise.contains(terme);
-		}
 		int index = texteCvNormalise.indexOf(terme);
 		while (index >= 0) {
-			boolean debutOk = index == 0 || !Character.isLetterOrDigit(texteCvNormalise.charAt(index - 1));
+			boolean debutOk =
+					index == 0 || !Character.isLetterOrDigit(texteCvNormalise.charAt(index - 1));
 			int finIndex = index + terme.length();
 			boolean finOk =
 					finIndex >= texteCvNormalise.length()
@@ -133,7 +164,11 @@ public class ScoreMotsClesService {
 	}
 
 	public record ResultatScoreMotsCles(
-			int score, String explication, List<String> competencesTrouvees, List<String> competencesManquantes) {
+			Integer score,
+			StatutScore statut,
+			String explication,
+			List<String> competencesTrouvees,
+			List<String> competencesManquantes) {
 	}
 
 }

@@ -64,6 +64,17 @@ export type StatutCandidature =
   | 'REJETEE'
   | 'RETIREE'
 
+/** Score de correspondance CV / offre (M8). Jamais renvoyé au candidat. */
+export type StatutScore = 'CALCULE' | 'SANS_COMPETENCES' | 'CV_ILLISIBLE'
+
+export interface ScoreCv {
+  score: number | null
+  statut: StatutScore
+  competencesTrouvees: string[]
+  competencesManquantes: string[]
+  explication: string
+}
+
 export interface Candidature {
   id: string
   offreId: string
@@ -78,6 +89,7 @@ export interface Candidature {
   createdAt: string
   updatedAt: string
   scoreTests: number | null
+  scoreCv: ScoreCv | null
 }
 
 // --- Statistiques (A8) ---

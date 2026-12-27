@@ -34,7 +34,7 @@ public class AmiraDonneesInitializer implements CommandLineRunner {
 
 	private final OffreRepository offreRepository;
 	private final UtilisateurRepository utilisateurRepository;
-	private final ObjectMapper objectMapper;
+	private final ObjectMapper objectMapper = new ObjectMapper();
 
 	@Override
 	@Transactional
