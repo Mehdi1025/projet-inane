@@ -307,3 +307,31 @@ export interface NotificationApp {
   lue: boolean
   createdAt: string
 }
+
+// --- IA côté candidat (M9, M10) : contrat proposé, en attente du back ---
+
+export interface RecommandationOffre {
+  offre: Offre
+  /** Compétences de l'offre présentes dans le CV du candidat. */
+  competencesCommunes: string[]
+  /** Compétences de l'offre absentes du CV. */
+  competencesAAcquerir: string[]
+  /** Phrase courte qui explique la recommandation. */
+  raison: string
+}
+
+export type TypeConseil = 'COMPETENCE' | 'EXPERIENCE' | 'LETTRE'
+
+export interface ConseilProfil {
+  type: TypeConseil
+  titre: string
+  detail: string
+}
+
+export interface AssistantProfil {
+  offreId: string
+  offreTitre: string
+  conseils: ConseilProfil[]
+  /** Proposition de lettre de motivation, à relire et modifier. */
+  brouillonLettre: string | null
+}
