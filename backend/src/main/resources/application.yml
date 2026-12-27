@@ -46,8 +46,8 @@ app:
     dossier: ${STORAGE_PATH:./uploads}
   ia:
     api-key: ${AI_API_KEY:}
-    base-url: ${AI_BASE_URL:https://api.mistral.ai/v1}
-    modele: ${AI_MODEL:mistral-small-latest}
+    base-url: ${AI_BASE_URL:https://openrouter.ai/api/v1}
+    modele: ${AI_MODEL:liquid/lfm-3-1.7b:free}
     timeout-secondes: ${AI_TIMEOUT:30}
     longueur-max-texte: 12000
 

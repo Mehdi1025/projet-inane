@@ -15,9 +15,19 @@ En local sans base, on se limite à `./mvnw.cmd -q verify` avec le profil `test`
 - [ ] Règles `ON DELETE` (CASCADE documents/étapes/réponses ; RESTRICT ailleurs) via tests manuels ou scripts SQL.
 - [ ] Pool Hikari (max 3) stable avec plusieurs postes de dev sur la même instance.
 
-## M7 — Extraction CV (Mistral)
+## M7 — Extraction CV (OpenRouter / LLM)
 
-- [ ] `AI_API_KEY` renseignée : dépôt candidature → ligne `analyse_cv` avec `EN_ATTENTE` puis `TERMINEE` (CV fictif).
+OpenRouter gratuit : ~**50 req/jour**, ~**20/min** ; les appels en échec comptent. Choisir un modèle `*:free` avec `response_format` :
+
+```powershell
+(Invoke-RestMethod "https://openrouter.ai/api/v1/models").data |
+  Where-Object { $_.id -like "*:free" -and $_.supported_parameters -contains "response_format" } |
+  Select-Object id, context_length | Format-Table -AutoSize
+```
+
+`.env` : `AI_BASE_URL=https://openrouter.ai/api/v1`, `AI_MODEL=<id>:free`. **Veille de soutenance** : refaire la liste + un POST de sonde JSON (`{"ok":true}`) ; changer `AI_MODEL` si le modèle n’est plus gratuit ou renvoie 404 / `response_format` refusé.
+
+- [ ] `AI_API_KEY` OpenRouter + modèle `:free` : dépôt ou `relancer` → `EN_ATTENTE` puis `TERMINEE` (CV fictif).
 - [ ] `GET /api/candidatures/{id}/analyse-cv` (recruteur propriétaire / RH) : JSON sans `texteBrut`.
 - [ ] Recruteur d’une autre offre : **403** sur GET/relancer.
 - [ ] Sans clé IA : statut `ECHEC` après dépôt (pas de blocage applicatif).

@@ -13,7 +13,7 @@ app:
   frontend-url: http://localhost:5173
   ia:
     api-key: ""
-    base-url: https://api.mistral.ai/v1
-    modele: mistral-small-latest
+    base-url: https://openrouter.ai/api/v1
+    modele: liquid/lfm-3-1.7b:free
     timeout-secondes: 30
     longueur-max-texte: 12000
