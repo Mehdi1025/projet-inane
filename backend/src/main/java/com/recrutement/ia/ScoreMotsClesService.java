@@ -131,7 +131,7 @@ public class ScoreMotsClesService {
 		return termes.stream().anyMatch(terme -> texteContientTerme(texteCvNormalise, terme));
 	}
 
-	static boolean texteContientTerme(String texteCvNormalise, String terme) {
+	public static boolean texteContientTerme(String texteCvNormalise, String terme) {
 		if (terme == null || terme.isBlank()) {
 			return false;
 		}

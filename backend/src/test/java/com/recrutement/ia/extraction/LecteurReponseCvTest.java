@@ -22,7 +22,12 @@ class LecteurReponseCvTest {
 				new ReferentielCompetences(
 								List.of(
 										new ReferentielCompetences.Entree("Java", List.of()),
-										new ReferentielCompetences.Entree("Vue.js", List.of("Vue"))))
+										new ReferentielCompetences.Entree(
+												"JavaScript", List.of("JS")),
+										new ReferentielCompetences.Entree(
+												"Spring Boot", List.of()),
+										new ReferentielCompetences.Entree(
+												"Vue.js", List.of("Vue", "VueJS"))))
 						.competences());
 		lecteur = new LecteurReponseCv(referentiel);
 	}
@@ -132,6 +137,47 @@ class LecteurReponseCvTest {
 		assertThat(structure.competences()).hasSize(30);
 		assertThat(structure.competences().getFirst()).isEqualTo("Skill0");
 		assertThat(structure.competences().getLast()).isEqualTo("Skill29");
+	}
+
+	@Test
+	void normaliseLesCompetencesLonguesViaTermeDuReferentiel() {
+		String json =
+				"""
+				{"competences":["VueJS 3 (Composition API)","JavaScript (ES6+)","Java 17","Java 21","Kotlin"],\
+				"experiences":[{"poste":"Dev","entreprise":null,"debut":null,"fin":null,"description":null}],\
+				"formations":[]}
+				""";
+
+		CvStructure structure = lecteur.lire(json);
+
+		assertThat(structure.competences())
+				.containsExactly("Vue.js", "JavaScript", "Java", "Kotlin");
+	}
+
+	@Test
+	void normaliseLesFinsDExperienceEnPresent() {
+		String json =
+				"""
+				{"competences":[],\
+				"experiences":[\
+				{"poste":"A","entreprise":null,"debut":"2020","fin":"présent","description":null},\
+				{"poste":"B","entreprise":null,"debut":"2021","fin":"aujourd'hui","description":null},\
+				{"poste":"C","entreprise":null,"debut":"2019","fin":"2022","description":null}],\
+				"formations":[]}
+				""";
+
+		CvStructure structure = lecteur.lire(json);
+
+		assertThat(structure.experiences().get(0).fin()).isEqualTo("present");
+		assertThat(structure.experiences().get(1).fin()).isEqualTo("present");
+		assertThat(structure.experiences().get(2).fin()).isEqualTo("2022");
+	}
+
+	@Test
+	void finsEnCoursVarieesDeviennentPresent() {
+		assertThat(LecteurReponseCv.normaliserFinExperience("Présent")).isEqualTo("present");
+		assertThat(LecteurReponseCv.normaliserFinExperience("EN COURS")).isEqualTo("present");
+		assertThat(LecteurReponseCv.normaliserFinExperience("now")).isEqualTo("present");
 	}
 
 	@Test

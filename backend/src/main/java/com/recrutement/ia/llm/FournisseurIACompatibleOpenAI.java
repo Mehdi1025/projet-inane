@@ -6,6 +6,8 @@ import com.recrutement.ia.config.IaProperties;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.Semaphore;
+import java.util.concurrent.TimeUnit;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
@@ -20,6 +22,9 @@ import org.springframework.web.client.RestClientResponseException;
 public class FournisseurIACompatibleOpenAI implements FournisseurIA {
 
 	private static final String CHEMIN_COMPLETIONS = "/chat/completions";
+	private static final int DELAI_RETRY_429_DEFAUT_SECONDES = 10;
+
+	private static final Semaphore APPELS_LLM = new Semaphore(1, true);
 
 	private final IaProperties proprietes;
 	private final RestClient client;
@@ -73,43 +78,94 @@ public class FournisseurIACompatibleOpenAI implements FournisseurIA {
 
 		String url = proprietes.baseUrl() + CHEMIN_COMPLETIONS;
 		String modele = proprietes.modele();
-		log.debug("Appel LLM url={} modele={}", url, modele);
-		long debutMs = System.nanoTime();
 		try {
-			String json =
-					client.post()
-							.uri(CHEMIN_COMPLETIONS)
-							.body(corps)
-							.retrieve()
-							.body(String.class);
-			long dureeMs = (System.nanoTime() - debutMs) / 1_000_000L;
-			log.debug(
-					"Reponse LLM url={} modele={} http=200 dureeMs={}",
-					url,
-					modele,
-					dureeMs);
-			return extraireContenu(json);
+			APPELS_LLM.acquire();
 		}
-		catch (RestClientResponseException ex) {
-			long dureeMs = (System.nanoTime() - debutMs) / 1_000_000L;
-			int http = ex.getStatusCode().value();
-			log.debug(
-					"Reponse LLM url={} modele={} http={} dureeMs={}",
-					url,
-					modele,
-					http,
-					dureeMs);
-			throw new IaIndisponibleException(
-					"Erreur du fournisseur IA (HTTP " + http + ").", ex);
+		catch (InterruptedException ex) {
+			Thread.currentThread().interrupt();
+			throw new IaIndisponibleException("Appel au fournisseur IA interrompu.", ex);
 		}
-		catch (ResourceAccessException ex) {
-			long dureeMs = (System.nanoTime() - debutMs) / 1_000_000L;
-			log.debug(
-					"Reponse LLM url={} modele={} http=timeout dureeMs={}",
-					url,
-					modele,
-					dureeMs);
-			throw new IaIndisponibleException("Délai dépassé lors de l'appel au fournisseur IA.", ex);
+		try {
+			return executerAvecRetry429(corps, url, modele);
+		}
+		finally {
+			APPELS_LLM.release();
+		}
+	}
+
+	private String executerAvecRetry429(Map<String, Object> corps, String url, String modele) {
+		RestClientResponseException derniere429 = null;
+		for (int tentative = 0; tentative < 2; tentative++) {
+			if (tentative > 0) {
+				pauseAvantRetry429(derniere429);
+			}
+			long debutMs = System.nanoTime();
+			log.debug("Appel LLM url={} modele={}", url, modele);
+			try {
+				String json =
+						client.post()
+								.uri(CHEMIN_COMPLETIONS)
+								.body(corps)
+								.retrieve()
+								.body(String.class);
+				long dureeMs = (System.nanoTime() - debutMs) / 1_000_000L;
+				log.debug(
+						"Reponse LLM url={} modele={} http=200 dureeMs={}",
+						url,
+						modele,
+						dureeMs);
+				return extraireContenu(json);
+			}
+			catch (RestClientResponseException ex) {
+				long dureeMs = (System.nanoTime() - debutMs) / 1_000_000L;
+				int http = ex.getStatusCode().value();
+				log.debug(
+						"Reponse LLM url={} modele={} http={} dureeMs={}",
+						url,
+						modele,
+						http,
+						dureeMs);
+				if (http == 429 && tentative == 0) {
+					derniere429 = ex;
+					continue;
+				}
+				throw new IaIndisponibleException(
+						"Erreur du fournisseur IA (HTTP " + http + ").", ex);
+			}
+			catch (ResourceAccessException ex) {
+				long dureeMs = (System.nanoTime() - debutMs) / 1_000_000L;
+				log.debug(
+						"Reponse LLM url={} modele={} http=timeout dureeMs={}",
+						url,
+						modele,
+						dureeMs);
+				throw new IaIndisponibleException(
+						"Délai dépassé lors de l'appel au fournisseur IA.", ex);
+			}
+		}
+		throw new IaIndisponibleException(
+				"Erreur du fournisseur IA (HTTP 429).", derniere429);
+	}
+
+	private static void pauseAvantRetry429(RestClientResponseException ex429) {
+		long secondes = DELAI_RETRY_429_DEFAUT_SECONDES;
+		if (ex429 != null) {
+			List<String> entetes = ex429.getResponseHeaders().get(HttpHeaders.RETRY_AFTER);
+			if (entetes != null && !entetes.isEmpty()) {
+				try {
+					secondes = Math.max(0, Long.parseLong(entetes.getFirst().trim()));
+				}
+				catch (NumberFormatException ignore) {
+					// garde le délai par défaut
+				}
+			}
+		}
+		try {
+			TimeUnit.SECONDS.sleep(secondes);
+		}
+		catch (InterruptedException ex) {
+			Thread.currentThread().interrupt();
+			throw new IaIndisponibleException("Attente avant nouvel essai IA interrompue.", ex);
 		}
 	}
 

@@ -1,6 +1,7 @@
 package com.recrutement.ia.extraction;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.recrutement.ia.referentiel.NormalisationCompetence;
 import com.recrutement.ia.referentiel.ReferentielCompetencesService;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -15,6 +16,17 @@ public class LecteurReponseCv {
 	private static final int MAX_COMPETENCES = 30;
 	private static final int MAX_EXPERIENCES = 15;
 	private static final int MAX_FORMATIONS = 10;
+	private static final String FIN_PRESENT = "present";
+
+	private static final Set<String> FINS_EN_COURS =
+			Set.of(
+					"present",
+					"aujourd hui",
+					"actuel",
+					"en cours",
+					"now",
+					"today",
+					"actuellement");
 
 	private final ReferentielCompetencesService referentielCompetencesService;
 	private final ObjectMapper objectMapper = new ObjectMapper();
@@ -74,7 +86,8 @@ public class LecteurReponseCv {
 			if (competence == null || competence.isBlank()) {
 				continue;
 			}
-			String libelle = referentielCompetencesService.libellePourCompetenceOffre(competence.trim());
+			String libelle =
+					referentielCompetencesService.libellePourCompetenceExtraite(competence.trim());
 			if (libelle.isBlank()) {
 				continue;
 			}
@@ -103,7 +116,7 @@ public class LecteurReponseCv {
 										e.poste().trim(),
 										nettoyerTexte(e.entreprise()),
 										nettoyerTexte(e.debut()),
-										nettoyerTexte(e.fin()),
+										normaliserFinExperience(e.fin()),
 										nettoyerTexte(e.description())))
 				.limit(MAX_EXPERIENCES)
 				.collect(Collectors.toList());
@@ -130,5 +143,17 @@ public class LecteurReponseCv {
 			return null;
 		}
 		return valeur.trim();
+	}
+
+	static String normaliserFinExperience(String fin) {
+		if (fin == null || fin.isBlank()) {
+			return null;
+		}
+		String nettoye = fin.trim();
+		String cle = NormalisationCompetence.normaliser(nettoye);
+		if (FINS_EN_COURS.contains(cle)) {
+			return FIN_PRESENT;
+		}
+		return nettoye;
 	}
 }

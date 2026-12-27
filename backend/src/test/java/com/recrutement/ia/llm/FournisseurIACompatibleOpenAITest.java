@@ -14,9 +14,11 @@ import com.recrutement.ia.config.IaProperties;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
+import org.springframework.mock.http.client.MockClientHttpResponse;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.web.client.RestClient;
 
@@ -95,7 +97,28 @@ class FournisseurIACompatibleOpenAITest {
 	}
 
 	@Test
-	void erreur429ProvoqueIaIndisponible() {
+	void retryUneFoisApres429PuisSucces() {
+		String corpsReponse =
+				"""
+				{"choices":[{"message":{"content":"{}"}}]}
+				""";
+		serveur
+				.expect(requestTo(BASE + "/chat/completions"))
+				.andRespond(requete -> reponse429AvecRetryAfter("0"));
+		serveur
+				.expect(requestTo(BASE + "/chat/completions"))
+				.andRespond(withSuccess(corpsReponse, MediaType.APPLICATION_JSON));
+
+		String contenu = fournisseur.completerJson("sys", "user");
+
+		assertThat(contenu).isEqualTo("{}");
+	}
+
+	@Test
+	void deuxErreurs429ProvoquentIaIndisponible() {
+		serveur
+				.expect(requestTo(BASE + "/chat/completions"))
+				.andRespond(requete -> reponse429AvecRetryAfter("0"));
 		serveur
 				.expect(requestTo(BASE + "/chat/completions"))
 				.andRespond(withStatus(HttpStatus.TOO_MANY_REQUESTS));
@@ -103,6 +126,13 @@ class FournisseurIACompatibleOpenAITest {
 		assertThatThrownBy(() -> fournisseur.completerJson("sys", "user"))
 				.isInstanceOf(IaIndisponibleException.class)
 				.hasMessageContaining("HTTP 429");
+	}
+
+	private static MockClientHttpResponse reponse429AvecRetryAfter(String retryAfter) {
+		MockClientHttpResponse reponse =
+				new MockClientHttpResponse(new byte[0], HttpStatus.TOO_MANY_REQUESTS);
+		reponse.getHeaders().add(HttpHeaders.RETRY_AFTER, retryAfter);
+		return reponse;
 	}
 
 	@Test

@@ -7,5 +7,6 @@ Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour, au format :
   "formations": [{"diplome": "...", "etablissement": "... ou null", "annee": "AAAA ou null"}]
 }
 Règles : n'invente rien ; si une information manque, mets null ; compétences = savoir-faire techniques ou métier
-(outils, langages, méthodes), formulées courtement ; au plus 30 compétences, 15 expériences, 10 formations ;
-garde la langue du CV.
+(outils, langages, méthodes), formulées courtement ; formule chaque compétence par son nom court, sans version ni
+précision entre parenthèses (ex. "Java" et non "Java 17", "Vue.js" et non "VueJS 3 (Composition API)") ;
+au plus 30 compétences, 15 expériences, 10 formations ; garde la langue du CV.
