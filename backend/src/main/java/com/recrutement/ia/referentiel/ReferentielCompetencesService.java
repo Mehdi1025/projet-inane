@@ -1,5 +1,6 @@
 package com.recrutement.ia.referentiel;
 
+import com.recrutement.ia.ScoreMotsClesService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.PostConstruct;
 import java.io.IOException;
@@ -69,6 +70,34 @@ public class ReferentielCompetencesService {
 	public String libellePourCompetenceOffre(String competenceOffre) {
 		String normalise = NormalisationCompetence.normaliser(competenceOffre);
 		return libelleAfficheParTerme.getOrDefault(normalise, competenceOffre.trim());
+	}
+
+	/** Résolution pour les libellés renvoyés par l'extraction CV (M7). */
+	public String libellePourCompetenceExtraite(String competenceExtraite) {
+		if (competenceExtraite == null || competenceExtraite.isBlank()) {
+			return "";
+		}
+		String normalise = NormalisationCompetence.normaliser(competenceExtraite);
+		if (normalise.isEmpty()) {
+			return "";
+		}
+		if (libelleAfficheParTerme.containsKey(normalise)) {
+			return libelleAfficheParTerme.get(normalise);
+		}
+		String meilleurLibelle = null;
+		int meilleureLongueur = 0;
+		for (Map.Entry<String, String> entree : libelleAfficheParTerme.entrySet()) {
+			String terme = entree.getKey();
+			if (ScoreMotsClesService.texteContientTerme(normalise, terme)
+					&& terme.length() > meilleureLongueur) {
+				meilleurLibelle = entree.getValue();
+				meilleureLongueur = terme.length();
+			}
+		}
+		if (meilleurLibelle != null) {
+			return meilleurLibelle;
+		}
+		return competenceExtraite.trim();
 	}
 
 }

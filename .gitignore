@@ -7,6 +7,9 @@ uploads/
 # Back-end
 backend/target/
 backend/uploads/
+backend/spring-boot-run.log
+backend/scripts/recette-m7-*/
+backend/scripts/recette-m7-gen-cv.py
 
 # Front-end
 frontend/node_modules/

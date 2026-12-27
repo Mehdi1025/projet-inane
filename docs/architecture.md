@@ -51,7 +51,9 @@ Suivi détaillé (dépendances, semaines, statut) : [etat-du-projet.md](etat-du-
 | **M4** | `auth/`, `utilisateur/` — JWT HS256, rôles | Fait |
 | **M5** | `stockage/`, `common/` — fichiers, async, événements, OpenAPI | Fait |
 | **M6** | `notification/` — `TransactionalEventListener(AFTER_COMMIT)` + `@Async`, persistance `REQUIRES_NEW`, Thymeleaf + `MAIL_*`, API `/api/notifications` | Fait (code) |
-| **M7–M10** | `ia/` — analyse CV, scores, recommandations, assistant | À faire |
+| **M7** | `ia/extraction/` — PDFBox, Mistral, API `/analyse-cv`, async après dépôt | Fait (code) |
+| **M8** | `ia/` — score mots-clés CV/offre | Fait |
+| **M9–M10** | `ia/` — recommandations, assistant profil | À faire |
 | **M11** | Déploiement, `DEMO_PASSWORD`, export BDD | Partiel (démo locale) |
 | **M12** | Docs, conventions, revues | En cours |
 

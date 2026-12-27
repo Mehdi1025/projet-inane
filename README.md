@@ -77,6 +77,8 @@ Sans `DB_*` valides, le démarrage de l’API échouera sur la datasource. Les t
 | [docs/schema-bdd.md](docs/schema-bdd.md) | Schéma PostgreSQL (`app`) |
 | [docs/etat-du-projet.md](docs/etat-du-projet.md) | **Suivi Mahdi M1–M12** (planning, dépendances, statut) |
 | [docs/a-verifier-avec-bdd.md](docs/a-verifier-avec-bdd.md) | Tests à faire quand Supabase est disponible |
+| [docs/ia-extraction-cv.md](docs/ia-extraction-cv.md) | API analyse CV IA (M7, recruteur/RH) |
+| [docs/api-score-cv.md](docs/api-score-cv.md) | API score mots-clés CV/offre (M8) |
 
 ## Commandes utiles
 

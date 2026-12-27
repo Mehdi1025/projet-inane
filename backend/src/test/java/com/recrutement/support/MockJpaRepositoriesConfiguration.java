@@ -25,9 +25,16 @@ import com.recrutement.utilisateur.UtilisateurRepository;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Primary;
+import org.springframework.transaction.PlatformTransactionManager;
 
 @TestConfiguration
 public class MockJpaRepositoriesConfiguration {
+
+	@Bean
+	@Primary
+	PlatformTransactionManager platformTransactionManager() {
+		return new TransactionSansRessourceManager();
+	}
 
 	@Bean
 	@Primary
