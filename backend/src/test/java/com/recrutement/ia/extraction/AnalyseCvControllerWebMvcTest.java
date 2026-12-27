@@ -9,6 +9,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.recrutement.common.exception.GlobalExceptionHandler;
+import com.recrutement.common.exception.NotFoundException;
 import com.recrutement.config.JwtAuthenticationConfig;
 import com.recrutement.config.JwtConfig;
 import com.recrutement.config.SecurityConfig;
@@ -51,6 +52,15 @@ class AnalyseCvControllerWebMvcTest {
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.statut").value("EN_ATTENTE"))
 				.andExpect(jsonPath("$.texteBrut").doesNotExist());
+	}
+
+	@Test
+	void obtenirSansAnalyseRetourne404() throws Exception {
+		when(analyseCvService.obtenir(eq(candidatureId)))
+				.thenThrow(new NotFoundException("Analyse pas encore disponible."));
+
+		mockMvc.perform(get("/api/candidatures/{id}/analyse-cv", candidatureId).with(Jetons.role("RECRUTEUR")))
+				.andExpect(status().isNotFound());
 	}
 
 	@Test

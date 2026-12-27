@@ -5,7 +5,9 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.recrutement.ia.referentiel.ReferentielCompetences;
 import com.recrutement.ia.referentiel.ReferentielCompetencesService;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.IntStream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -76,6 +78,60 @@ class LecteurReponseCvTest {
 										"{\"competences\":[],\"experiences\":[],\"formations\":[]}"))
 				.isInstanceOf(ReponseIaInvalideException.class)
 				.hasMessageContaining("exploitable");
+	}
+
+	@Test
+	void listesNullDeviennentVides() {
+		String json =
+				"{\"competences\":null,"
+						+ "\"experiences\":[{\"poste\":\"Consultant\",\"entreprise\":null,"
+						+ "\"debut\":null,\"fin\":null,\"description\":null}],"
+						+ "\"formations\":null}";
+
+		CvStructure structure = lecteur.lire(json);
+
+		assertThat(structure.competences()).isEmpty();
+		assertThat(structure.formations()).isEmpty();
+		assertThat(structure.experiences()).hasSize(1);
+	}
+
+	@Test
+	void competencesDedoublonneesSansCasse() {
+		String json =
+				"{\"competences\":[\"Java\",\"java\",\"JAVA\"],"
+						+ "\"experiences\":[{\"poste\":\"Dev\",\"entreprise\":null,"
+						+ "\"debut\":null,\"fin\":null,\"description\":null}],"
+						+ "\"formations\":[]}";
+
+		CvStructure structure = lecteur.lire(json);
+
+		assertThat(structure.competences()).containsExactly("Java");
+	}
+
+	@Test
+	void competencesTronqueesA30() throws Exception {
+		var entrees =
+				IntStream.range(0, 35)
+						.mapToObj(i -> new ReferentielCompetences.Entree("Skill" + i, List.of()))
+						.toList();
+		var referentiel = new ReferentielCompetencesService(null);
+		referentiel.indexer(new ReferentielCompetences(entrees).competences());
+		var lecteurLocal = new LecteurReponseCv(referentiel);
+
+		var competences = new ArrayList<String>();
+		IntStream.range(0, 35).forEach(i -> competences.add("Skill" + i));
+		String listeJson = "\"" + String.join("\",\"", competences) + "\"";
+		String json =
+				"{\"competences\":[" + listeJson + "],"
+						+ "\"experiences\":[{\"poste\":\"Dev\",\"entreprise\":null,"
+						+ "\"debut\":null,\"fin\":null,\"description\":null}],"
+						+ "\"formations\":[]}";
+
+		CvStructure structure = lecteurLocal.lire(json);
+
+		assertThat(structure.competences()).hasSize(30);
+		assertThat(structure.competences().getFirst()).isEqualTo("Skill0");
+		assertThat(structure.competences().getLast()).isEqualTo("Skill29");
 	}
 
 	@Test

@@ -46,6 +46,13 @@ class ExtractionCvServiceTest {
 					+ "\"debut\":null,\"fin\":null,\"description\":null}],"
 					+ "\"formations\":[]}";
 
+	private static final String REPONSE_IA_COMPLETE =
+			"{\"competences\":[\"Java\"],"
+					+ "\"experiences\":[{\"poste\":\"Dev senior\",\"entreprise\":\"ACME\","
+					+ "\"debut\":\"2020\",\"fin\":\"present\",\"description\":\"Backend\"}],"
+					+ "\"formations\":[{\"diplome\":\"Master informatique\","
+					+ "\"etablissement\":\"Université\",\"annee\":\"2019\"}]}";
+
 	private CandidatureRepository candidatureRepository;
 	private AnalyseCvRepository analyseCvRepository;
 	private ExtracteurTexteCv extracteurTexteCv;
@@ -108,6 +115,43 @@ class ExtractionCvServiceTest {
 							UUID id = invocation.getArgument(0);
 							return Optional.ofNullable(analysesEnMemoire.get(id));
 						});
+	}
+
+	@Test
+	void succesMarqueTermineeEtRemplitLesColonnesJson() {
+		preparerCandidatureEtExtraction("CV développeur Java");
+		when(fournisseurIA.estActif()).thenReturn(true);
+		when(fournisseurIA.completerJson(anyString(), anyString())).thenReturn(REPONSE_IA_COMPLETE);
+
+		service.analyser(candidatureId);
+
+		AnalyseCv finale =
+				analysesEnMemoire.values().stream()
+						.filter(a -> a.getStatut() == StatutAnalyseCv.TERMINEE)
+						.findFirst()
+						.orElseThrow();
+		assertThat(finale.getCompetences()).contains("Java");
+		assertThat(finale.getExperiences()).contains("Dev senior").contains("ACME");
+		assertThat(finale.getFormations()).contains("Master informatique");
+	}
+
+	@Test
+	void texteLongEstTronqueAvantEnvoi() {
+		String cvLong = "A".repeat(20_000);
+		preparerCandidatureEtExtraction(cvLong);
+		when(fournisseurIA.estActif()).thenReturn(true);
+		ArgumentCaptor<String> promptUtilisateur = ArgumentCaptor.forClass(String.class);
+		when(fournisseurIA.completerJson(anyString(), promptUtilisateur.capture()))
+				.thenReturn(REPONSE_IA);
+
+		service.analyser(candidatureId);
+
+		String prompt = promptUtilisateur.getValue();
+		int debutCv = prompt.indexOf("<cv>\n") + "<cv>\n".length();
+		int finCv = prompt.indexOf("\n</cv>");
+		String cvEnvoye = prompt.substring(debutCv, finCv);
+		assertThat(cvEnvoye).hasSize(12_000);
+		assertThat(cvEnvoye).isEqualTo("A".repeat(12_000));
 	}
 
 	@Test
