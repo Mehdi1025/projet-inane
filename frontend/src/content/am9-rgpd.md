@@ -1,69 +1,70 @@
-# Données personnelles (AM9)
 
+## Politique de confidentialité
 
-Source : livrable Amira — **placeholders à compléter par l'équipe technique**.
+Passerelle accorde une attention particulière à la protection de vos données personnelles tout au long de votre parcours de recrutement et d'intégration professionnelle.
 
+## Responsable et contact
 
-AM9 – FAQ, confidentialité et consentement
+Plateforme : Passerelle
 
-Page 2 – Politique de confidentialité
+Référente pour les données personnelles : Amira YAHIAOUI
 
-[nom et coordonnées de l’organisme recruteur]
+E-mail : confidentialite@passerelle.com
 
-Nom et coordonnées de l'organisme responsable
+## Données collectées
 
-E-mail de contact pour les données personnelles
+Dans le cadre de l'utilisation de la plateforme, les données suivantes peuvent être collectées :
 
-[hébergement, e-mails, fournisseur IA]
+Informations personnelles : nom, prénom et adresse e-mail.
 
-Il faut également faire valider les durées de conservation proposées.
+Informations professionnelles : CV, lettre de motivation, compétences, expériences et formations.
 
-Page 3 – IA et consentement
+Informations de candidature : réponses aux tests, résultats, entretiens et suivi du recrutement.
 
-Quelle IA vous allez utiliser.
+## Utilisation des données
 
-Quelles informations seront envoyées à cette IA.
+Les données personnelles sont utilisées pour gérer les comptes utilisateurs, traiter les candidatures, évaluer les compétences, organiser les entretiens et accompagner l'intégration des nouveaux collaborateurs.
 
-Comment les données seront supprimées automatiquement.
+## Hébergement et sécurité
 
-Comment modifier ou supprimer mes données ?
+La base de données PostgreSQL est hébergée sur Supabase, dans la région eu-west-2.
 
-2. Politique de confidentialité – texte proposé
+Les documents transmis par les candidats sont stockés côté serveur et ne sont pas directement accessibles au public.
 
-Responsable du traitement : [nom et coordonnées de l’organisme recruteur]. Contact pour les données personnelles : [adresse e-mail ou DPO, si désigné].
+L'accès aux informations est réservé aux personnes autorisées, notamment aux recruteurs et aux responsables des ressources humaines, selon leurs missions.
 
-Données et finalités
+## Utilisation de l'intelligence artificielle
 
-Nous utilisons les informations de compte, les coordonnées, le CV, la lettre de motivation, les compétences, les réponses aux tests, les résultats et le suivi des candidatures pour gérer votre recrutement et, en cas d’acceptation, votre intégration. Les champs obligatoires sont signalés ; sans les renseignements nécessaires, la candidature ne peut pas être traitée. Ne transmettez pas de données sensibles sans nécessité.
+Passerelle utilise OpenRouter pour faciliter l'analyse des candidatures.
 
-Le traitement nécessaire à la candidature repose sur les démarches précontractuelles demandées par le candidat. La sécurité du service repose, lorsque justifié, sur l’intérêt légitime de l’organisme. Le traitement des données d’intégration dépend des obligations légales et du contrat applicables. L’assistance IA externe proposée est facultative et repose sur un consentement distinct, à confirmer avant mise en place.
+Le texte extrait du CV, limité à 12 000 caractères, est transmis à un modèle d'intelligence artificielle afin d'identifier les compétences, les expériences professionnelles et les formations du candidat.
 
-Accès et protection des données
+Le fichier PDF original n'est pas directement transmis au fournisseur d'intelligence artificielle.
 
-Seuls les recruteurs, les RH et les prestataires techniques autorisés accèdent aux données nécessaires à leur mission. L’accès aux comptes et aux fichiers doit être contrôlé ; les mots de passe doivent être protégés par hachage. Les prestataires, le lieu de traitement et les garanties de transfert éventuel hors EEE sont à préciser : [hébergement, e-mails, fournisseur IA].
+L'analyse automatisée constitue une aide à l'évaluation. La décision de recrutement relève du recruteur.
 
-Durée de conservation proposée
+## Conservation des données
 
-Le dossier reste disponible pendant le recrutement, puis 30 jours après la notification finale pour permettre le suivi. Ensuite, les données de candidature non retenue sont supprimées, sauf archivage restreint justifié par une obligation ou un litige. Les données nécessaires des personnes recrutées passent dans le dossier d’intégration selon les durées applicables. Les comptes sans activité sont supprimés après 12 mois, après information préalable. Aucun vivier de candidats n’est prévu à ce stade.
+Les durées de conservation prévues sont les suivantes :
 
-Vous pouvez demander l’accès à vos données, leur rectification, leur effacement, la limitation du traitement et, selon le fondement applicable, vous opposer au traitement ou obtenir la portabilité. Vous pouvez retirer à tout moment un consentement sans remettre en cause le traitement antérieur. Contactez [adresse à compléter]. Vous pouvez également saisir la CNIL (www.cnil.fr).
+Dossiers de candidature : 30 jours après la décision finale.
 
-Choix proposé : commencer par une comparaison locale de mots-clés. Si un service d’IA externe est retenu, limiter les informations transmises aux éléments professionnels nécessaires ; retirer les noms, coordonnées et autres éléments non utiles. Ne pas transmettre de CV complets ou de documents sensibles au fournisseur. Prévoir une possibilité de traitement manuel sans pénaliser le candidat qui refuse cette assistance. Le fournisseur et les conditions de réutilisation, notamment l’absence d’entraînement sur les données, restent à confirmer.
+Comptes utilisateurs inactifs : 12 mois.
 
-☐ J’ai pris connaissance de la politique de confidentialité et des informations relatives au traitement de mes données dans le cadre de ma candidature.
+Les modalités de conservation chez les prestataires externes dépendent des services utilisés.
 
-Case séparée pour l’assistance IA externe (facultative)
+## Droits des utilisateurs
 
-Les cases ne doivent pas être précochées. La première confirme la lecture de la notice ; elle ne constitue pas un consentement global. La seconde ne doit être affichée qu’une fois le service externe défini et validé.
+Selon les conditions applicables, vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de vos données personnelles.
 
-Mahdi : fournisseur IA, lieu d’hébergement, mesures de protection, suppression automatique et modalités de retrait du consentement. Mohamed : intégration des textes, cases et lien vers la politique. Équipe : organisme responsable, contact, bases légales, durées et exceptions. La version universitaire doit utiliser uniquement des données fictives ; une utilisation réelle nécessiterait de vérifier le cadre juridique et la conformité avant lancement.
+Pour toute demande concernant vos données personnelles, vous pouvez contacter :
 
-La durée de 30 jours est un choix de conception pour le suivi des candidatures après décision, et non une durée imposée par la loi. La CNIL distingue la période de recrutement, la conservation en vivier (jusqu’à deux ans à compter du dernier contact) et un éventuel archivage probatoire restreint (jusqu’à cinq ans dans le cas des actions en discrimination). Ne pas mettre en place cet archivage par défaut dans la démonstration ; le responsable doit vérifier si un tel stockage est nécessaire dans un contexte réel.
+confidentialite@passerelle.com
 
-CNIL – Référentiel des durées de conservation, gestion des ressources humaines, tableau Recrutement (p. 3).
+Vous pouvez également adresser une réclamation à la Commission nationale de l'informatique et des libertés (CNIL) : www.cnil.fr.
 
-La politique de confidentialité doit indiquer les raisons du traitement, les destinataires, la durée de conservation et les moyens d’exercer les droits. Les mesures précontractuelles peuvent justifier le traitement d’une candidature envoyée à l’initiative du candidat. Le consentement ne doit pas servir de base unique à tous les traitements.
+## Consentement et intelligence artificielle
 
-CNIL – Recrutement et données personnelles : cinq questions incontournables.
+Les candidats sont informés de la finalité de l'analyse de leur CV par l'intelligence artificielle.
 
-L’intelligence artificielle doit rester une aide vérifiable et ne pas écarter automatiquement les personnes. Un contrôle humain véritable, la pertinence des critères et la limitation des données sont essentiels.
+Lorsque cette analyse repose sur leur consentement, celui-ci doit être libre et peut être retiré à tout moment.
