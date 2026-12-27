@@ -75,6 +75,31 @@ export interface ScoreCv {
   explication: string
 }
 
+/** Analyse structurée du CV (M7). Jamais exposée au candidat. */
+export type StatutAnalyseCv = 'EN_ATTENTE' | 'TERMINEE' | 'ECHEC'
+
+export interface ExperienceCv {
+  poste: string
+  entreprise: string
+  debut: string | null
+  fin: string | null
+  description: string | null
+}
+
+export interface FormationCv {
+  diplome: string
+  etablissement: string | null
+  annee: string | null
+}
+
+export interface AnalyseCv {
+  statut: StatutAnalyseCv
+  competences: string[]
+  experiences: ExperienceCv[]
+  formations: FormationCv[]
+  misAJourLe: string
+}
+
 export interface Candidature {
   id: string
   offreId: string
