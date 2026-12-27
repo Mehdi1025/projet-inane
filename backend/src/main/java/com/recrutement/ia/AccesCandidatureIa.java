@@ -10,6 +10,7 @@ import com.recrutement.utilisateur.Role;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 /** Contrôle d'accès RH / recruteur pour les fonctionnalités IA liées à une candidature. */
 @Component
@@ -19,6 +20,7 @@ public class AccesCandidatureIa {
 	private final CandidatureRepository candidatureRepository;
 	private final CurrentUser currentUser;
 
+	@Transactional(readOnly = true)
 	public Candidature chargerEtVerifierAcces(UUID candidatureId) {
 		Candidature candidature =
 				candidatureRepository

@@ -62,3 +62,7 @@ spring:
   config:
     activate:
       on-profile: dev
+
+logging:
+  level:
+    com.recrutement.ia.llm: DEBUG

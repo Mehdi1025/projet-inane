@@ -6,6 +6,7 @@ import com.recrutement.ia.config.IaProperties;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
@@ -14,6 +15,7 @@ import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientResponseException;
 
+@Slf4j
 @Component
 public class FournisseurIACompatibleOpenAI implements FournisseurIA {
 
@@ -69,6 +71,10 @@ public class FournisseurIACompatibleOpenAI implements FournisseurIA {
 								Map.of("role", "system", "content", promptSysteme),
 								Map.of("role", "user", "content", promptUtilisateur)));
 
+		String url = proprietes.baseUrl() + CHEMIN_COMPLETIONS;
+		String modele = proprietes.modele();
+		log.debug("Appel LLM url={} modele={}", url, modele);
+		long debutMs = System.nanoTime();
 		try {
 			String json =
 					client.post()
@@ -76,13 +82,33 @@ public class FournisseurIACompatibleOpenAI implements FournisseurIA {
 							.body(corps)
 							.retrieve()
 							.body(String.class);
+			long dureeMs = (System.nanoTime() - debutMs) / 1_000_000L;
+			log.debug(
+					"Reponse LLM url={} modele={} http=200 dureeMs={}",
+					url,
+					modele,
+					dureeMs);
 			return extraireContenu(json);
 		}
 		catch (RestClientResponseException ex) {
+			long dureeMs = (System.nanoTime() - debutMs) / 1_000_000L;
+			int http = ex.getStatusCode().value();
+			log.debug(
+					"Reponse LLM url={} modele={} http={} dureeMs={}",
+					url,
+					modele,
+					http,
+					dureeMs);
 			throw new IaIndisponibleException(
-					"Erreur du fournisseur IA (HTTP " + ex.getStatusCode().value() + ").", ex);
+					"Erreur du fournisseur IA (HTTP " + http + ").", ex);
 		}
 		catch (ResourceAccessException ex) {
+			long dureeMs = (System.nanoTime() - debutMs) / 1_000_000L;
+			log.debug(
+					"Reponse LLM url={} modele={} http=timeout dureeMs={}",
+					url,
+					modele,
+					dureeMs);
 			throw new IaIndisponibleException("Délai dépassé lors de l'appel au fournisseur IA.", ex);
 		}
 	}
