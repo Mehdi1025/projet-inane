@@ -286,3 +286,24 @@ export interface CopieCorrigee {
   correctionManuelleTerminee: boolean
   questions: QuestionCorrigee[]
 }
+
+// --- Notifications in-app (contrat : NotificationResponse, M6) ---
+
+export type TypeNotification =
+  | 'CANDIDATURE_RECUE'
+  | 'CANDIDATURE_ACCEPTEE'
+  | 'CANDIDATURE_REFUSEE'
+  | 'ENTRETIEN_PLANIFIE'
+  | 'ENTRETIEN_MODIFIE'
+  | 'TEST_A_PASSER'
+
+export interface NotificationApp {
+  id: string
+  type: TypeNotification
+  titre: string
+  message: string
+  /** URL complète du front (ex. http://localhost:5173/candidat/mes-candidatures) ou null. */
+  lien: string | null
+  lue: boolean
+  createdAt: string
+}
