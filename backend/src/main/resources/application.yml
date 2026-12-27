@@ -46,6 +46,10 @@ app:
     dossier: ${STORAGE_PATH:./uploads}
   ia:
     api-key: ${AI_API_KEY:}
+    base-url: ${AI_BASE_URL:https://api.mistral.ai/v1}
+    modele: ${AI_MODEL:mistral-small-latest}
+    timeout-secondes: ${AI_TIMEOUT:30}
+    longueur-max-texte: 12000
 
 ---
 spring:

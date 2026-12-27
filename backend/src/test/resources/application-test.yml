@@ -11,3 +11,9 @@ app:
     secret: test-jwt-secret-minimum-32-characters
     expiration-minutes: 120
   frontend-url: http://localhost:5173
+  ia:
+    api-key: ""
+    base-url: https://api.mistral.ai/v1
+    modele: mistral-small-latest
+    timeout-secondes: 30
+    longueur-max-texte: 12000
