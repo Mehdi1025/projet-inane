@@ -15,6 +15,13 @@ En local sans base, on se limite à `./mvnw.cmd -q verify` avec le profil `test`
 - [ ] Règles `ON DELETE` (CASCADE documents/étapes/réponses ; RESTRICT ailleurs) via tests manuels ou scripts SQL.
 - [ ] Pool Hikari (max 3) stable avec plusieurs postes de dev sur la même instance.
 
+## M7 — Extraction CV (Mistral)
+
+- [ ] `AI_API_KEY` renseignée : dépôt candidature → ligne `analyse_cv` avec `EN_ATTENTE` puis `TERMINEE` (CV fictif).
+- [ ] `GET /api/candidatures/{id}/analyse-cv` (recruteur propriétaire / RH) : JSON sans `texteBrut`.
+- [ ] Recruteur d’une autre offre : **403** sur GET/relancer.
+- [ ] Sans clé IA : statut `ECHEC` après dépôt (pas de blocage applicatif).
+
 ## Phase 3 — Authentification & comptes
 
 - [x] Comptes de démo créés au démarrage profil `dev` si `DEMO_PASSWORD` est défini.
