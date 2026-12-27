@@ -65,6 +65,12 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/views/public/MentionsLegalesView.vue'),
         meta: { public: true },
       },
+      {
+        path: ':pathMatch(.*)*',
+        name: 'page-introuvable',
+        component: () => import('@/views/public/PageIntrouvableView.vue'),
+        meta: { public: true },
+      },
     ],
   },
   {
