@@ -3,7 +3,6 @@ import { cloturerOffre, listerMesOffres, publierOffre, supprimerOffre } from '@/
 import DialogueOffre from '@/components/recruteur/DialogueOffre.vue'
 import { useAuthStore } from '@/stores/auth'
 import type { Offre, StatutOffre } from '@/types'
-import { depuis } from '@/utils/dates'
 import { messageErreur } from '@/utils/erreurs'
 import { fourchetteSalaire, LIBELLES_CONTRAT, LIBELLES_STATUT_OFFRE } from '@/utils/offres'
 import Button from 'primevue/button'
@@ -115,6 +114,7 @@ async function confirmer() {
 
 // --- Affichage : tout est préparé ici ---
 const routeCandidatures = computed(() => (auth.utilisateur?.role === 'RH' ? null : 'candidatures-recruteur'))
+const dateLongue = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
 const compte = (st: StatutOffre) => offres.value.filter((o) => o.statut === st).length
 const onglets = computed(() =>
   (['TOUTES', 'BROUILLON', 'PUBLIEE', 'CLOTUREE'] as const).map((v) => ({
@@ -133,7 +133,7 @@ const lignes = computed(() =>
       infos: [o.lieu, LIBELLES_CONTRAT[o.typeContrat], fourchetteSalaire(o)].filter(Boolean).join(', '),
       statut: LIBELLES_STATUT_OFFRE[o.statut],
       classeStatut: `statut-${o.statut.toLowerCase()}`,
-      date: o.publieeLe ? `Publiée ${depuis(o.publieeLe).toLowerCase()}` : `Créée ${depuis(o.createdAt).toLowerCase()}`,
+      date: o.publieeLe ? `Publiée le ${dateLongue.format(new Date(o.publieeLe))}` : `Créée le ${dateLongue.format(new Date(o.createdAt))}`,
       occupe: enCours.value === o.id,
       peutModifier: o.statut === 'BROUILLON' || o.statut === 'PUBLIEE',
       peutPublier: o.statut === 'BROUILLON',
