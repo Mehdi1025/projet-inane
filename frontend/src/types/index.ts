@@ -117,6 +117,20 @@ export interface Candidature {
   scoreCv: ScoreCv | null
 }
 
+// --- Commentaires internes (contrat : CommentaireResponse) ---
+
+/** Note interne d'un recruteur / RH sur une candidature. Jamais visible par le candidat. */
+export interface CommentaireCandidature {
+  id: string
+  candidatureId: string
+  auteurId: string
+  auteurNom: string
+  /** Étape de la candidature au moment où la note a été écrite. */
+  statutCandidature: StatutCandidature
+  contenu: string
+  createdAt: string
+}
+
 // --- Statistiques (A8) ---
 
 export interface TableauDeBord {

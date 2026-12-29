@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { candidaturesParOffre, changerStatutCandidature } from '@/api/candidature'
 import { listerMesOffres } from '@/api/offre'
+import CommentairesCandidature from '@/components/recruteur/CommentairesCandidature.vue'
+import PipelineCandidatures from '@/components/recruteur/PipelineCandidatures.vue'
 import type { Candidature, Offre, StatutCandidature } from '@/types'
 import {
   LIBELLES_STATUT_CANDIDATURE,
@@ -69,6 +71,34 @@ async function chargerCandidatures() {
 }
 
 void chargerOffres()
+
+// Affichage en liste détaillée ou en pipeline (colonnes par étape) ; le choix est retenu.
+type ModeAffichage = 'liste' | 'pipeline'
+const CLE_MODE = 'affichageCandidatures'
+function modeInitial(): ModeAffichage {
+  try {
+    return localStorage.getItem(CLE_MODE) === 'pipeline' ? 'pipeline' : 'liste'
+  } catch {
+    return 'liste'
+  }
+}
+const mode = ref<ModeAffichage>(modeInitial())
+const modes = computed(() =>
+  (['liste', 'pipeline'] as const).map((m) => ({
+    valeur: m,
+    libelle: m === 'liste' ? 'Liste' : 'Pipeline',
+    icone: m === 'liste' ? 'pi pi-list' : 'pi pi-objects-column',
+    actif: mode.value === m,
+    choisir: () => {
+      mode.value = m
+      try {
+        localStorage.setItem(CLE_MODE, m)
+      } catch {
+        /* stockage indisponible : le choix vaut pour cette visite */
+      }
+    },
+  })),
+)
 watch(offreId, () => void chargerCandidatures(), { immediate: true })
 
 const optionsOffres = computed(() =>
@@ -142,9 +172,23 @@ async function apresEnvoiTest() {
         />
       </label>
 
+      <div v-if="candidatures.length > 0" class="modes" role="group" aria-label="Affichage">
+        <button v-for="m in modes" :key="m.valeur" type="button" :aria-pressed="m.actif" @click="m.choisir">
+          <i :class="m.icone" aria-hidden="true" />
+          {{ m.libelle }}
+        </button>
+      </div>
+
       <p v-if="offres.length === 0" class="vide">Aucune offre en back-office.</p>
 
       <ul v-else-if="candidatures.length === 0" class="vide">Aucune candidature sur cette offre.</ul>
+
+      <PipelineCandidatures
+        v-else-if="mode === 'pipeline'"
+        :candidatures="candidatures"
+        :action-id="actionId"
+        @changer="appliquerStatut"
+      />
 
       <ul v-else class="liste">
         <li v-for="c in candidatures" :key="c.id">
@@ -193,6 +237,7 @@ async function apresEnvoiTest() {
               {{ opt.label }}
             </option>
           </select>
+          <CommentairesCandidature :candidature="c" />
         </li>
       </ul>
     </template>
@@ -207,6 +252,37 @@ async function apresEnvoiTest() {
 </template>
 
 <style scoped>
+.modes {
+  display: inline-flex;
+  margin-bottom: 16px;
+  border: 1px solid #b9cbc9;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.modes button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  background: #fff;
+  font: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+.modes button + button {
+  border-left: 1px solid #b9cbc9;
+}
+.modes button[aria-pressed='true'] {
+  background: #0b5c63;
+  color: #fff;
+}
+.modes button:focus-visible {
+  outline: 3px solid #0b5c63;
+  outline-offset: -3px;
+}
 .intro {
   color: #64748b;
   margin-top: 0;
