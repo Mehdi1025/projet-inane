@@ -17,7 +17,7 @@ import Button from 'primevue/button'
 import Message from 'primevue/message'
 import Select from 'primevue/select'
 import { computed, ref, watch } from 'vue'
-import { RouterLink } from 'vue-router'
+import { RouterLink, useRoute } from 'vue-router'
 
 const peutAgir = (statut: StatutCandidature) => statut === 'EN_COURS' || statut === 'ENTRETIEN'
 
@@ -28,7 +28,10 @@ const dialogTest = ref(false)
 const passages = ref<Record<string, PassageTest[]>>({})
 
 const offres = ref<Offre[]>([])
-const offreId = ref<string | null>(null)
+// Lien depuis « Mes offres » : /recruteur/candidatures?offre=<id> présélectionne l'offre.
+const route = useRoute()
+const offreDemandee = typeof route.query.offre === 'string' ? route.query.offre : null
+const offreId = ref<string | null>(offreDemandee)
 const candidatures = ref<Candidature[]>([])
 const etat = ref<'chargement' | 'pret' | 'erreur'>('chargement')
 const erreur = ref<string | null>(null)
@@ -38,6 +41,7 @@ async function chargerOffres() {
   etat.value = 'chargement'
   try {
     offres.value = await listerMesOffres()
+    if (offreId.value && !offres.value.some((o) => o.id === offreId.value)) offreId.value = null
     if (!offreId.value && offres.value.length > 0) {
       offreId.value = offres.value[0].id
     }

@@ -101,6 +101,11 @@ const routes: RouteRecordRaw[] = [
     meta: { roles: ['RECRUTEUR'] },
     children: [
       {
+        path: 'offres',
+        name: 'mes-offres',
+        component: () => import('@/views/recruteur/MesOffresView.vue'),
+      },
+      {
         path: 'candidatures',
         name: 'candidatures-recruteur',
         component: () => import('@/views/recruteur/CandidaturesView.vue'),
@@ -128,6 +133,11 @@ const routes: RouteRecordRaw[] = [
     component: () => import('@/layouts/RhLayout.vue'),
     meta: { roles: ['RH'] },
     children: [
+      {
+        path: 'offres',
+        name: 'offres-rh',
+        component: () => import('@/views/recruteur/MesOffresView.vue'),
+      },
       {
         path: 'tableau-de-bord',
         name: 'tableau-de-bord',
