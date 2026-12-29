@@ -187,6 +187,14 @@ export interface DossierOnboarding {
   createdAt: string
 }
 
+/** Étape du modèle copiée dans chaque nouveau dossier (contrat : ModeleEtapeResponse). */
+export interface ModeleEtapeOnboarding {
+  id: string
+  ordre: number
+  libelle: string
+  description: string | null
+}
+
 // --- Entretiens (A3) ---
 
 export type StatutEntretien = 'PLANIFIE' | 'TERMINE' | 'ANNULE'

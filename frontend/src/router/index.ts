@@ -121,6 +121,17 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/views/recruteur/CorrectionTestView.vue'),
         props: true,
       },
+      {
+        path: 'onboardings',
+        name: 'onboardings-mentor',
+        component: () => import('@/views/rh/OnboardingsView.vue'),
+      },
+      {
+        path: 'onboardings/:id',
+        name: 'onboarding-dossier-mentor',
+        component: () => import('@/views/onboarding/DossierOnboardingView.vue'),
+        props: true,
+      },
     ],
   },
   {
@@ -147,6 +158,12 @@ const routes: RouteRecordRaw[] = [
         path: 'passages/:id/correction',
         name: 'corriger-passage-rh',
         component: () => import('@/views/recruteur/CorrectionTestView.vue'),
+        props: true,
+      },
+      {
+        path: 'onboardings/:id',
+        name: 'onboarding-dossier-rh',
+        component: () => import('@/views/onboarding/DossierOnboardingView.vue'),
         props: true,
       },
     ],
