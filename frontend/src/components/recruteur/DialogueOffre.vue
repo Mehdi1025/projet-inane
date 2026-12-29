@@ -119,18 +119,18 @@ async function soumettre() {
     <form class="formulaire" novalidate @submit.prevent="soumettre">
       <Message v-if="erreur" severity="error" :closable="false">{{ erreur }}</Message>
 
-      <label>
-        Intitulé du poste
-        <input v-model="form.titre" class="champ" maxlength="255" :aria-invalid="Boolean(visibles.titre)" aria-describedby="err-titre" />
+      <div class="groupe">
+        <label for="o-titre">Intitulé du poste</label>
+        <input id="o-titre" v-model="form.titre" class="champ" maxlength="255" :aria-invalid="Boolean(visibles.titre)" aria-describedby="err-titre" />
         <span id="err-titre" class="erreur-champ">{{ visibles.titre }}</span>
-      </label>
+      </div>
 
       <div class="ligne">
-        <label>
-          Lieu
-          <input v-model="form.lieu" class="champ" maxlength="255" :aria-invalid="Boolean(visibles.lieu)" aria-describedby="err-lieu" />
-          <span id="err-lieu" class="erreur-champ">{{ visibles.lieu }}</span>
-        </label>
+        <div class="groupe">
+        <label for="o-lieu">Lieu</label>
+        <input id="o-lieu" v-model="form.lieu" class="champ" maxlength="255" :aria-invalid="Boolean(visibles.lieu)" aria-describedby="err-lieu" />
+        <span id="err-lieu" class="erreur-champ">{{ visibles.lieu }}</span>
+      </div>
         <label>
           Type de contrat
           <select v-model="form.typeContrat" class="champ">
@@ -173,9 +173,10 @@ async function soumettre() {
         </ul>
       </div>
 
-      <label>
-        Description du poste
+      <div class="groupe">
+        <label for="o-description">Description du poste</label>
         <textarea
+          id="o-description"
           v-model="form.description"
           class="champ"
           rows="7"
@@ -183,7 +184,7 @@ async function soumettre() {
           aria-describedby="err-description"
         />
         <span id="err-description" class="erreur-champ">{{ visibles.description }}</span>
-      </label>
+      </div>
 
       <div class="actions">
         <Button type="button" label="Annuler" severity="secondary" text @click="emit('update:visible', false)" />
@@ -199,6 +200,7 @@ async function soumettre() {
   flex-direction: column;
   gap: 14px;
 }
+.groupe,
 label,
 .bloc {
   display: flex;
@@ -207,8 +209,12 @@ label,
   font-weight: 600;
   font-size: 14px;
 }
-.ligne > label {
+.ligne > label,
+.ligne > .groupe {
   flex: 1 1 200px;
+}
+.groupe > label {
+  display: block;
 }
 .ligne {
   display: flex;
