@@ -23,6 +23,13 @@ export function depuis(instantIso: string, maintenant = new Date()): string {
   return `Publiée le ${date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}`
 }
 
+/** Fin d'expérience CV (M7) : le back normalise l'en cours en `present`. */
+export function libelleFinExperience(fin: string | null | undefined): string {
+  if (fin == null || fin === '') return 'Aujourd’hui'
+  if (fin.toLowerCase() === 'present') return 'Aujourd’hui'
+  return fin
+}
+
 /** « À l’instant », « Il y a 5 min », « Il y a 3 h », puis comme depuis(). */
 export function ilYa(instantIso: string, maintenant = new Date()): string {
   const minutes = Math.floor((maintenant.getTime() - new Date(instantIso).getTime()) / 60_000)

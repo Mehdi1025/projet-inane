@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { obtenirAnalyseCv, recalculerScore, relancerAnalyseCv } from '@/api/ia'
 import type { AnalyseCv, Candidature } from '@/types'
-import { ilYa } from '@/utils/dates'
+import { ilYa, libelleFinExperience } from '@/utils/dates'
 import axios from 'axios'
 import { computed, ref } from 'vue'
 
@@ -75,7 +75,7 @@ const experiences = computed(() =>
   (analyse.value?.experiences ?? []).map((x, i) => ({
     cle: `${i}-${x.poste}`,
     titre: [x.poste, x.entreprise].filter(Boolean).join(', '),
-    periode: [x.debut, x.fin ?? 'aujourd’hui'].filter(Boolean).join(' – '),
+    periode: [x.debut, libelleFinExperience(x.fin)].filter(Boolean).join(' – '),
   })),
 )
 const formations = computed(() =>
