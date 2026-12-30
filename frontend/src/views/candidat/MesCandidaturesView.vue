@@ -1,21 +1,16 @@
 <script setup lang="ts">
-import { mesCandidatures, retirerCandidature } from '@/api/candidature'
+import { mesCandidatures } from '@/api/candidature'
 import type { Candidature } from '@/types'
 import { depuis } from '@/utils/dates'
 import { LIBELLES_STATUT_CANDIDATURE } from '@/utils/candidatures'
-import axios from 'axios'
-import Message from 'primevue/message'
 import { computed, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 
 const candidatures = ref<Candidature[]>([])
 const etat = ref<'chargement' | 'pret' | 'erreur'>('chargement')
-const erreur = ref<string | null>(null)
-const actionId = ref<string | null>(null)
 
 async function charger() {
   etat.value = 'chargement'
-  erreur.value = null
   try {
     candidatures.value = await mesCandidatures()
     etat.value = 'pret'
@@ -32,38 +27,19 @@ const lignes = computed(() =>
     titre: c.offreTitre,
     statut: LIBELLES_STATUT_CANDIDATURE[c.statut],
     date: depuis(c.createdAt),
-    peutRetirer: c.statut === 'RECUE' || c.statut === 'EN_COURS',
-    lienOffre: { name: 'offre-detail', params: { id: c.offreId } },
+    lienDetail: { name: 'detail-candidature', params: { id: c.id } },
   })),
 )
 
 const chargement = computed(() => etat.value === 'chargement')
 const vide = computed(() => etat.value === 'pret' && lignes.value.length === 0)
 
-async function retirer(id: string) {
-  actionId.value = id
-  erreur.value = null
-  try {
-    const miseAJour = await retirerCandidature(id)
-    candidatures.value = candidatures.value.map((c) => (c.id === id ? miseAJour : c))
-  } catch (e) {
-    if (axios.isAxiosError(e) && e.response?.data?.message) {
-      erreur.value = e.response.data.message as string
-    } else {
-      erreur.value = 'Impossible de retirer cette candidature.'
-    }
-  } finally {
-    actionId.value = null
-  }
-}
 </script>
 
 <template>
   <section class="page">
     <h1>Mes candidatures</h1>
     <p class="intro">Suivez l’avancement de chaque dossier déposé sur Passerelle.</p>
-
-    <Message v-if="erreur" severity="error" :closable="false">{{ erreur }}</Message>
 
     <p v-if="chargement" role="status">Chargement…</p>
 
@@ -80,19 +56,11 @@ async function retirer(id: string) {
     <ul v-else class="liste">
       <li v-for="ligne in lignes" :key="ligne.id">
         <div class="infos">
-          <RouterLink :to="ligne.lienOffre" class="titre">{{ ligne.titre }}</RouterLink>
+          <RouterLink :to="ligne.lienDetail" class="titre">{{ ligne.titre }}</RouterLink>
           <span class="statut">{{ ligne.statut }}</span>
           <span class="date">Déposée {{ ligne.date }}</span>
         </div>
-        <button
-          v-if="ligne.peutRetirer"
-          type="button"
-          class="lien"
-          :disabled="actionId === ligne.id"
-          @click="retirer(ligne.id)"
-        >
-          Retirer
-        </button>
+        <RouterLink :to="ligne.lienDetail" class="lien">Voir le détail</RouterLink>
       </li>
     </ul>
   </section>

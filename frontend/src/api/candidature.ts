@@ -30,6 +30,23 @@ export async function mesCandidatures(): Promise<Candidature[]> {
   return data
 }
 
+export async function obtenirCandidature(id: string): Promise<Candidature> {
+  const { data } = await apiClient.get<Candidature>(`/candidatures/${id}`)
+  return data
+}
+
+/** PDF déposé (CV). Ouvert via URL locale après téléchargement authentifié. */
+export async function cvCandidature(id: string): Promise<Blob> {
+  const { data } = await apiClient.get<Blob>(`/candidatures/${id}/cv`, { responseType: 'blob' })
+  return data
+}
+
+/** Lettre en PDF jointe (sinon 404). */
+export async function lettrePdfCandidature(id: string): Promise<Blob> {
+  const { data } = await apiClient.get<Blob>(`/candidatures/${id}/lettre`, { responseType: 'blob' })
+  return data
+}
+
 export async function retirerCandidature(id: string): Promise<Candidature> {
   const { data } = await apiClient.patch<Candidature>(`/candidatures/${id}/retirer`)
   return data
