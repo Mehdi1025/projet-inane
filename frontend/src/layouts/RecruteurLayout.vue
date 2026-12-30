@@ -22,6 +22,7 @@ function seDeconnecter() {
       <nav>
         <RouterLink :to="{ name: 'mes-offres' }">Mes offres</RouterLink>
         <RouterLink :to="{ name: 'candidatures-recruteur' }">Candidatures</RouterLink>
+        <RouterLink :to="{ name: 'onboardings-mentor' }">Intégrations</RouterLink>
         <RouterLink :to="{ name: 'entretiens' }">Entretiens</RouterLink>
         <RouterLink :to="{ name: 'tests' }">Tests</RouterLink>
         <ClocheNotifications />
