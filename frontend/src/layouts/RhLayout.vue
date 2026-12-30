@@ -17,6 +17,7 @@ function seDeconnecter() {
       <span class="logo">Espace RH</span>
       <nav>
         <RouterLink :to="{ name: 'tableau-de-bord' }">Tableau de bord</RouterLink>
+        <RouterLink :to="{ name: 'offres-rh' }">Offres</RouterLink>
         <RouterLink :to="{ name: 'utilisateurs' }">Utilisateurs</RouterLink>
         <RouterLink :to="{ name: 'onboardings-rh' }">Onboardings</RouterLink>
         <button type="button" class="lien" @click="seDeconnecter">Déconnexion</button>
