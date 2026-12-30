@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { obtenirEvolution, obtenirTableauDeBord } from '@/api/statistique'
+import {
+  obtenirEvolution,
+  obtenirTableauDeBord,
+  telechargerExportStatistiquesCsv,
+} from '@/api/statistique'
 import GraphiqueBarres from '@/components/statistiques/GraphiqueBarres.vue'
 import type { PointEvolution, StatutCandidature, StatutOffre, TableauDeBord } from '@/types'
 import { LIBELLES_STATUT_CANDIDATURE } from '@/utils/candidatures'
@@ -18,6 +22,20 @@ const evolution = ref<PointEvolution[]>([])
 const etat = ref<'chargement' | 'pret' | 'erreur'>('chargement')
 const periode = ref<(typeof PERIODES)[number]>(6)
 const chargementEvolution = ref(false)
+const exportCsvEnCours = ref(false)
+const erreurExportCsv = ref<string | null>(null)
+
+async function exporterCsv() {
+  exportCsvEnCours.value = true
+  erreurExportCsv.value = null
+  try {
+    await telechargerExportStatistiquesCsv()
+  } catch {
+    erreurExportCsv.value = 'Le téléchargement CSV a échoué. Réessayez dans un instant.'
+  } finally {
+    exportCsvEnCours.value = false
+  }
+}
 
 async function charger() {
   etat.value = 'chargement'
@@ -154,9 +172,20 @@ const pret = computed(() => etat.value === 'pret' && stats.value !== null)
 <template>
   <section class="page tableau">
     <div class="entete">
-      <h1>Tableau de bord</h1>
-      <p class="sous-titre">Recrutement et intégration, toutes offres confondues.</p>
+      <div class="entete-texte">
+        <h1>Tableau de bord</h1>
+        <p class="sous-titre">Recrutement et intégration, toutes offres confondues.</p>
+      </div>
+      <button
+        type="button"
+        class="bouton-export"
+        :disabled="exportCsvEnCours || chargement"
+        @click="exporterCsv"
+      >
+        {{ exportCsvEnCours ? 'Export…' : 'Télécharger le CSV' }}
+      </button>
     </div>
+    <p v-if="erreurExportCsv" class="erreur-export" role="alert">{{ erreurExportCsv }}</p>
 
     <div v-if="chargement" class="squelette" role="status" aria-label="Chargement des statistiques">
       <span v-for="n in 4" :key="n" />
@@ -275,8 +304,40 @@ const pret = computed(() => etat.value === 'pret' && stats.value !== null)
   gap: 24px;
   max-width: 1120px;
 }
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 16px;
+}
 .entete h1 {
   margin: 0 0 4px;
+}
+.bouton-export {
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  border: 1px solid #0b5c63;
+  background: #0b5c63;
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bouton-export:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+.bouton-export:focus-visible {
+  outline: 3px solid #0b5c63;
+  outline-offset: 2px;
+}
+.erreur-export {
+  margin: -12px 0 0;
+  color: #8b2e2e;
+  font-size: 0.9rem;
 }
 h2 {
   margin: 0;
