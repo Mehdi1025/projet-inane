@@ -6,7 +6,7 @@ import Button from 'primevue/button'
 import InputText from 'primevue/inputtext'
 import Message from 'primevue/message'
 import Password from 'primevue/password'
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 
 const auth = useAuthStore()
@@ -17,6 +17,8 @@ const email = ref('')
 const motDePasse = ref('')
 const chargement = ref(false)
 const erreur = ref<string | null>(null)
+// Retour depuis la page « Nouveau mot de passe ».
+const motDePasseChange = computed(() => route.query.reinitialise === '1')
 
 async function soumettre() {
   erreur.value = null
@@ -49,6 +51,9 @@ async function soumettre() {
   <section class="page auth-page">
     <h1>Connexion</h1>
     <form class="formulaire" @submit.prevent="soumettre">
+      <Message v-if="motDePasseChange" severity="success" :closable="false">
+        Votre mot de passe a été changé. Vous pouvez vous connecter.
+      </Message>
       <Message v-if="erreur" severity="error" :closable="false">{{ erreur }}</Message>
       <label>
         E-mail
@@ -61,10 +66,11 @@ async function soumettre() {
           toggle-mask
           :feedback="false"
           input-class="w-full"
-          autocomplete="current-password"
+          :input-props="{ autocomplete: 'current-password' }"
           required
         />
       </label>
+      <RouterLink :to="{ name: 'mot-de-passe-oublie' }" class="oubli">Mot de passe oublié ?</RouterLink>
       <Button type="submit" label="Se connecter" :loading="chargement" />
     </form>
     <p>
@@ -73,3 +79,10 @@ async function soumettre() {
     </p>
   </section>
 </template>
+<style scoped>
+.oubli {
+  align-self: flex-start;
+  font-size: 0.9rem;
+  text-decoration: underline;
+}
+</style>

@@ -42,6 +42,19 @@ const routes: RouteRecordRaw[] = [
         meta: { public: true },
       },
       {
+        path: 'mot-de-passe-oublie',
+        name: 'mot-de-passe-oublie',
+        component: () => import('@/views/public/MotDePasseOublieView.vue'),
+        meta: { public: true },
+      },
+      {
+        // Chemin fixé par le lien envoyé par le back (AuthService.motDePasseOublie).
+        path: 'reinitialiser-mot-de-passe',
+        name: 'reinitialiser-mot-de-passe',
+        component: () => import('@/views/public/ReinitialiserMotDePasseView.vue'),
+        meta: { public: true },
+      },
+      {
         path: 'inscription',
         name: 'inscription',
         component: () => import('@/views/public/InscriptionView.vue'),
@@ -148,6 +161,19 @@ const routes: RouteRecordRaw[] = [
         name: 'corriger-passage-rh',
         component: () => import('@/views/recruteur/CorrectionTestView.vue'),
         props: true,
+      },
+    ],
+  },
+  {
+    path: '/:chemin(.*)*',
+    component: () => import('@/layouts/PublicLayout.vue'),
+    meta: { public: true },
+    children: [
+      {
+        path: '',
+        name: 'introuvable',
+        component: () => import('@/views/public/PageIntrouvableView.vue'),
+        meta: { public: true },
       },
     ],
   },

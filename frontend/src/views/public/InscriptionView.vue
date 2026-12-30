@@ -73,7 +73,7 @@ async function soumettre() {
           toggle-mask
           :feedback="false"
           input-class="w-full"
-          autocomplete="new-password"
+          :input-props="{ autocomplete: 'new-password' }"
           required
         />
       </label>
