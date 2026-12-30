@@ -300,3 +300,52 @@ export interface CopieCorrigee {
   correctionManuelleTerminee: boolean
   questions: QuestionCorrigee[]
 }
+
+// --- Notifications in-app (contrat : NotificationResponse, M6) ---
+
+export type TypeNotification =
+  | 'CANDIDATURE_RECUE'
+  | 'CANDIDATURE_ACCEPTEE'
+  | 'CANDIDATURE_REFUSEE'
+  | 'ENTRETIEN_PLANIFIE'
+  | 'ENTRETIEN_MODIFIE'
+  | 'TEST_A_PASSER'
+
+export interface NotificationApp {
+  id: string
+  type: TypeNotification
+  titre: string
+  message: string
+  /** URL complète du front (ex. http://localhost:5173/candidat/mes-candidatures) ou null. */
+  lien: string | null
+  lue: boolean
+  createdAt: string
+}
+
+// --- IA côté candidat (M9, M10) : contrat proposé, en attente du back ---
+
+export interface RecommandationOffre {
+  offre: Offre
+  /** Compétences de l'offre présentes dans le CV du candidat. */
+  competencesCommunes: string[]
+  /** Compétences de l'offre absentes du CV. */
+  competencesAAcquerir: string[]
+  /** Phrase courte qui explique la recommandation. */
+  raison: string
+}
+
+export type TypeConseil = 'COMPETENCE' | 'EXPERIENCE' | 'LETTRE'
+
+export interface ConseilProfil {
+  type: TypeConseil
+  titre: string
+  detail: string
+}
+
+export interface AssistantProfil {
+  offreId: string
+  offreTitre: string
+  conseils: ConseilProfil[]
+  /** Proposition de lettre de motivation, à relire et modifier. */
+  brouillonLettre: string | null
+}

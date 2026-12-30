@@ -12,6 +12,7 @@ import { LIBELLES_STATUT_OFFRE } from '@/utils/offres'
 import { passagesParCandidature } from '@/api/passage'
 import DialogueEntretien from '@/components/recruteur/DialogueEntretien.vue'
 import DialogueEnvoiTest from '@/components/recruteur/DialogueEnvoiTest.vue'
+import ScoreCorrespondance from '@/components/recruteur/ScoreCorrespondance.vue'
 import { LIBELLES_STATUT_PASSAGE } from '@/utils/passages'
 import type { PassageTest } from '@/types'
 import axios from 'axios'
@@ -144,6 +145,10 @@ function ouvrirTest(c: Candidature) {
   dialogTest.value = true
 }
 
+function remplacerCandidature(miseAJour: Candidature) {
+  candidatures.value = candidatures.value.map((c) => (c.id === miseAJour.id ? miseAJour : c))
+}
+
 async function apresEntretien() {
   await chargerCandidatures()
 }
@@ -218,6 +223,7 @@ async function apresEnvoiTest() {
                   </RouterLink>
                 </li>
               </ul>
+              <ScoreCorrespondance :candidature="c" @mise-a-jour="remplacerCandidature" />
             </div>
             <div v-if="peutAgir(c.statut)" class="actions">
               <Button size="small" label="Entretien" @click="ouvrirEntretien(c)" />

@@ -22,3 +22,12 @@ export function depuis(instantIso: string, maintenant = new Date()): string {
   if (jours < 30) return `Il y a ${jours} jours`
   return `Publiée le ${date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}`
 }
+
+/** « À l’instant », « Il y a 5 min », « Il y a 3 h », puis comme depuis(). */
+export function ilYa(instantIso: string, maintenant = new Date()): string {
+  const minutes = Math.floor((maintenant.getTime() - new Date(instantIso).getTime()) / 60_000)
+  if (minutes < 1) return 'À l’instant'
+  if (minutes < 60) return `Il y a ${minutes} min`
+  if (minutes < 24 * 60) return `Il y a ${Math.floor(minutes / 60)} h`
+  return depuis(instantIso, maintenant)
+}
