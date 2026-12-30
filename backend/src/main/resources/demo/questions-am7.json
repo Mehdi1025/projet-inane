@@ -719,4 +719,68 @@
       }
     ]
   }
+
+,
+  {
+    "refAm7": "Q31",
+    "type": "OUVERTE",
+    "enonce": "Comment procéderiez-vous pour identifier et résoudre un dysfonctionnement dans une application web ?",
+    "points": 5,
+    "choix": []
+  },
+  {
+    "refAm7": "Q32",
+    "type": "OUVERTE",
+    "enonce": "Décrivez une situation dans laquelle vous avez travaillé en équipe pour résoudre un problème. Quelle a été votre contribution ?",
+    "points": 5,
+    "choix": []
+  },
+  {
+    "refAm7": "Q33",
+    "type": "OUVERTE",
+    "enonce": "Comment organiseriez-vous votre travail si plusieurs tâches urgentes devaient être réalisées le même jour ?",
+    "points": 5,
+    "choix": []
+  },
+  {
+    "refAm7": "Q34",
+    "type": "PERSONNALITE",
+    "enonce": "Lorsque vous découvrez une nouvelle mission, quelle approche vous correspond le mieux ?",
+    "points": 0,
+    "choix": [
+      {
+        "libelle": "Échanger avec mes collègues",
+        "correct": false
+      },
+      {
+        "libelle": "Consulter la documentation disponible",
+        "correct": false
+      },
+      {
+        "libelle": "Expérimenter progressivement",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "refAm7": "Q35",
+    "type": "PERSONNALITE",
+    "enonce": "Quel mode de travail préférez-vous lors d'un projet collectif ?",
+    "points": 0,
+    "choix": [
+      {
+        "libelle": "Travailler en autonomie",
+        "correct": false
+      },
+      {
+        "libelle": "Collaborer régulièrement avec l'équipe",
+        "correct": false
+      },
+      {
+        "libelle": "Alterner travail individuel et collectif",
+        "correct": false
+      }
+    ]
+  }
 ]
+
