@@ -7,10 +7,13 @@ import {
 } from '@/api/candidature'
 import { mesTests } from '@/api/passage'
 import type { Candidature, PassageTest } from '@/types'
-import { LIBELLES_STATUT_CANDIDATURE } from '@/utils/candidatures'
-import { depuis } from '@/utils/dates'
+import FriseParcours from '@/components/ui/FriseParcours.vue'
+import PastilleStatut from '@/components/ui/PastilleStatut.vue'
+import { LIBELLES_STATUT_CANDIDAT, parcoursCandidature, TONS_STATUT_CANDIDATURE } from '@/utils/candidatures'
 import { LIBELLES_STATUT_PASSAGE } from '@/utils/passages'
 import axios from 'axios'
+import Button from 'primevue/button'
+import Dialog from 'primevue/dialog'
 import Message from 'primevue/message'
 import { computed, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
@@ -78,7 +81,33 @@ function peutPasser(p: PassageTest) {
   return p.statut === 'ENVOYE' || p.statut === 'EN_COURS'
 }
 
+// Retirer est définitif : on demande confirmation avant d'appeler l'API.
+const confirmationRetrait = ref(false)
+const dateLongue = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })
+const entete = computed(() => {
+  const c = candidature.value
+  if (!c) return null
+  return {
+    statut: LIBELLES_STATUT_CANDIDAT[c.statut],
+    ton: TONS_STATUT_CANDIDATURE[c.statut],
+    envoyee: `Envoyée le ${dateLongue.format(new Date(c.createdAt))}`,
+    consentement: dateLongue.format(new Date(c.consentementLe)),
+    etapes: parcoursCandidature(c.statut),
+  }
+})
+const formatLimite = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })
+const tests = computed(() =>
+  passages.value.map((t) => ({
+    ...t,
+    libelleStatut: LIBELLES_STATUT_PASSAGE[t.statut],
+    limite: `À rendre avant le ${formatLimite.format(new Date(t.dateLimite))}`,
+    passable: peutPasser(t),
+    action: t.statut === 'EN_COURS' ? 'Reprendre le test' : 'Passer le test',
+  })),
+)
+
 async function retirer() {
+  confirmationRetrait.value = false
   if (!candidature.value) return
   actionRetrait.value = true
   erreur.value = null
@@ -104,86 +133,91 @@ async function retirer() {
 
     <Message v-if="erreur" severity="error" :closable="false">{{ erreur }}</Message>
 
-    <p v-if="etat === 'chargement'" role="status">Chargement…</p>
-    <p v-else-if="etat === 'introuvable'">Cette candidature est introuvable ou ne vous appartient pas.</p>
-    <p v-else-if="etat === 'erreur'">
-      Impossible de charger le dossier.
+    <p v-if="etat === 'chargement'" role="status">Chargement du dossier…</p>
+    <p v-else-if="etat === 'introuvable'" class="etat-vide">
+      <strong>Cette candidature est introuvable.</strong>
+      Elle a peut-être été supprimée, ou elle ne vous appartient pas.
+    </p>
+    <p v-else-if="etat === 'erreur'" class="etat-vide" role="alert">
+      <strong>Le dossier n’a pas pu être chargé.</strong>
       <button type="button" class="lien" @click="charger">Réessayer</button>
     </p>
 
-    <template v-else-if="candidature">
-      <header class="entete">
+    <template v-else-if="candidature && entete">
+      <header class="tete-page">
         <div>
           <h1>{{ candidature.offreTitre }}</h1>
           <p class="meta">
-            <span class="statut">{{ LIBELLES_STATUT_CANDIDATURE[candidature.statut] }}</span>
-            · Déposée {{ depuis(candidature.createdAt) }}
+            <PastilleStatut :ton="entete.ton" :libelle="entete.statut" />
+            <span>{{ entete.envoyee }}</span>
+            <RouterLink :to="{ name: 'offre-detail', params: { id: candidature.offreId } }" class="lien-offre">Voir l’offre</RouterLink>
           </p>
-          <RouterLink :to="{ name: 'offre-detail', params: { id: candidature.offreId } }" class="lien-offre">
-            Voir l’offre
-          </RouterLink>
         </div>
-        <button
+        <Button
           v-if="peutRetirer"
-          type="button"
-          class="btn-retirer"
-          :disabled="actionRetrait"
-          @click="retirer"
-        >
-          Retirer ma candidature
-        </button>
+          label="Retirer ma candidature"
+          icon="pi pi-times"
+          severity="danger"
+          outlined
+          :loading="actionRetrait"
+          @click="confirmationRetrait = true"
+        />
       </header>
 
-      <section class="bloc" aria-labelledby="titre-dossier">
-        <h2 id="titre-dossier">Mon dossier</h2>
-        <div class="actions-pdf">
-          <button type="button" class="btn-doc" :disabled="actionCv" @click="ouvrirCv">
-            Voir mon CV
-          </button>
-          <button
-            v-if="candidature.lettrePdf"
-            type="button"
-            class="btn-doc"
-            :disabled="actionLettre"
-            @click="ouvrirLettre"
-          >
-            Voir ma lettre (PDF)
-          </button>
-        </div>
-        <div v-if="candidature.lettreTexte" class="lettre-texte">
-          <h3>Lettre de motivation</h3>
-          <p>{{ candidature.lettreTexte }}</p>
-        </div>
-        <p class="consentement">
-          Consentement RGPD enregistré le
-          {{ new Date(candidature.consentementLe).toLocaleDateString('fr-FR', { dateStyle: 'long' }) }}.
-        </p>
+      <section class="surface frise-bloc" aria-labelledby="titre-parcours">
+        <h2 id="titre-parcours">Où en est ma candidature</h2>
+        <FriseParcours :etapes="entete.etapes" />
       </section>
 
-      <section class="bloc" aria-labelledby="titre-tests">
-        <h2 id="titre-tests">Tests associés</h2>
-        <p v-if="passages.length === 0" class="vide">Aucun test envoyé pour cette candidature pour le moment.</p>
-        <ul v-else class="liste-tests">
-          <li v-for="t in passages" :key="t.id">
-            <div>
-              <strong>{{ t.testTitre }}</strong>
-              <span>{{ LIBELLES_STATUT_PASSAGE[t.statut] }}</span>
-              <span class="limite">À rendre avant le {{ new Date(t.dateLimite).toLocaleString('fr-FR') }}</span>
-            </div>
-            <RouterLink
-              v-if="peutPasser(t)"
-              :to="{ name: 'passer-test', params: { id: t.id } }"
-              class="btn-passer"
-            >
-              {{ t.statut === 'EN_COURS' ? 'Reprendre' : 'Commencer' }}
-            </RouterLink>
-          </li>
-        </ul>
-        <p class="aide-tests">
-          Tous vos tests sont aussi listés dans
-          <RouterLink :to="{ name: 'mes-tests' }">Mes tests</RouterLink>.
+      <div class="grille">
+        <section class="surface" aria-labelledby="titre-tests">
+          <h2 id="titre-tests">Tests</h2>
+          <p v-if="tests.length === 0" class="discret">Aucun test pour cette candidature pour le moment. Vous serez prévenu ici et par notification.</p>
+          <ul v-else class="liste-tests">
+            <li v-for="t in tests" :key="t.id">
+              <div>
+                <strong>{{ t.testTitre }}</strong>
+                <span class="discret">{{ t.libelleStatut }} · {{ t.limite }}</span>
+              </div>
+              <RouterLink v-if="t.passable" :to="{ name: 'passer-test', params: { id: t.id } }" class="bouton">{{ t.action }}</RouterLink>
+            </li>
+          </ul>
+          <p class="discret aide-tests">
+            Tous vos tests sont aussi dans <RouterLink :to="{ name: 'mes-tests' }">Mes tests</RouterLink>.
+          </p>
+        </section>
+
+        <section class="surface" aria-labelledby="titre-dossier">
+          <h2 id="titre-dossier">Mon dossier</h2>
+          <div class="actions-pdf">
+            <Button label="Voir mon CV" icon="pi pi-file-pdf" severity="secondary" outlined :loading="actionCv" @click="ouvrirCv" />
+            <Button
+              v-if="candidature.lettrePdf"
+              label="Voir ma lettre"
+              icon="pi pi-file-pdf"
+              severity="secondary"
+              outlined
+              :loading="actionLettre"
+              @click="ouvrirLettre"
+            />
+          </div>
+          <div v-if="candidature.lettreTexte" class="lettre-texte">
+            <h3>Lettre de motivation</h3>
+            <p>{{ candidature.lettreTexte }}</p>
+          </div>
+          <p class="discret">Consentement au traitement de vos données enregistré le {{ entete.consentement }}.</p>
+        </section>
+      </div>
+
+      <Dialog v-model:visible="confirmationRetrait" modal header="Retirer cette candidature ?" :style="{ width: 'min(460px, 95vw)' }">
+        <p class="confirmation">
+          Le recruteur ne pourra plus étudier votre dossier pour « {{ candidature.offreTitre }} ». Vous ne pourrez pas annuler ce retrait, mais vous pourrez postuler à d’autres offres.
         </p>
-      </section>
+        <template #footer>
+          <Button label="Garder ma candidature" text severity="secondary" @click="confirmationRetrait = false" />
+          <Button label="Retirer" severity="danger" @click="retirer" />
+        </template>
+      </Dialog>
     </template>
   </section>
 </template>
@@ -193,128 +227,86 @@ async function retirer() {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+  min-height: 44px;
+  margin-bottom: 8px;
   font-weight: 600;
-  color: #0b5c63;
-}
-.entete {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 24px;
-}
-h1 {
-  margin: 0 0 8px;
 }
 .meta {
-  margin: 0 0 8px;
-  color: #64748b;
-}
-.statut {
-  font-weight: 700;
-  color: #0f172a;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 8px !important;
 }
 .lien-offre {
   font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-.btn-retirer {
-  border: 1px solid #e11d48;
-  background: #fff;
-  color: #be123c;
-  padding: 10px 16px;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
+.frise-bloc {
+  margin-bottom: 24px;
 }
-.btn-retirer:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+.frise-bloc h2 {
+  margin-bottom: 24px !important;
 }
-.bloc {
-  margin-bottom: 28px;
-  padding: 20px;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  background: #fff;
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 24px;
+  align-items: start;
 }
-.bloc h2 {
-  margin-top: 0;
-  font-size: 1.1rem;
+.surface h2 {
+  font-size: 20px;
+}
+.discret {
+  margin: 0;
+  color: var(--p-texte-doux);
+}
+.liste-tests {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+.liste-tests li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--p-trait);
+}
+.liste-tests li > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.aide-tests {
+  font-size: 15px;
 }
 .actions-pdf {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  margin-bottom: 20px;
+}
+.lettre-texte {
   margin-bottom: 16px;
-}
-.btn-doc {
-  padding: 10px 16px;
-  border-radius: 8px;
-  border: 1px solid #0b5c63;
-  background: #f0fdfa;
-  color: #0b5c63;
-  font-weight: 600;
-  cursor: pointer;
-}
-.btn-doc:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
+  padding: 16px;
+  border-radius: var(--p-rayon);
+  background: var(--p-brume);
 }
 .lettre-texte h3 {
-  font-size: 1rem;
-  margin-bottom: 8px;
+  margin: 0 0 8px;
+  font-size: 16px;
 }
 .lettre-texte p {
-  white-space: pre-wrap;
   margin: 0;
-  color: #334155;
+  white-space: pre-line;
+  line-height: 1.6;
 }
-.consentement {
-  margin: 16px 0 0;
-  font-size: 0.9rem;
-  color: #64748b;
-}
-.liste-tests {
-  list-style: none;
+.confirmation {
   margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.liste-tests li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 14px;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  background: #f8fafc;
-}
-.liste-tests li div {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.limite {
-  font-size: 0.9rem;
-  color: #64748b;
-}
-.btn-passer {
-  font-weight: 600;
-  white-space: nowrap;
-}
-.vide,
-.aide-tests {
-  color: #64748b;
-  margin: 0;
-}
-.aide-tests {
-  margin-top: 12px;
-  font-size: 0.95rem;
+  line-height: 1.55;
 }
 </style>

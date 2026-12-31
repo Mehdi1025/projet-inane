@@ -2,7 +2,7 @@
 import { RouterLink } from 'vue-router'
 import AppLogo from './AppLogo.vue'
 
-// FAQ, RGPD et mentions légales : pages statiques d'Amira (AM3), routes à ajouter.
+// Liens du pied de page (pages statiques AM3).
 const liens = [
   { libelle: 'Offres', cible: '/offres' },
   { libelle: 'FAQ candidat', cible: '/faq' },

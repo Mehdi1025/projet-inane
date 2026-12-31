@@ -166,8 +166,9 @@ const ajoutOuvert = computed(() => enEdition.value === 'nouvelle')
 <style scoped>
 .modele {
   background: #fff;
-  border: 1px solid #d3dedc;
-  border-radius: 12px;
+  border: 1px solid var(--p-trait-leger);
+  border-radius: var(--p-rayon-surface);
+  box-shadow: var(--p-ombre);
   padding: 16px 18px;
   display: flex;
   flex-direction: column;
@@ -272,7 +273,7 @@ h2 {
   font-weight: 400;
   font-size: 16px;
   padding: 8px 10px;
-  border: 1px solid #94a3b8;
+  border: 1px solid #7f9a9b;
   border-radius: 8px;
   background: #fff;
 }

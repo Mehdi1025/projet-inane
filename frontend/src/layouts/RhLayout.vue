@@ -1,35 +1,14 @@
 <script setup lang="ts">
-import ClocheNotifications from '@/components/notifications/ClocheNotifications.vue'
-import { useAuthStore } from '@/stores/auth'
-import { useNotificationsStore } from '@/stores/notifications'
-import { RouterLink, RouterView, useRouter } from 'vue-router'
+import AppShell, { type EntreeNavigation } from '@/components/layout/AppShell.vue'
 
-const auth = useAuthStore()
-const notifications = useNotificationsStore()
-const router = useRouter()
-
-function seDeconnecter() {
-  notifications.reinitialiser()
-  auth.deconnecter()
-  void router.push({ name: 'connexion' })
-}
+const navigation: EntreeNavigation[] = [
+  { route: 'tableau-de-bord', libelle: 'Tableau de bord', icone: 'pi pi-th-large' },
+  { route: 'offres-rh', libelle: 'Offres', icone: 'pi pi-briefcase' },
+  { route: 'onboardings-rh', libelle: 'Intégrations', icone: 'pi pi-sitemap', aussi: ['onboarding-dossier-rh'] },
+  { route: 'utilisateurs', libelle: 'Utilisateurs', icone: 'pi pi-users' },
+]
 </script>
 
 <template>
-  <div class="layout">
-    <header class="barre">
-      <span class="logo">Espace RH</span>
-      <nav>
-        <RouterLink :to="{ name: 'tableau-de-bord' }">Tableau de bord</RouterLink>
-        <RouterLink :to="{ name: 'offres-rh' }">Offres</RouterLink>
-        <RouterLink :to="{ name: 'utilisateurs' }">Utilisateurs</RouterLink>
-        <RouterLink :to="{ name: 'onboardings-rh' }">Onboardings</RouterLink>
-        <ClocheNotifications />
-        <button type="button" class="lien" @click="seDeconnecter">Déconnexion</button>
-      </nav>
-    </header>
-    <main class="contenu">
-      <RouterView />
-    </main>
-  </div>
+  <AppShell variante="laterale" espace="Espace RH" :navigation="navigation" />
 </template>

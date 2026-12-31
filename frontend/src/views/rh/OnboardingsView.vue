@@ -188,8 +188,9 @@ h1 {
   box-sizing: border-box;
   padding: 16px 18px;
   background: #fff;
-  border: 1px solid #d3dedc;
-  border-radius: 12px;
+  border: 1px solid var(--p-trait-leger);
+  border-radius: var(--p-rayon-surface);
+  box-shadow: var(--p-ombre);
   color: inherit;
   transition: border-color 0.15s;
 }

@@ -1,13 +1,38 @@
+/* Système Passerelle : jetons et règles communes à toute l'application.
+   Les pages publiques ajoutent leurs propres classes dans assets/charte.css. */
 :root {
-  font-family:
-    system-ui,
-  -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
+  /* Couleurs (maquette « Le système Passerelle ») */
+  --p-nuit: #0a3f45;
+  --p-petrole: #0b5c63;
+  --p-petrole-fonce: #0a4a50;
+  --p-or: #f2b632;
+  --p-or-texte: #2b1e00;
+  --p-brique: #a93a24;
+  --p-vert: #1e6b42;
+  --p-brume: #f2f6f5;
+  --p-surface: #ffffff;
+  --p-texte: #10262b;
+  --p-texte-doux: #4a6166;
+  --p-trait: #d3dedc;
+  --p-trait-leger: #e6eceb;
+  --p-champ: #7f9a9b;
+  --p-teinte: #dcedec;
+
+  /* Formes et ombres */
+  --p-rayon: 10px;
+  --p-rayon-surface: 16px;
+  --p-ombre: 0 1px 2px rgba(10, 63, 69, 0.05), 0 8px 24px -18px rgba(10, 63, 69, 0.25);
+
+  /* Typographie */
+  --p-police: 'Figtree Variable', Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --p-police-titre: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Figtree Variable', system-ui, sans-serif;
+
+  font-family: var(--p-police);
+  font-size: 16px;
   line-height: 1.5;
-  color: #1e293b;
-  background: #f8fafc;
+  color: var(--p-texte);
+  background: var(--p-brume);
+  -webkit-font-smoothing: antialiased;
 }
 
 * {
@@ -20,77 +45,295 @@ body {
 }
 
 a {
-  color: #2563eb;
+  color: var(--p-petrole);
   text-decoration: none;
 }
 
-a.router-link-active {
-  font-weight: 600;
-}
-
-.layout {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.barre {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.75rem 1.5rem;
-  background: #fff;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-.barre nav {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.logo {
-  font-weight: 700;
-  color: inherit;
-}
-
-.contenu {
-  flex: 1;
-  padding: 1.5rem;
-  max-width: 960px;
-  width: 100%;
-  margin: 0 auto;
+/* Titres : Bricolage Grotesque 650 (écran 34/38, section 20/25) */
+h1,
+h2,
+h3 {
+  font-family: var(--p-police-titre);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--p-texte);
+  text-wrap: balance;
 }
 
 .page h1 {
-  margin-top: 0;
+  margin: 0 0 4px;
+  font-size: clamp(28px, 3vw, 34px);
+  line-height: 1.12;
 }
 
-.auth-page .formulaire {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  max-width: 420px;
+.page h2 {
+  font-size: 20px;
+  line-height: 1.25;
 }
 
-.auth-page label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  font-size: 0.9rem;
+.page > p:first-of-type:not([class]) {
+  color: var(--p-texte-doux);
 }
 
+/* Focus clavier visible partout, double anneau comme sur la maquette */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--p-petrole);
+  outline-offset: 2px;
+}
+
+/* Champs natifs : même aspect que les champs PrimeVue */
+:where(input:not([type='checkbox'], [type='radio'], [type='range']), select, textarea) {
+  font-family: inherit;
+  color: var(--p-texte);
+  border-color: var(--p-champ);
+  border-radius: var(--p-rayon);
+}
+
+:where(input[type='checkbox'], input[type='radio']) {
+  accent-color: var(--p-petrole);
+}
+
+/* Tableaux sobres par défaut */
+:where(.page table) {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--p-surface);
+}
+
+:where(.page thead th) {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--p-texte-doux);
+}
+
+/* Bouton qui ressemble à un lien */
 .lien {
   background: none;
   border: none;
   padding: 0;
-  color: #2563eb;
-  cursor: pointer;
+  color: var(--p-petrole);
   font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Formulaires d'authentification */
+.auth-page .formulaire {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.champ-auth {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.champ-auth > label,
+.ligne-label label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ligne-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.ligne-label a,
+.lien-souligne {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.champ-auth .p-inputtext,
+.champ-auth .p-password {
+  width: 100%;
+  min-height: 50px;
+}
+
+.aide-champ {
+  font-size: 14px;
+  color: var(--p-texte-doux);
+}
+
+.erreur-champ {
+  font-size: 14px;
+  color: #8e2e1b;
+}
+
+.erreur-champ:empty {
+  display: none;
+}
+
+.auth-page .p-button[type='submit'] {
+  min-height: 52px;
+  font-size: 16px;
+}
+
+.pied-auth {
+  margin: 4px 0 0;
+  color: var(--p-texte-doux);
 }
 
 .w-full {
   width: 100%;
+}
+
+.visuellement-cache {
+  /* Un libellé masqué ne doit jamais élargir la page : on l'épingle en haut à gauche de son conteneur. */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ---- Briques communes (maquette Passerelle) ---- */
+
+/* Surface blanche : rayon 16, ombre douce */
+.surface {
+  background: var(--p-surface);
+  border: 1px solid var(--p-trait-leger);
+  border-radius: var(--p-rayon-surface);
+  box-shadow: var(--p-ombre);
+  padding: clamp(18px, 2.4vw, 24px);
+  min-width: 0;
+}
+
+.surface > h2:first-child {
+  margin: 0 0 16px;
+}
+
+/* En-tête d'écran : titre + sous-titre à gauche, action principale à droite */
+.tete-page {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 28px;
+}
+
+.tete-page p {
+  margin: 0;
+  color: var(--p-texte-doux);
+  font-size: 17px;
+  max-width: 70ch;
+}
+
+/* Boutons pour les liens (RouterLink, a) — mêmes styles que les boutons PrimeVue */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--p-rayon);
+  border: 1px solid var(--p-petrole);
+  background: var(--p-petrole);
+  color: #fff;
+  font: 600 15px var(--p-police);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.bouton:hover {
+  background: var(--p-nuit);
+}
+
+.bouton-secondaire {
+  background: var(--p-surface);
+  color: var(--p-petrole);
+  border-color: #9fb6b5;
+}
+
+.bouton-secondaire:hover {
+  background: var(--p-brume);
+}
+
+.bouton-or {
+  background: var(--p-or);
+  border-color: var(--p-or);
+  color: var(--p-or-texte);
+}
+
+.bouton-or:hover {
+  background: #e3a71f;
+}
+
+/* État vide : explique et propose l'action suivante */
+.etat-vide {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 28px;
+  border: 1px dashed #b9cbc9;
+  border-radius: var(--p-rayon-surface);
+  background: var(--p-surface);
+  color: var(--p-texte-doux);
+}
+
+.etat-vide strong {
+  color: var(--p-texte);
+  font-size: 17px;
+}
+
+.etat-vide p {
+  margin: 0;
+}
+
+/* Bouton secondaire de la maquette : texte pétrole, bord gris-vert (PrimeVue le fait gris par défaut) */
+.p-button.p-button-secondary.p-button-outlined {
+  color: var(--p-petrole);
+  border-color: #9fb6b5;
+  background: var(--p-surface);
+}
+
+.p-button.p-button-secondary.p-button-outlined:not(:disabled):hover {
+  background: var(--p-brume);
+  border-color: var(--p-petrole);
+  color: var(--p-petrole);
+}
+
+/* Bouton destructif : texte brique (contraste 6,3) */
+.p-button.p-button-danger.p-button-outlined,
+.p-button.p-button-danger.p-button-text {
+  color: var(--p-brique);
+}
+
+.p-button.p-button-danger:not(.p-button-outlined, .p-button-text) {
+  background: var(--p-brique);
+  border-color: var(--p-brique);
+}
+
+/* Les fenêtres PrimeVue sont rendues hors de la coquille : elles restent en thème clair. */
+.p-dialog,
+.p-popover,
+.p-drawer,
+.p-select-overlay {
+  color-scheme: light;
 }

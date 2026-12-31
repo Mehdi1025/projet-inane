@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AuthCadre from '@/components/layout/AuthCadre.vue'
 import { useAuthStore } from '@/stores/auth'
 import type { ApiError } from '@/types'
 import axios from 'axios'
@@ -48,41 +49,36 @@ async function soumettre() {
 </script>
 
 <template>
-  <section class="page auth-page">
-    <h1>Connexion</h1>
+  <AuthCadre titre="Se connecter" sous-titre="Retrouvez votre espace candidat, recruteur ou RH.">
     <form class="formulaire" @submit.prevent="soumettre">
       <Message v-if="motDePasseChange" severity="success" :closable="false">
         Votre mot de passe a été changé. Vous pouvez vous connecter.
       </Message>
       <Message v-if="erreur" severity="error" :closable="false">{{ erreur }}</Message>
-      <label>
-        E-mail
-        <InputText v-model="email" type="email" autocomplete="username" required />
-      </label>
-      <label>
-        Mot de passe
+      <div class="champ-auth">
+        <label for="connexion-email">Adresse e-mail</label>
+        <InputText id="connexion-email" v-model="email" type="email" autocomplete="username" placeholder="prenom.nom@exemple.fr" required />
+      </div>
+      <div class="champ-auth">
+        <div class="ligne-label">
+          <label for="connexion-mdp">Mot de passe</label>
+          <RouterLink :to="{ name: 'mot-de-passe-oublie' }">Mot de passe oublié ?</RouterLink>
+        </div>
         <Password
           v-model="motDePasse"
+          input-id="connexion-mdp"
           toggle-mask
           :feedback="false"
           input-class="w-full"
           :input-props="{ autocomplete: 'current-password' }"
           required
         />
-      </label>
-      <RouterLink :to="{ name: 'mot-de-passe-oublie' }" class="oubli">Mot de passe oublié ?</RouterLink>
+      </div>
       <Button type="submit" label="Se connecter" :loading="chargement" />
     </form>
-    <p>
+    <p class="pied-auth">
       Pas encore de compte ?
-      <RouterLink to="/inscription">S'inscrire</RouterLink>
+      <RouterLink to="/inscription" class="lien-souligne">Créer un compte candidat</RouterLink>
     </p>
-  </section>
+  </AuthCadre>
 </template>
-<style scoped>
-.oubli {
-  align-self: flex-start;
-  font-size: 0.9rem;
-  text-decoration: underline;
-}
-</style>

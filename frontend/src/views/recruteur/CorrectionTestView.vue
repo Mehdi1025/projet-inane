@@ -172,7 +172,7 @@ async function enregistrer() {
 <style scoped>
 .fil {
   margin: 0 0 16px;
-  color: #64748b;
+  color: #4a6166;
   display: flex;
   gap: 8px;
 }
@@ -180,11 +180,11 @@ async function enregistrer() {
   margin: 0 0 8px;
 }
 .meta {
-  color: #64748b;
+  color: #4a6166;
   font-size: 0.95rem;
 }
 .alerte {
-  color: #b45309;
+  color: #7a4a05;
   font-weight: 600;
 }
 .questions {
@@ -195,8 +195,9 @@ async function enregistrer() {
 }
 .carte {
   background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
+  border: 1px solid var(--p-trait-leger);
+  border-radius: var(--p-rayon-surface);
+  box-shadow: var(--p-ombre);
   padding: 16px;
 }
 .carte h2 {
@@ -209,7 +210,7 @@ async function enregistrer() {
 }
 .pts {
   font-weight: 400;
-  color: #64748b;
+  color: #4a6166;
   font-size: 0.9rem;
 }
 .choix {
@@ -224,7 +225,7 @@ async function enregistrer() {
   font-weight: 600;
 }
 .choix li.choix {
-  background: #f0fdfa;
+  background: #eef7f6;
   padding-left: 8px;
   border-radius: 6px;
 }
@@ -236,7 +237,7 @@ async function enregistrer() {
 .reponse {
   margin: 0 0 12px;
   padding: 12px;
-  background: #f8fafc;
+  background: #f2f6f5;
   border-left: 3px solid #0b5c63;
   white-space: pre-wrap;
 }
@@ -250,13 +251,13 @@ async function enregistrer() {
 .champ {
   font: inherit;
   padding: 8px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #c9dedd;
   border-radius: 8px;
 }
 .note-auto,
 .aide {
   font-size: 0.9rem;
-  color: #64748b;
+  color: #4a6166;
   margin: 8px 0 0;
 }
 .pied {

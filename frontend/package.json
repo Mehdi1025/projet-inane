@@ -10,6 +10,8 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^6.0.3",
+    "@fontsource-variable/figtree": "^6.0.1",
     "@primevue/themes": "^4.5.4",
     "axios": "^1.22.0",
     "chart.js": "^4.6.4",

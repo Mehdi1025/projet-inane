@@ -171,7 +171,7 @@ label,
   font-weight: 400;
   font-size: 16px;
   padding: 9px 11px;
-  border: 1px solid #94a3b8;
+  border: 1px solid #7f9a9b;
   border-radius: 8px;
   width: 100%;
   box-sizing: border-box;

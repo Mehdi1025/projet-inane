@@ -20,7 +20,8 @@ export function depuis(instantIso: string, maintenant = new Date()): string {
   if (jours <= 0) return 'Aujourd’hui'
   if (jours === 1) return 'Hier'
   if (jours < 30) return `Il y a ${jours} jours`
-  return `Publiée le ${date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}`
+  // Formule neutre : sert aux offres, aux candidatures et aux notifications.
+  return `Le ${date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' })}`
 }
 
 /** Fin d'expérience CV (M7) : le back normalise l'en cours en `present`. */

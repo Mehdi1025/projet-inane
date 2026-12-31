@@ -266,7 +266,7 @@ h1 {
   padding: 8px 12px 8px 36px;
   font: inherit;
   font-size: 16px;
-  border: 1px solid #94a3b8;
+  border: 1px solid #7f9a9b;
   border-radius: 8px;
 }
 .filtres {
@@ -304,10 +304,12 @@ h1 {
   color: #4a6166;
 }
 .table-defile {
+  position: relative;
   overflow-x: auto;
   background: #fff;
-  border: 1px solid #d3dedc;
-  border-radius: 12px;
+  border: 1px solid var(--p-trait-leger);
+  border-radius: var(--p-rayon-surface);
+  box-shadow: var(--p-ombre);
 }
 table {
   width: 100%;
@@ -356,7 +358,7 @@ tbody tr:last-child td {
   font: inherit;
   font-size: 14px;
   padding: 0 8px;
-  border: 1px solid #94a3b8;
+  border: 1px solid #7f9a9b;
   border-radius: 8px;
   background: #fff;
 }
@@ -375,6 +377,37 @@ tbody tr:last-child td {
 .cellule-action {
   text-align: right;
   white-space: nowrap;
+}
+/* Sur téléphone, chaque compte devient une carte (pas de défilement horizontal). */
+@media (max-width: 640px) {
+  table {
+    min-width: 0;
+  }
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+    padding: 14px 16px;
+    border-bottom: 1px solid #eef2f1;
+  }
+  tbody td {
+    padding: 0;
+    border: 0;
+  }
+  tbody td:first-child {
+    grid-column: 1 / -1;
+  }
+  .cellule-action {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
 }
 .confirmation {
   margin: 0;

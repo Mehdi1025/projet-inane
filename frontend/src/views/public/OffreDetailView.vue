@@ -119,7 +119,7 @@ async function envoyerCandidature() {
 
   <article v-else-if="etat === 'erreur'" class="conteneur page-detail">
     <h1>Erreur</h1>
-    <p>Impossible de charger l’offre. Démarrez le backend (port 8080) puis réessayez.</p>
+    <p>L’offre n’a pas pu être chargée. Vérifiez votre connexion puis réessayez.</p>
     <RouterLink :to="{ name: 'offres' }">Retour aux offres</RouterLink>
   </article>
 
@@ -136,11 +136,12 @@ async function envoyerCandidature() {
         <li>{{ offre.lieu }}</li>
         <li>{{ meta.contrat }}</li>
         <li v-if="meta.salaire">{{ meta.salaire }}</li>
-        <li v-if="meta.date">Publiée {{ meta.date }}</li>
+        <li v-if="meta.date">Publiée {{ meta.date.toLowerCase() }}</li>
         <li>Recruteur : {{ meta.recruteur }}</li>
       </ul>
     </header>
 
+    <div class="colonnes">
     <section class="corps" aria-labelledby="description-offre">
       <h2 id="description-offre">Description</h2>
       <p class="description">{{ offre.description }}</p>
@@ -193,6 +194,7 @@ async function envoyerCandidature() {
         </button>
       </form>
     </section>
+    </div>
   </article>
 </template>
 
@@ -222,9 +224,40 @@ async function envoyerCandidature() {
   gap: 8px 20px;
   color: var(--texte-doux);
 }
+.colonnes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+.corps h2,
+.candidature h2 {
+  font-size: 24px;
+}
+.corps h2 {
+  margin-bottom: 12px;
+}
+.corps h3 {
+  margin-top: 28px;
+  font-size: 18px;
+}
 .description {
   white-space: pre-wrap;
   margin: 0;
+  max-width: 70ch;
+  line-height: 1.65;
+}
+.candidature {
+  position: sticky;
+  top: 24px;
+}
+@media (max-width: 900px) {
+  .colonnes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .candidature {
+    position: static;
+  }
 }
 .tags {
   list-style: none;

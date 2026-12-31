@@ -226,7 +226,7 @@ const idSaisie = `${id}-saisie`
   font: inherit;
   font-size: 16px;
   padding: 8px 10px;
-  border: 1px solid #94a3b8;
+  border: 1px solid #7f9a9b;
   border-radius: 8px;
   resize: vertical;
   line-height: 1.5;

@@ -1,36 +1,15 @@
 <script setup lang="ts">
-import ClocheNotifications from '@/components/notifications/ClocheNotifications.vue'
-import { useAuthStore } from '@/stores/auth'
-import { useNotificationsStore } from '@/stores/notifications'
-import { RouterLink, RouterView, useRouter } from 'vue-router'
+import AppShell, { type EntreeNavigation } from '@/components/layout/AppShell.vue'
 
-const auth = useAuthStore()
-const notifications = useNotificationsStore()
-const router = useRouter()
-
-function seDeconnecter() {
-  notifications.reinitialiser()
-  auth.deconnecter()
-  void router.push({ name: 'connexion' })
-}
+const navigation: EntreeNavigation[] = [
+  { route: 'mes-offres', libelle: 'Offres', icone: 'pi pi-briefcase' },
+  { route: 'candidatures-recruteur', libelle: 'Candidatures', icone: 'pi pi-users' },
+  { route: 'entretiens', libelle: 'Entretiens', icone: 'pi pi-calendar' },
+  { route: 'tests', libelle: 'Tests', icone: 'pi pi-list-check', aussi: ['corriger-passage'] },
+  { route: 'onboardings-mentor', libelle: 'Intégrations', icone: 'pi pi-sitemap', aussi: ['onboarding-dossier-mentor'] },
+]
 </script>
 
 <template>
-  <div class="layout">
-    <header class="barre">
-      <span class="logo">Espace recruteur</span>
-      <nav>
-        <RouterLink :to="{ name: 'mes-offres' }">Mes offres</RouterLink>
-        <RouterLink :to="{ name: 'candidatures-recruteur' }">Candidatures</RouterLink>
-        <RouterLink :to="{ name: 'onboardings-mentor' }">Intégrations</RouterLink>
-        <RouterLink :to="{ name: 'entretiens' }">Entretiens</RouterLink>
-        <RouterLink :to="{ name: 'tests' }">Tests</RouterLink>
-        <ClocheNotifications />
-        <button type="button" class="lien" @click="seDeconnecter">Déconnexion</button>
-      </nav>
-    </header>
-    <main class="contenu">
-      <RouterView />
-    </main>
-  </div>
+  <AppShell variante="laterale" espace="Espace recruteur" :navigation="navigation" />
 </template>
