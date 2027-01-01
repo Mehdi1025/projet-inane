@@ -40,7 +40,9 @@ public class DemoAccountsInitializer {
 	}
 
 	private void creerSiAbsent(String email, Role role, String prenom, String nom) {
-		if (utilisateurRepository.existsByEmailIgnoreCase(email)) {
+		var existant = utilisateurRepository.findByEmailIgnoreCase(email);
+		if (existant.isPresent()) {
+			synchroniserMotDePasseDemo(existant.get());
 			return;
 		}
 		Utilisateur utilisateur = new Utilisateur();
@@ -52,6 +54,15 @@ public class DemoAccountsInitializer {
 		utilisateur.setActif(true);
 		utilisateurRepository.save(utilisateur);
 		log.info("Compte de démo créé : {}", email);
+	}
+
+	/** Si DEMO_PASSWORD change dans .env, réaligne le hash des comptes @demo.fr. */
+	private void synchroniserMotDePasseDemo(Utilisateur utilisateur) {
+		if (!passwordEncoder.matches(demoPassword, utilisateur.getMotDePasseHash())) {
+			utilisateur.setMotDePasseHash(passwordEncoder.encode(demoPassword));
+			utilisateurRepository.save(utilisateur);
+			log.info("Mot de passe de démo resynchronisé : {}", utilisateur.getEmail());
+		}
 	}
 
 }

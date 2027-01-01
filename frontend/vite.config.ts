@@ -13,9 +13,20 @@ export default defineConfig({
     },
   },
   server: {
+    // IPv4 + IPv6 (sous Windows, 127.0.0.1:5173 échoue si Vite n’écoute que sur ::1).
+    host: true,
     proxy: {
       '/api': {
-        target: 'http://localhost:8080',
+        target: 'http://127.0.0.1:8080',
+        changeOrigin: true,
+      },
+    },
+  },
+  preview: {
+    host: true,
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:8080',
         changeOrigin: true,
       },
     },
