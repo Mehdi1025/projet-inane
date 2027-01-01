@@ -2,6 +2,7 @@
 import CommentairesCandidature from '@/components/recruteur/CommentairesCandidature.vue'
 import type { Candidature, StatutCandidature } from '@/types'
 import { LIBELLES_STATUT_CANDIDATURE, TRANSITIONS_STATUT_CANDIDATURE } from '@/utils/candidatures'
+import { depuis } from '@/utils/dates'
 import { computed, ref } from 'vue'
 
 // F7 — pipeline : une colonne par étape. On fait avancer une carte en la glissant
@@ -62,8 +63,8 @@ const colonnes = computed(() =>
         'colonne-cible': cible,
         'colonne-survol': survol.value === statut,
         'colonne-interdite': glissee.value !== null && !cible && glissee.value.statut !== statut,
-        'colonne-finale': statut === 'ACCEPTEE' || statut === 'REJETEE',
       },
+      classeBarre: `barre-${statut.toLowerCase()}`,
       survoler: (ev: DragEvent) => survoler(ev, statut),
       deposer: () => deposer(statut),
       quitter: () => {
@@ -76,8 +77,11 @@ const colonnes = computed(() =>
           candidature: c,
           nom: c.candidatNom,
           email: c.candidatEmail,
-          recue: `Reçue le ${dateCourte.format(new Date(c.createdAt))}`,
-          tests: c.scoreTests == null ? '' : `Tests : ${c.scoreTests} / 100`,
+          recue: depuis(c.createdAt),
+          recueLe: `Reçue le ${dateCourte.format(new Date(c.createdAt))}`,
+          initiales: c.candidatNom.split(' ').map((m) => m.charAt(0)).join('').slice(0, 2).toUpperCase(),
+          profil: c.scoreCv?.score != null ? `${c.scoreCv.score} %` : '—',
+          tests: c.scoreTests == null ? 'À envoyer' : `${c.scoreTests} / 100`,
           mobile: options.length > 0,
           options,
           occupee: props.actionId === c.id,
@@ -95,8 +99,7 @@ const colonnes = computed(() =>
 <template>
   <div class="pipeline-bloc">
     <p class="aide">
-      Glissez une carte vers l’étape suivante, ou utilisez son menu « Déplacer ». Les étapes
-      impossibles depuis la carte sont grisées pendant le glisser.
+      Glissez une carte vers l’étape suivante, ou utilisez son menu « Déplacer ». Pendant le glisser, les étapes impossibles sont grisées.
     </p>
     <div class="pipeline">
       <section
@@ -109,6 +112,7 @@ const colonnes = computed(() =>
         @dragleave="col.quitter"
         @drop.prevent="col.deposer"
       >
+        <span class="barre-col" :class="col.classeBarre" aria-hidden="true" />
         <h2>
           {{ col.titre }} <span class="nombre">{{ col.nombre }}</span>
         </h2>
@@ -118,18 +122,22 @@ const colonnes = computed(() =>
             v-for="carte in col.cartes"
             :key="carte.id"
             class="carte"
-            :class="{ 'carte-glissee': carte.enGlisse, 'carte-occupee': carte.occupee }"
+            :class="{ 'carte-glissee': carte.enGlisse, 'carte-occupee': carte.occupee, 'carte-mobile': carte.mobile }"
             :draggable="carte.mobile && !carte.occupee"
             @dragstart="carte.debut"
             @dragend="finGlisser"
           >
-            <p class="nom">
-              <i v-if="carte.mobile" class="pi pi-bars poignee" aria-hidden="true" />
-              {{ carte.nom }}
-            </p>
-            <p class="discret">{{ carte.email }}</p>
-            <p class="discret">{{ carte.recue }}</p>
-            <p v-if="carte.tests" class="discret">{{ carte.tests }}</p>
+            <div class="carte-tete">
+              <span class="avatar" aria-hidden="true">{{ carte.initiales }}</span>
+              <div class="qui">
+                <p class="nom">{{ carte.nom }}</p>
+                <p class="discret" :title="carte.recueLe">{{ carte.recue }}</p>
+              </div>
+            </div>
+            <dl class="chiffres">
+              <div><dt>Profil</dt><dd>{{ carte.profil }}</dd></div>
+              <div><dt>Test</dt><dd>{{ carte.tests }}</dd></div>
+            </dl>
             <label v-if="carte.mobile" class="deplacer">
               <span class="visuellement-cache">{{ carte.libelleMenu }}</span>
               <select :disabled="carte.occupee" @change="carte.choisir">
@@ -150,71 +158,84 @@ const colonnes = computed(() =>
 .pipeline-bloc {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 .aide {
   margin: 0;
-  font-size: 14px;
-  color: #4a6166;
+  font-size: 15px;
+  color: var(--p-texte-doux);
 }
 .pipeline {
+  /* relative : les libellés masqués (absolus) restent dans la zone qui défile */
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(5, minmax(168px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(5, minmax(200px, 1fr));
+  gap: 16px;
   overflow-x: auto;
-  padding-bottom: 8px;
+  padding: 4px 2px 12px;
   scroll-snap-type: x proximity;
 }
 .colonne {
   scroll-snap-align: start;
-  background: #eef3f2;
-  border: 2px solid transparent;
-  border-radius: 12px;
-  padding: 12px;
-  min-height: 220px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+  min-height: 240px;
+  padding: 0 0 8px;
+  border-radius: var(--p-rayon);
   transition:
-    border-color 0.15s,
     background-color 0.15s,
     opacity 0.15s;
 }
-.colonne-finale {
-  background: #f3f4f3;
+.barre-col {
+  height: 5px;
+  border-radius: 3px;
+  background: #8aa3a3;
+}
+.barre-en_cours {
+  background: #4f9aa0;
+}
+.barre-entretien {
+  background: var(--p-petrole);
+}
+.barre-acceptee {
+  background: var(--p-vert);
+}
+.barre-rejetee {
+  background: var(--p-brique);
 }
 .colonne-cible {
-  border-style: dashed;
-  border-color: #3d8a86;
+  background: #e6f0ef;
+  outline: 2px dashed #3d8a86;
+  outline-offset: 4px;
 }
 .colonne-survol {
   background: #dcedec;
-  border-style: solid;
+  outline-style: solid;
 }
 .colonne-interdite {
   opacity: 0.45;
 }
 h2 {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 .nombre {
-  font-size: 13px;
-  font-weight: 700;
-  min-width: 26px;
-  text-align: center;
-  padding: 2px 8px;
-  border-radius: 10px;
-  background: #fff;
-  color: #3d5459;
+  font: 600 15px var(--p-police);
+  color: var(--p-texte-doux);
+  font-variant-numeric: tabular-nums;
 }
 .colonne-vide {
   margin: 0;
-  font-size: 13px;
-  color: #6b7f82;
+  padding: 16px;
+  border: 1px dashed #c9dedd;
+  border-radius: var(--p-rayon);
+  font-size: 14px;
+  color: var(--p-texte-doux);
+  text-align: center;
 }
 .cartes {
   list-style: none;
@@ -222,19 +243,23 @@ h2 {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 }
 .carte {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 12px;
+  padding: 16px;
   background: #fff;
-  border: 1px solid #d3dedc;
-  border-radius: 10px;
-  padding: 10px 12px;
+  border: 1px solid var(--p-trait-leger);
+  border-radius: var(--p-rayon-surface);
+  box-shadow: var(--p-ombre);
 }
-.carte[draggable='true'] {
+.carte-mobile {
   cursor: grab;
+}
+.carte-mobile:active {
+  cursor: grabbing;
 }
 .carte-glissee {
   opacity: 0.5;
@@ -242,50 +267,63 @@ h2 {
 .carte-occupee {
   opacity: 0.6;
 }
-.nom {
-  margin: 0 0 2px;
-  font-weight: 700;
+.carte-tete {
   display: flex;
   align-items: center;
-  gap: 6px;
-  overflow-wrap: anywhere;
+  gap: 12px;
 }
-.poignee {
-  font-size: 12px;
-  color: #8aa09f;
+.avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--p-teinte);
+  color: var(--p-petrole);
+  font: 650 14px var(--p-police-titre);
+}
+.qui {
+  min-width: 0;
+}
+.nom {
+  margin: 0;
+  font-weight: 650;
+  font-size: 16px;
+  overflow-wrap: anywhere;
 }
 .discret {
   margin: 0;
-  font-size: 13px;
-  color: #4a6166;
-  overflow-wrap: anywhere;
+  font-size: 14px;
+  color: var(--p-texte-doux);
+}
+.chiffres {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.chiffres div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.chiffres dt {
+  color: var(--p-texte-doux);
+}
+.chiffres dd {
+  margin: 0;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
 }
 .deplacer select {
-  margin-top: 8px;
   width: 100%;
   min-height: 40px;
-  font: inherit;
-  font-size: 14px;
-  padding: 0 8px;
-  border: 1px solid #94a3b8;
-  border-radius: 8px;
+  padding: 0 10px;
+  border: 1px solid var(--p-champ);
+  border-radius: var(--p-rayon);
   background: #fff;
-}
-.deplacer select:focus-visible {
-  outline: 3px solid #0b5c63;
-  outline-offset: 1px;
-}
-.visuellement-cache {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-@media (prefers-reduced-motion: reduce) {
-  .colonne {
-    transition: none;
-  }
+  font: 500 14px var(--p-police);
+  color: var(--p-texte);
 }
 </style>

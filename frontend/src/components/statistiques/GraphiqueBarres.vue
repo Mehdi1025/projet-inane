@@ -31,7 +31,7 @@ const valeursAuBout: Plugin<'bar'> = {
     const meta = chart.getDatasetMeta(0)
     ctx.save()
     ctx.fillStyle = ENCRE
-    ctx.font = '600 13px Figtree, system-ui, sans-serif'
+    ctx.font = "600 13px 'Figtree Variable', Figtree, system-ui, sans-serif"
     meta.data.forEach((barre, i) => {
       const valeur = String(chart.data.datasets[0].data[i] ?? '')
       const { x, y } = barre.getProps(['x', 'y'], true)

@@ -14,12 +14,12 @@
   --trait: light-dark(#d3dedc, #2a4a4e);
   --lien: light-dark(#0b5c63, #7fd0d2);
   --teinte: light-dark(#dcedec, #1d4448);
-  --titre: 'Bricolage Grotesque', Figtree, system-ui, sans-serif;
+  --titre: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Figtree Variable', system-ui, sans-serif;
   --rayon: 10px;
 }
 
 body { overflow-x: clip; }
-.charte { background: var(--fond); color: var(--texte); font: 16px/1.55 Figtree, system-ui, sans-serif; }
+.charte { background: var(--fond); color: var(--texte); font: 16px/1.55 'Figtree Variable', Figtree, system-ui, sans-serif; }
 .charte :is(h1, h2, h3) { font-family: var(--titre); font-weight: 650; letter-spacing: -0.015em; line-height: 1.08; margin: 0; text-wrap: balance; }
 
 .charte h2 { font-size: clamp(30px, 4vw, 46px); }
@@ -32,7 +32,7 @@ body { overflow-x: clip; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   min-height: 48px; padding: 0 22px; border-radius: var(--rayon); border: 1px solid transparent;
-  font: 600 16px Figtree, sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer;
+  font: 600 16px 'Figtree Variable', Figtree, sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer;
   transition: filter 0.15s, background-color 0.15s;
 }
 .btn:hover { filter: brightness(0.94); }

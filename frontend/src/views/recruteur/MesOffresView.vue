@@ -284,8 +284,9 @@ const filtreVide = computed(() => etat.value === 'pret' && offres.value.length >
   align-items: center;
   gap: 12px 20px;
   background: #fff;
-  border: 1px solid #d3dedc;
-  border-radius: 12px;
+  border: 1px solid var(--p-trait-leger);
+  border-radius: var(--p-rayon-surface);
+  box-shadow: var(--p-ombre);
   padding: 16px 18px;
 }
 .texte {

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AuthCadre from '@/components/layout/AuthCadre.vue'
 import { useAuthStore } from '@/stores/auth'
 import type { ApiError } from '@/types'
 import axios from 'axios'
@@ -46,42 +47,53 @@ async function soumettre() {
 </script>
 
 <template>
-  <section class="page auth-page">
-    <h1>Inscription candidat</h1>
+  <AuthCadre titre="Créer un compte candidat" sous-titre="Postulez en quelques minutes et suivez chaque étape de vos candidatures.">
     <form class="formulaire" @submit.prevent="soumettre">
       <Message v-if="erreur" severity="error" :closable="false">{{ erreur }}</Message>
-      <label>
-        Prénom
-        <InputText v-model="prenom" required autocomplete="given-name" />
-      </label>
-      <label>
-        Nom
-        <InputText v-model="nom" required autocomplete="family-name" />
-      </label>
-      <label>
-        E-mail
-        <InputText v-model="email" type="email" required autocomplete="email" />
-      </label>
-      <label>
-        Téléphone (optionnel)
-        <InputText v-model="telephone" type="tel" autocomplete="tel" />
-      </label>
-      <label>
-        Mot de passe (8 caractères minimum)
+      <div class="deux-colonnes">
+        <div class="champ-auth">
+          <label for="ins-prenom">Prénom</label>
+          <InputText id="ins-prenom" v-model="prenom" required autocomplete="given-name" />
+        </div>
+        <div class="champ-auth">
+          <label for="ins-nom">Nom</label>
+          <InputText id="ins-nom" v-model="nom" required autocomplete="family-name" />
+        </div>
+      </div>
+      <div class="champ-auth">
+        <label for="ins-email">Adresse e-mail</label>
+        <InputText id="ins-email" v-model="email" type="email" required autocomplete="email" placeholder="prenom.nom@exemple.fr" />
+      </div>
+      <div class="champ-auth">
+        <label for="ins-tel">Téléphone (facultatif)</label>
+        <InputText id="ins-tel" v-model="telephone" type="tel" autocomplete="tel" />
+      </div>
+      <div class="champ-auth">
+        <label for="ins-mdp">Mot de passe</label>
         <Password
           v-model="motDePasse"
+          input-id="ins-mdp"
           toggle-mask
           :feedback="false"
           input-class="w-full"
-          :input-props="{ autocomplete: 'new-password' }"
+          :input-props="{ autocomplete: 'new-password', 'aria-describedby': 'ins-mdp-aide' }"
           required
         />
-      </label>
+        <span id="ins-mdp-aide" class="aide-champ">8 caractères minimum.</span>
+      </div>
       <Button type="submit" label="Créer mon compte" :loading="chargement" />
     </form>
-    <p>
+    <p class="pied-auth">
       Déjà inscrit ?
-      <RouterLink to="/connexion">Se connecter</RouterLink>
+      <RouterLink to="/connexion" class="lien-souligne">Se connecter</RouterLink>
     </p>
-  </section>
+  </AuthCadre>
 </template>
+
+<style scoped>
+.deux-colonnes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px 16px;
+}
+</style>

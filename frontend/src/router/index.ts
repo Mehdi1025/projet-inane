@@ -8,6 +8,8 @@ declare module 'vue-router' {
     roles?: Role[]
     /** La page gère elle-même l'en-tête (page d'accueil). */
     pleinePage?: boolean
+    /** Écran de compte : pas de pied de page. */
+    sansPied?: boolean
   }
 }
 
@@ -39,26 +41,26 @@ const routes: RouteRecordRaw[] = [
         path: 'connexion',
         name: 'connexion',
         component: () => import('@/views/public/ConnexionView.vue'),
-        meta: { public: true },
+        meta: { public: true, pleinePage: true, sansPied: true },
       },
       {
         path: 'mot-de-passe-oublie',
         name: 'mot-de-passe-oublie',
         component: () => import('@/views/public/MotDePasseOublieView.vue'),
-        meta: { public: true },
+        meta: { public: true, pleinePage: true, sansPied: true },
       },
       {
         // Chemin fixé par le lien envoyé par le back (AuthService.motDePasseOublie).
         path: 'reinitialiser-mot-de-passe',
         name: 'reinitialiser-mot-de-passe',
         component: () => import('@/views/public/ReinitialiserMotDePasseView.vue'),
-        meta: { public: true },
+        meta: { public: true, pleinePage: true, sansPied: true },
       },
       {
         path: 'inscription',
         name: 'inscription',
         component: () => import('@/views/public/InscriptionView.vue'),
-        meta: { public: true },
+        meta: { public: true, pleinePage: true, sansPied: true },
       },
       {
         path: 'faq',

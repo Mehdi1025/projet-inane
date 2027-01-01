@@ -8,6 +8,8 @@ import { RouterView, useRoute } from 'vue-router'
 // Les autres pages publiques ont un bandeau simple au-dessus de leur contenu.
 const route = useRoute()
 const pleinePage = computed(() => Boolean(route.meta.pleinePage))
+// Les écrans de compte (connexion…) occupent tout l'écran, sans pied de page.
+const sansPied = computed(() => Boolean(route.meta.sansPied))
 </script>
 
 <template>
@@ -16,11 +18,11 @@ const pleinePage = computed(() => Boolean(route.meta.pleinePage))
     <RouterView v-if="pleinePage" />
     <template v-else>
       <div class="bandeau"><AppHeader /></div>
-      <main id="contenu" class="contenu">
+      <main id="contenu" class="contenu-public">
         <RouterView />
       </main>
     </template>
-    <AppFooter />
+    <AppFooter v-if="!sansPied" />
   </div>
 </template>
 
@@ -33,7 +35,7 @@ const pleinePage = computed(() => Boolean(route.meta.pleinePage))
 .bandeau {
   background: var(--nuit);
 }
-.contenu {
+.contenu-public {
   flex: 1;
 }
 .lien-evitement {

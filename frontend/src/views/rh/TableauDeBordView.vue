@@ -354,8 +354,9 @@ h2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   background: #fff;
-  border: 1px solid #d3dedc;
-  border-radius: 12px;
+  border: 1px solid var(--p-trait-leger);
+  border-radius: var(--p-rayon-surface);
+  box-shadow: var(--p-ombre);
   overflow: hidden;
 }
 .tuile {
@@ -387,8 +388,9 @@ h2 {
 }
 .bloc {
   background: #fff;
-  border: 1px solid #d3dedc;
-  border-radius: 12px;
+  border: 1px solid var(--p-trait-leger);
+  border-radius: var(--p-rayon-surface);
+  box-shadow: var(--p-ombre);
   padding: 20px;
   display: flex;
   flex-direction: column;

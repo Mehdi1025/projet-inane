@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AuthCadre from '@/components/layout/AuthCadre.vue'
 import { reinitialiserMotDePasse } from '@/api/auth'
 import axios from 'axios'
 import Button from 'primevue/button'
@@ -53,36 +54,36 @@ async function soumettre() {
 </script>
 
 <template>
-  <section class="page auth-page">
-    <h1>Nouveau mot de passe</h1>
-
+  <AuthCadre titre="Nouveau mot de passe" sous-titre="Choisissez le mot de passe que vous utiliserez pour vous connecter.">
     <div v-if="sansJeton || jetonInvalide" class="formulaire">
       <Message severity="warn" :closable="false">
         Ce lien n’est plus valable. Il a expiré (1 heure), a déjà servi ou est incomplet.
       </Message>
-      <RouterLink :to="{ name: 'mot-de-passe-oublie' }">Demander un nouveau lien</RouterLink>
+      <RouterLink :to="{ name: 'mot-de-passe-oublie' }" class="bouton">Demander un nouveau lien</RouterLink>
     </div>
 
     <form v-else class="formulaire" novalidate @submit.prevent="soumettre">
       <Message v-if="erreur" severity="error" :closable="false">{{ erreur }}</Message>
-      <label>
-        Nouveau mot de passe
+      <div class="champ-auth">
+        <label for="reinit-mdp">Nouveau mot de passe</label>
         <Password
           v-model="motDePasse"
+          input-id="reinit-mdp"
           toggle-mask
           :feedback="false"
           input-class="w-full"
           :invalid="Boolean(erreurMotDePasse)"
           :input-props="{ autocomplete: 'new-password', 'aria-describedby': 'aide-mdp' }"
         />
-        <span id="aide-mdp" :class="erreurMotDePasse ? 'erreur-champ' : 'aide'">
+        <span id="aide-mdp" :class="erreurMotDePasse ? 'erreur-champ' : 'aide-champ'">
           {{ erreurMotDePasse || `${LONGUEUR_MIN} caractères minimum.` }}
         </span>
-      </label>
-      <label>
-        Confirmer le mot de passe
+      </div>
+      <div class="champ-auth">
+        <label for="reinit-confirmation">Confirmer le mot de passe</label>
         <Password
           v-model="confirmation"
+          input-id="reinit-confirmation"
           toggle-mask
           :feedback="false"
           input-class="w-full"
@@ -90,22 +91,8 @@ async function soumettre() {
           :input-props="{ autocomplete: 'new-password', 'aria-describedby': 'aide-confirmation' }"
         />
         <span id="aide-confirmation" class="erreur-champ" role="alert">{{ erreurConfirmation }}</span>
-      </label>
+      </div>
       <Button type="submit" label="Enregistrer le mot de passe" :loading="chargement" />
     </form>
-  </section>
+  </AuthCadre>
 </template>
-
-<style scoped>
-.aide {
-  color: #4a6166;
-  font-size: 0.85rem;
-}
-.erreur-champ {
-  color: #8e2e1b;
-  font-size: 0.85rem;
-}
-.erreur-champ:empty {
-  display: none;
-}
-</style>

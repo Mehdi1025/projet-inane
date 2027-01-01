@@ -107,11 +107,11 @@ label {
   font: inherit;
   padding: 8px 10px;
   border-radius: 8px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #c9dedd;
 }
 .aide {
   margin: 0;
   font-size: 13px;
-  color: #64748b;
+  color: #4a6166;
 }
 </style>

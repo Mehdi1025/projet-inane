@@ -109,7 +109,7 @@ const messageVide = computed(() =>
 .filtres { display: flex; flex-wrap: wrap; gap: 8px; }
 .filtres button {
   min-height: 44px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--trait);
-  background: var(--surface); color: var(--texte); font: 600 15px Figtree, sans-serif; cursor: pointer;
+  background: var(--surface); color: var(--texte); font: 600 15px 'Figtree Variable', Figtree, sans-serif; cursor: pointer;
 }
 .filtres button[aria-pressed='true'] { background: var(--petrole); border-color: var(--petrole); color: #fff; }
 .liste { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--texte-doux); }
